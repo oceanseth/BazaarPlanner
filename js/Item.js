@@ -1064,6 +1064,9 @@ export class Item {
             return;
         this.slowTimeRemaining = 0;
         this.isSlowed = 0;
+        if(!this.board.items.some(i=>i.slowTimeRemaining>0)) {
+            this.board.hasSlowedItem = 0;
+        }
         this.log(this.name + " was un-slowed");
     }
     applyPoison({amount=this.poison,source=this,selfTarget=false}={}) {
