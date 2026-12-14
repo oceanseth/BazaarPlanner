@@ -307,6 +307,22 @@ TextMatcher.matchers.push({
     },
 });
 TextMatcher.matchers.push({
+    //While an enemy item is Slowed, this has +100% Crit Chance. from Cutlass
+    //Without this, the generic comma splitter drops the condition and applies the bonus permanently.
+    desc: "while an (enemy) item is slowed/hasted/frozen, do something",
+    regex: /^While (an enemy|one of your|your|an?) item is (Slowed|Hasted|Frozen), (.*)$/i,
+    func: (item, match)=>{
+        const targetBoard = /enemy/i.test(match[1]) ? item.board.player.hostileTarget.board : item.board;
+        const typeOfItem = Item.getTagFromText(match[2]);
+        const f = item.getUndoableFunctionFromText(match[3], ()=>targetBoard["has"+typeOfItem+"Item"]);
+        if(!f) return ()=>{}; // never fall through to the comma splitter, which would apply the effect unconditionally
+        targetBoard["has"+typeOfItem+"ItemChanged"](() => {
+            f(item.target);
+        });
+        return ()=>{};
+    },
+});
+TextMatcher.matchers.push({
     //If you have no other weapons, this has +1 multicast. from quill and ink
     regex: new RegExp(`^(${Object.keys(TextMatcher.comparitors).join('|')})(.*)$`, 'i'),
     func: (item, match)=>{
