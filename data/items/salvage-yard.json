@@ -8,11 +8,11 @@
     "Property",
     "Shield"
   ],
-  "cooldown": "(10/9/8)",
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Repair all your items",
-    "When you Destroy an item, Shield 120",
+    "When you Destroy an item, Shield (75 » 150 » 300)",
     "At the end of each fight, get a Scrap"
   ],
   "enchants": {
@@ -34,19 +34,19 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 10000,
-          "ShieldApplyAmount": 120,
+          "CooldownMax": 6000,
+          "ShieldApplyAmount": 75,
           "Custom_0": 1
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 9000
+          "ShieldApplyAmount": 150
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 8000
+          "ShieldApplyAmount": 300
         }
       }
     },
@@ -60,7 +60,22 @@
           "Target": {
             "type": "Section",
             "TargetSection": "SelfHand",
-            "ExcludeSelf": true
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Id",
+                  "Id": "03f90f0b-088f-453d-bbf7-ebb5e777afe2",
+                  "IsNot": true
+                },
+                {
+                  "type": "Id",
+                  "Id": "6f65b541-ec4e-4475-8ca1-fa8546aa2477",
+                  "IsNot": true
+                }
+              ]
+            }
           }
         },
         "Priority": "Lowest"

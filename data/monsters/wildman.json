@@ -2,7 +2,7 @@
   "id": "90aa768f-4a8d-4087-ad5a-5f44efe28e3a",
   "name": "Wildman",
   "day": 7,
-  "health": 1700,
+  "health": 1550,
   "skills": [
     {
       "name": "Frontier Living",
@@ -16,7 +16,8 @@
     },
     {
       "name": "Battle Axe",
-      "tier": 1
+      "tier": 1,
+      "enchant": "Fiery"
     },
     {
       "name": "Bear Mask",
@@ -28,7 +29,7 @@
     },
     {
       "name": "Bagpipes",
-      "tier": 0
+      "tier": 1
     },
     {
       "name": "Warpaint",

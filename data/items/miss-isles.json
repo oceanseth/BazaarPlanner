@@ -14,7 +14,7 @@
   "cooldown": 4,
   "ammo": 1,
   "text": [
-    "Deal (20 » 40 » 80) Damage",
+    "Deal (25 » 50 » 100) Damage",
     "When you use a Core, this gains (5 » 10 » 20) Damage and Reload it"
   ],
   "enchants": {
@@ -40,7 +40,7 @@
           "CooldownMax": 4000,
           "Multicast": 2,
           "AmmoMax": 1,
-          "DamageAmount": 20,
+          "DamageAmount": 25,
           "ReloadAmount": 99,
           "ReloadTargets": 1,
           "Custom_0": 5
@@ -48,13 +48,13 @@
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 40,
+          "DamageAmount": 50,
           "Custom_0": 10
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 80,
+          "DamageAmount": 100,
           "Custom_0": 20
         }
       }

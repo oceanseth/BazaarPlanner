@@ -16,23 +16,23 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "The first time your enemy uses an item, deal (500 » 1000) Damage and Slow all their items 1 second(s)",
+    "The first time an enemy uses an item, deal (500 » 1000) Damage and Slow all their items 1 second(s)",
     "When you Enrage, this item can trigger an additional time this fight"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "This Slows for twice as long",
-    "Icy": "The first time your enemy uses an item, Freeze 2 items 1 second(s)",
-    "Turbo": "The first time your enemy uses an item, Haste 2 items 3 second(s)",
-    "Shielded": "The first time your enemy uses an item, Shield equal to this item's Damage",
-    "Restorative": "The first time your enemy uses an item, Heal equal to this item's Damage",
-    "Toxic": "The first time your enemy uses an item, Poison equal to 10% of this item's Damage",
-    "Fiery": "The first time your enemy uses an item, Burn equal to 10% of this item's Damage",
+    "Icy": "The first time an enemy uses an item, Freeze 2 items 1 second(s)",
+    "Turbo": "The first time an enemy uses an item, Haste 2 items 3 second(s)",
+    "Shielded": "The first time an enemy uses an item, Shield equal to this item's Damage",
+    "Restorative": "The first time an enemy uses an item, Heal equal to this item's Damage",
+    "Toxic": "The first time an enemy uses an item, Poison equal to 10% of this item's Damage",
+    "Fiery": "The first time an enemy uses an item, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Damage and slows for twice as long",
-    "Deadly": "The first time an enemy uses an item, your items gain 25% Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage",
-    "Mossy": "The first time your enemy uses an item, Regen equal to 10% of this item's Damage"
+    "Mossy": "The first time an enemy uses an item, Regen equal to 10% of this item's Damage"
   },
   "rules": {
     "tiers": {
@@ -1089,59 +1089,6 @@
       },
       "Deadly": {
         "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "OpponentHand"
-              }
-            },
-            "Action": {
-              "type": "ModifyAttribute",
-              "Value": 25,
-              "AttributeType": "CritChance",
-              "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "Target": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
-                }
-              }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Custom_0",
-                    "ComparisonOperator": "LessThan",
-                    "ComparisonValue": {
-                      "type": "CardAttribute",
-                      "AttributeType": "Custom_1",
-                      "Target": {
-                        "type": "Self"
-                      }
-                    }
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
-          },
           "e3": {
             "Trigger": {
               "type": "ItemUsed",
@@ -1186,6 +1133,23 @@
               }
             ],
             "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 25,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "CanCrit"
+                }
+              }
+            }
           }
         },
         "tags": [

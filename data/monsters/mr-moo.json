@@ -11,11 +11,7 @@
   ],
   "items": [
     {
-      "name": "Incendiary Rounds",
-      "tier": 2
-    },
-    {
-      "name": "Tommoo Gun",
+      "name": "Disguise",
       "tier": 3
     },
     {
@@ -43,12 +39,8 @@
       "tier": 3
     },
     {
-      "name": "Tommoo Gun",
+      "name": "Cellar",
       "tier": 3
-    },
-    {
-      "name": "Incendiary Rounds",
-      "tier": 2
     }
   ],
   "dayEstimated": true

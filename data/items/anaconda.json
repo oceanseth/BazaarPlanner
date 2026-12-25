@@ -95,7 +95,7 @@
             "type": "Self"
           }
         },
-        "Priority": "Low",
+        "Priority": "Immediate",
         "WorksIn": "CombatOnly"
       },
       "2": {

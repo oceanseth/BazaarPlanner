@@ -25,8 +25,8 @@
     "Restorative": "When you use a Flying item, Heal 20",
     "Toxic": "When you use a Flying item, Poison 2",
     "Fiery": "When you use a Flying item, Burn 2",
-    "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Flying items have +25% Crit Chance",
+    "Shiny": "This has double Cooldown reduction",
+    "Deadly": "Your Flying items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you use a Flying item, deal 20 Damage",
     "Mossy": "When you use a Flying item, Regen 2"
@@ -371,9 +371,9 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Multicast",
-              "Operation": "Add",
-              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
@@ -388,7 +388,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -396,13 +396,13 @@
                   "type": "And",
                   "Conditions": [
                     {
+                      "type": "CanCrit"
+                    },
+                    {
                       "type": "Attribute",
                       "Attribute": "Flying",
                       "ComparisonOperator": "Equal",
                       "ComparisonValue": 1
-                    },
-                    {
-                      "type": "CanCrit"
                     }
                   ]
                 }

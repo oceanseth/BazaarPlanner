@@ -10,17 +10,17 @@
     "Relic",
     "Shield"
   ],
-  "cooldown": 6,
+  "cooldown": 4,
   "ammo": null,
   "text": [
     "Shield 50",
-    "This has +(10 » 20 » 30 » 40) Shield for each Aquatic item you have bought this run"
+    "This has +(20 » 40 » 60 » 80) Shield for each day of the run"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 2 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to this item's Shield",
     "Toxic": "Poison equal to 10% of this item's Shield",
@@ -35,43 +35,39 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 4000,
           "Multicast": 1,
           "ShieldApplyAmount": 50,
-          "Custom_0": 10,
+          "Custom_0": 20,
           "Custom_1": 0
         },
         "abilities": [
           "0"
         ],
         "auras": [
-          "1"
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
         ]
       },
       "Silver": {
-        "attributes": {
-          "Custom_0": 20
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
-      },
-      "Gold": {
-        "attributes": {
-          "Custom_0": 30
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1",
-          "9"
-        ]
-      },
-      "Diamond": {
         "attributes": {
           "Custom_0": 40
         },
@@ -80,7 +76,85 @@
         ],
         "auras": [
           "1",
-          "9"
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 60
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 80
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
         ]
       }
     },
@@ -106,35 +180,29 @@
           "AttributeType": "ShieldApplyAmount",
           "Operation": "Add",
           "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Custom_10",
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
             "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "Custom_0",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "ShouldRound": true
+              "type": "Self"
             }
           },
           "Target": {
             "type": "Self"
           }
-        }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 1,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
       },
-      "9": {
+      "2": {
+        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "ShieldApplyAmount",
@@ -144,11 +212,537 @@
             "AttributeType": "Custom_0",
             "Target": {
               "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 2,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "3": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 3,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "4": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 4,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "5": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 5,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "6": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 6,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "7": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 7,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "8": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 8,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 9,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "10": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 10,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "11": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 11,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "12": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 12,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "13": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 13,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "14": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 14,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "15": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 15,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "16": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 16,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "17": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 17,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "18": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 18,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "19": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 19,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "20": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 20,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "21": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
             }
           },
           "Target": {
@@ -197,7 +791,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -249,7 +843,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

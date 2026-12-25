@@ -16,7 +16,8 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you Enrage, your Heal and Shield items gain (20 » 30 » 40 » 50)% Crit Chance"
+    "Your Heal and Shield items have +20% Crit Chance",
+    "When you Enrage, they have an additional (10 » 15 » 20 » 25)% Crit Chance"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -37,22 +38,23 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "Custom_0": 20
+          "Custom_0": 10,
+          "Custom_1": 20
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 30
+          "Custom_0": 15
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 40
+          "Custom_0": 20
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 50
+          "Custom_0": 25
         }
       }
     },
@@ -107,6 +109,42 @@
           }
         },
         "Priority": "Highest"
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal",
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "enchants": {
@@ -336,6 +374,18 @@
                 "type": "Self"
               }
             }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
           }
         },
         "tags": [
@@ -355,8 +405,23 @@
                 "type": "Self"
               }
             }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
         "auras": {

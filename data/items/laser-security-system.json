@@ -12,7 +12,7 @@
     "Value",
     "DamageReference"
   ],
-  "cooldown": "(7/6)",
+  "cooldown": "(6/5)",
   "ammo": null,
   "text": [
     "Deal 50 Damage",
@@ -37,13 +37,13 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "DamageAmount": 50
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000
+          "CooldownMax": 5000
         }
       }
     },

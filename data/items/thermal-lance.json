@@ -1,7 +1,7 @@
 {
   "name": "Thermal Lance",
   "cardId": "2fd61ab1-d256-4d43-8691-c6f730b41c67",
-  "tier": 2,
+  "tier": 0,
   "tags": [
     "Dooley",
     "Medium",
@@ -10,11 +10,11 @@
     "HasteReference",
     "BurnReference"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Burn 10",
-    "When you Haste this, it gains (10 » 20) Burn"
+    "Burn (3 » 6 » 9 » 12)",
+    "When you Haste this, it gains (3 » 6 » 9 » 12) Burn"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -33,17 +33,30 @@
   },
   "rules": {
     "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "BurnApplyAmount": 3,
+          "Custom_0": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "BurnApplyAmount": 6,
+          "Custom_0": 6
+        }
+      },
       "Gold": {
         "attributes": {
-          "CooldownMax": 4000,
-          "Multicast": 1,
-          "BurnApplyAmount": 10,
-          "Custom_0": 10
+          "BurnApplyAmount": 9,
+          "Custom_0": 9
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 20
+          "BurnApplyAmount": 12,
+          "Custom_0": 12
         }
       }
     },

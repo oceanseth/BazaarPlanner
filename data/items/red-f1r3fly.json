@@ -13,7 +13,7 @@
   "cooldown": "(8/7/6/5)",
   "ammo": null,
   "text": [
-    "Burn (6 » 8 » 10 » 12)",
+    "Burn (6 » 9 » 12 » 15)",
     "When an adjacent item Hastes or Slows, Charge this 1 second(s)"
   ],
   "enchants": {
@@ -45,19 +45,19 @@
       "Silver": {
         "attributes": {
           "CooldownMax": 7000,
-          "BurnApplyAmount": 8
+          "BurnApplyAmount": 9
         }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 6000,
-          "BurnApplyAmount": 10
+          "BurnApplyAmount": 12
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 5000,
-          "BurnApplyAmount": 12
+          "BurnApplyAmount": 15
         }
       }
     },
@@ -76,25 +76,29 @@
       },
       "1": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            },
-            {
-              "type": "CardPerformedHaste",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          ]
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor"
+          }
         },
         "Action": {
           "type": "Charge",

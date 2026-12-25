@@ -15,7 +15,7 @@
   "ammo": 4,
   "text": [
     "Haste an item (1 » 2 » 3) second(s)",
-    "For each adjacent Aquatic item, this item's Cooldown is reduced by 1 second",
+    "This item's Cooldown is reduced by 1 second for each adjacent Aquatic item",
     "This has + Multicast equal to its ammo"
   ],
   "enchants": {
@@ -28,7 +28,7 @@
     "Toxic": "Poison 1",
     "Fiery": "Burn 1",
     "Shiny": "Adjacent items are Aquatic",
-    "Deadly": "If both adjacent items are Aquatic, they have 50% Crit Chance",
+    "Deadly": "Your Aquatic items have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal 10 Damage",
     "Mossy": "Regen 1"
@@ -377,16 +377,14 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor",
+                "type": "Section",
+                "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "And",
                   "Conditions": [
@@ -403,26 +401,7 @@
                   ]
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Positional",
-                  "Origin": "Self",
-                  "TargetMode": "Neighbor",
-                  "Conditions": {
-                    "type": "Tag",
-                    "Tags": [
-                      "Aquatic"
-                    ],
-                    "Operator": "Any"
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 2
-              }
-            ]
+            }
           }
         },
         "tags": [

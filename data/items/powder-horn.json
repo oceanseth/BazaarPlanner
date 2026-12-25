@@ -23,7 +23,7 @@
     "Toxic": "When you use the Ammo item to the right, Poison 1",
     "Fiery": "When you use the Ammo item to the right, Burn 1",
     "Shiny": "The Ammo item to the right has +1 Multicast",
-    "Deadly": "The Ammo item to the right gains +25% Crit Chance",
+    "Deadly": "The Ammo item to the right has +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you use the Ammo item to the right, deal 10 Damage",
     "Mossy": "When you use the Ammo item to the right, Regen 1"
@@ -364,20 +364,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 25,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

@@ -8,7 +8,7 @@
     "Heal",
     "EconomyReference"
   ],
-  "cooldown": "(6/5/4)",
+  "cooldown": "(5/4/3)",
   "ammo": null,
   "text": [
     "Heal equal to the Gold you have gained this run"
@@ -32,19 +32,19 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "HealAmount": 0
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 5000
+          "CooldownMax": 4000
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 4000
+          "CooldownMax": 3000
         }
       }
     },

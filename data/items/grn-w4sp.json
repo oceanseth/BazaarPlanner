@@ -13,7 +13,7 @@
   "cooldown": "(8/7/6/5)",
   "ammo": null,
   "text": [
-    "Poison (6 » 8 » 10 » 12)",
+    "Poison (8 » 12 » 16 » 20)",
     "When an adjacent item Slows or Freezes, Charge this 1 second(s)"
   ],
   "enchants": {
@@ -37,7 +37,7 @@
         "attributes": {
           "CooldownMax": 8000,
           "Multicast": 1,
-          "PoisonApplyAmount": 6,
+          "PoisonApplyAmount": 8,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
@@ -45,19 +45,19 @@
       "Silver": {
         "attributes": {
           "CooldownMax": 7000,
-          "PoisonApplyAmount": 8
+          "PoisonApplyAmount": 12
         }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 6000,
-          "PoisonApplyAmount": 10
+          "PoisonApplyAmount": 16
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 5000,
-          "PoisonApplyAmount": 12
+          "PoisonApplyAmount": 20
         }
       }
     },
@@ -76,25 +76,29 @@
       },
       "1": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          ]
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor"
+          }
         },
         "Action": {
           "type": "Charge",

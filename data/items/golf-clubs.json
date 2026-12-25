@@ -6,6 +6,7 @@
     "Pygmalien",
     "Medium",
     "Weapon",
+    "Toy",
     "Damage",
     "HealReference",
     "DamageReference",
@@ -15,7 +16,7 @@
   "ammo": null,
   "text": [
     "Deal 30 Damage",
-    "When you Heal or Slow, this gains (15 » 30 » 60 » 120) Damage"
+    "When you Heal or Slow, this gains (10 » 20 » 40 » 80) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -39,22 +40,22 @@
           "CooldownMax": 5000,
           "Multicast": 1,
           "DamageAmount": 30,
-          "Custom_0": 15
+          "Custom_0": 10
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 30
+          "Custom_0": 20
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 60
+          "Custom_0": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 120
+          "Custom_0": 80
         }
       }
     },
@@ -73,23 +74,45 @@
       },
       "1": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedHeal",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
             },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
             }
-          ]
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "ModifyAttribute",

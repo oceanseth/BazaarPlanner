@@ -23,7 +23,7 @@
     "Fiery": "This has double Burn bonus",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "The Burn item to the left has +50% Crit Chance",
+    "Deadly": "The Burn item to the left has +30% Crit Chance",
     "Obsidian": "Deal 30 Damage",
     "Mossy": "Regen 3"
   },
@@ -290,7 +290,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

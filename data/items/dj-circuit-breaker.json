@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "Haste your Friends 2 second(s)",
-    "When you buy this, get 1 Nanobots",
+    "When you buy or upgrade this, get 1 Nanobots",
     "When you use another Friend, Charge this 1 second"
   ],
   "enchants": {
@@ -20,15 +20,15 @@
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 100",
-    "Restorative": "Heal 100",
-    "Toxic": "Poison 10",
-    "Fiery": "Burn 10",
+    "Shielded": "Shield 75",
+    "Restorative": "Heal 75",
+    "Toxic": "Poison 7",
+    "Fiery": "Burn 7",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your Friends have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 100 Damage",
-    "Mossy": "Regen 10"
+    "Obsidian": "Deal 75 Damage",
+    "Mossy": "Regen 7"
   },
   "rules": {
     "tiers": {
@@ -212,7 +212,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 100
+          "ShieldApplyAmount": 75
         },
         "tags": [
           "Shield"
@@ -234,7 +234,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 100
+          "HealAmount": 75
         },
         "tags": [
           "Heal"
@@ -256,7 +256,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 10
+          "PoisonApplyAmount": 7
         },
         "tags": [
           "Poison"
@@ -278,7 +278,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 10
+          "BurnApplyAmount": 7
         },
         "tags": [
           "Burn"
@@ -357,7 +357,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 100
+          "DamageAmount": 75
         },
         "tags": [
           "Weapon",
@@ -384,7 +384,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 10
+          "RegenApplyAmount": 7
         },
         "tags": [
           "Regen"

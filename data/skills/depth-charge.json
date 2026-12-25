@@ -1,7 +1,7 @@
 {
   "name": "Depth Charge",
   "cardId": "6550ba8c-8d90-41f8-82c8-a0af040458ce",
-  "tier": 2,
+  "tier": 0,
   "tags": [
     "Vanessa",
     "Skill",
@@ -11,21 +11,33 @@
     "DamageReference"
   ],
   "text": [
-    "If you have exactly one Weapon, it has +(5 » 10) Max Ammo",
-    "...if it is also Aquatic, it has +(25 » 50) Damage"
+    "If you have exactly one Weapon, it has +(1 » 2 » 4 » 8) Max Ammo",
+    "...if it is also Aquatic, it has +(10 » 20 » 40 » 80) Damage"
   ],
   "rules": {
     "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 20
+        }
+      },
       "Gold": {
         "attributes": {
-          "Custom_0": 5,
-          "Custom_1": 25
+          "Custom_0": 4,
+          "Custom_1": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 10,
-          "Custom_1": 50
+          "Custom_0": 8,
+          "Custom_1": 80
         }
       }
     },

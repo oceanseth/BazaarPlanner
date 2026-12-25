@@ -3,13 +3,7 @@
   "cardId": "b18ca39c-8aa4-40c1-a687-524380b64370",
   "tier": 3,
   "tags": [
-    "Vanessa",
-    "Dooley",
-    "Mak",
-    "Jules",
-    "Karnok",
-    "Stelle",
-    "TheDragons",
+    "Common",
     "Small",
     "Aquatic",
     "Friend"
@@ -25,15 +19,15 @@
     "Heavy": "When this is destroyed, Slow an item 4 second(s)",
     "Icy": "When this is destroyed, Freeze an item 2 second(s)",
     "Turbo": "When this is destroyed, Haste an item 4 second(s)",
-    "Shielded": "When this is destroyed, Shield 100",
+    "Shielded": "When this is destroyed, Shield equal to 5% of your Max Health",
     "Restorative": "When this is destroyed, Heal 100",
-    "Toxic": "When this is destroyed, Poison 10",
-    "Fiery": "When this is destroyed, Burn 10",
+    "Toxic": "When this is destroyed, Poison equal to 1% of your Max Health",
+    "Fiery": "When this is destroyed, Burn equal to 1% of your Max Health",
     "Shiny": "This is destroyed after 6 seconds instead",
-    "Deadly": "When this is Destroyed, your items gain 50% Crit Chance",
+    "Deadly": "When this is Destroyed, your items gain 25% Crit Chance",
     "Radiant": "This is destroyed after 6 seconds instead",
-    "Obsidian": "When this is destroyed, deal 100 Damage",
-    "Mossy": "When this is destroyed, Regen 10"
+    "Obsidian": "When this is destroyed, deal Damage equal to 5% of your Max Health",
+    "Mossy": "When this is destroyed, Regen equal to 1% of your Max Health"
   },
   "rules": {
     "tiers": {
@@ -145,8 +139,7 @@
             "TargetSection": "SelfHand",
             "ExcludeSelf": true
           }
-        },
-        "WorksIn": "CombatOnly"
+        }
       },
       "4": {
         "Action": {
@@ -159,11 +152,9 @@
             "TargetSection": "SelfHand",
             "ExcludeSelf": true
           }
-        },
-        "WorksIn": "CombatOnly"
+        }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_1",
@@ -316,8 +307,34 @@
             "WorksIn": "CombatOnly"
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.05,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "ShieldApplyAmount": 100
+          "ShieldApplyAmount": 0
         },
         "tags": [
           "Shield"
@@ -370,8 +387,34 @@
             "WorksIn": "CombatOnly"
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "PoisonApplyAmount": 10
+          "PoisonApplyAmount": 0
         },
         "tags": [
           "Poison"
@@ -397,8 +440,34 @@
             "WorksIn": "CombatOnly"
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "BurnApplyAmount": 10
+          "BurnApplyAmount": 0
         },
         "tags": [
           "Burn"
@@ -437,7 +506,7 @@
             },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 50,
+              "Value": 25,
               "AttributeType": "CritChance",
               "Operation": "Add",
               "Duration": {
@@ -505,8 +574,34 @@
             }
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.05,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "DamageAmount": 100
+          "DamageAmount": 0
         },
         "tags": [
           "Weapon",
@@ -537,8 +632,34 @@
             "WorksIn": "CombatOnly"
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "RegenApplyAmount": 10
+          "RegenApplyAmount": 0
         },
         "tags": [
           "Regen"

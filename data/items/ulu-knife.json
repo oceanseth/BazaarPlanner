@@ -25,7 +25,7 @@
     "Golden": "This has double value",
     "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 2 second(s)",
+    "Turbo": "This Hastes for twice as long",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -212,32 +212,22 @@
         ]
       },
       "Turbo": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
+            "ActiveIn": "HandAndStash",
             "Action": {
-              "type": "Haste",
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
-                "type": "Random",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
+                "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "HasteTargets": 1,
-          "HasteAmount": 2000
-        },
         "tags": [
-          "Haste"
+          "HasteReference"
         ]
       },
       "Shielded": {

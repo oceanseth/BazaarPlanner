@@ -1,0 +1,95 @@
+{
+  "name": "Medic's Flame",
+  "cardId": "7e32e9be-23d1-4d3f-a103-0a0db10bc4f4",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Mak",
+    "Jules",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "HealReference",
+    "RegenReference",
+    "BurnReference"
+  ],
+  "text": [
+    "When you Heal or Regen, your items gain +(1 » 2) Burn"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Priority": "Low"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedRegen",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

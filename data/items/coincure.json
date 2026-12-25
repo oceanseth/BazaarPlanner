@@ -26,7 +26,7 @@
     "Toxic": "Your items gain Poison equal to 20% of this item's value",
     "Fiery": "Your items gain Burn equal to 20% of this item's value",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Weapons and Heal items have +25% Crit Chance",
+    "Deadly": "Your Weapons and Heal items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage gain",
     "Mossy": "Your items gain Regen equal to 20% of this item's value"
@@ -144,23 +144,39 @@
       },
       "2": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedHeal",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
             }
-          ]
+          },
+          "AttributeType": "SellPrice",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "ModifyAttribute",
@@ -480,7 +496,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

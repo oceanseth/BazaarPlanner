@@ -16,7 +16,7 @@
     "Golden": "This has double value",
     "Heavy": "When you use a Dragon, Slow an item 1 second(s)",
     "Icy": "When you use a Dragon, Freeze an item 0.5 second(s)",
-    "Turbo": "When you use a Dragon, Haste it 1 second(s)",
+    "Turbo": "When you use a Dragon, Haste an item 1 second(s)",
     "Shielded": "When you use a Dragon, Shield 20",
     "Restorative": "When you use a Dragon, Heal 20",
     "Toxic": "When you use a Dragon, Poison 2",
@@ -200,7 +200,8 @@
             "Action": {
               "type": "Haste",
               "Target": {
-                "type": "TriggerSource",
+                "type": "Random",
+                "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "Attribute",
                   "Attribute": "CooldownMax",
@@ -370,7 +371,6 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",

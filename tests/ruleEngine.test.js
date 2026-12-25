@@ -132,6 +132,25 @@ test('Transform swaps the item for the fight and puts the original back', () => 
     expect(a.me.board.items.map(i => i.name)).toEqual(['Dummy', 'Egg']);
 });
 
+test('Mirror copies the item as built, with its own enchantment on top', () => {
+    const left = { type: 'Positional', TargetMode: 'LeftCard' };
+    const query = { Groups: [{ Filters: [{ type: 'SpawnFilterTarget', Target: left }] }], Limit: 1 };
+    card('Glass', { cooldown: 1, enchants: { Obsidian: {} }, abilities: [{ Trigger: fired, Action: { type: 'MirrorTransform', Target: SELF, SpawnContext: query } }] });
+    const copyOf = (source, glass = {}) => {
+        const a = arena({ items: [source, { name: 'Glass', ...glass }] }, tough).start().run(1.5);
+        expect(a.me.board.items.length).toBe(2);
+        return a.item(1);
+    };
+    expect(copyOf({ name: 'Knife', tier: 1 })).toMatchObject({ damage: 20, tier: 1 });
+    expect(copyOf({ name: 'Knife', enchant: 'Radiant' }).enchant).toBe('Radiant');
+    expect(copyOf({ name: 'Knife', enchant: 'Radiant' }, { enchant: 'Obsidian' })).toMatchObject({ damage: 20, enchant: 'Obsidian' });
+});
+
+test('UniqueCardCount counts each card once', () => {
+    card('Census', { attributes: { DamageAmount: 1 }, auras: [{ Action: add('DamageAmount', { type: 'UniqueCardCount', Target: mine() }) }] });
+    expect(arena({ items: ['Knife', 'Knife', 'Dummy', 'Census'] }, tough).start().item(3).damage).toBe(4);
+});
+
 test('two items that use each other do not hang the fight', () => {
     const echo = { Trigger: { type: 'ItemUsed', Subject: mine({ ExcludeSelf: true }) }, Action: { type: 'ForceUse', Target: SELF } };
     card('Ping', { cooldown: 1, abilities: [echo] });

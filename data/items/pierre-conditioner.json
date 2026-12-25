@@ -16,18 +16,18 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When you use a Core, Slow an item 1 seconds",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "This Freezes for twice as long",
-    "Turbo": "When you use a Core, Haste an item 1 second(s)",
-    "Shielded": "When you use a Core, Shield 30",
-    "Restorative": "When you use a Core, Heal 30",
-    "Toxic": "When you use a Core, Poison 3",
-    "Fiery": "When you use a Core, Burn 3",
+    "Turbo": "Haste 2 items 1 second(s)",
+    "Shielded": "Shield 75",
+    "Restorative": "Heal 75",
+    "Toxic": "Poison 7",
+    "Fiery": "Burn 7",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "Your Cores have +40% Crit Chance",
-    "Obsidian": "When you use a Core, deal 30 Damage",
-    "Mossy": "When you use a Core, Regen 3"
+    "Deadly": "Your items have +25% Crit Chance",
+    "Obsidian": "Deal 75 Damage",
+    "Mossy": "Regen 7"
   },
   "rules": {
     "tiers": {
@@ -105,18 +105,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Core"
-                  ],
-                  "Operator": "Any"
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Slow",
@@ -134,7 +123,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 1,
+          "SlowTargets": 2,
           "SlowAmount": 1000
         },
         "tags": [
@@ -164,18 +153,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Core"
-                  ],
-                  "Operator": "Any"
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Haste",
@@ -193,7 +171,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 1,
+          "HasteTargets": 2,
           "HasteAmount": 1000
         },
         "tags": [
@@ -204,18 +182,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Core"
-                  ],
-                  "Operator": "Any"
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -227,7 +194,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 30
+          "ShieldApplyAmount": 75
         },
         "tags": [
           "Shield"
@@ -237,18 +204,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Core"
-                  ],
-                  "Operator": "Any"
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerHeal",
@@ -260,7 +216,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 30
+          "HealAmount": 75
         },
         "tags": [
           "Heal"
@@ -282,7 +238,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 3
+          "PoisonApplyAmount": 7
         },
         "tags": [
           "Poison"
@@ -292,18 +248,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Core"
-                  ],
-                  "Operator": "Any"
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -315,7 +260,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 3
+          "BurnApplyAmount": 7
         },
         "tags": [
           "Burn"
@@ -351,24 +296,12 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 40,
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    },
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Core"
-                      ],
-                      "Operator": "Any"
-                    }
-                  ]
+                  "type": "CanCrit"
                 }
               }
             }
@@ -382,18 +315,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Core"
-                  ],
-                  "Operator": "Any"
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerDamage",
@@ -405,7 +327,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 30
+          "DamageAmount": 75
         },
         "tags": [
           "Weapon",
@@ -432,7 +354,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 3
+          "RegenApplyAmount": 7
         },
         "tags": [
           "Regen"

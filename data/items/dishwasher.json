@@ -202,7 +202,6 @@
         }
       },
       "8": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "DamageAmount",
@@ -225,7 +224,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Heated",

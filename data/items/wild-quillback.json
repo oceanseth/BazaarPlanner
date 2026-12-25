@@ -37,40 +37,19 @@
         "attributes": {
           "PoisonApplyAmount": 2,
           "RegenApplyAmount": 2
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "PoisonApplyAmount": 4,
           "RegenApplyAmount": 4
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "PoisonApplyAmount": 6,
           "RegenApplyAmount": 6
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

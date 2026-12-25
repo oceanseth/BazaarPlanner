@@ -1,7 +1,7 @@
 {
   "name": "Upgrade Hammer",
   "cardId": "19379b88-4fe5-474c-a254-d266c0435bf4",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Common",
     "Small",
@@ -29,13 +29,6 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {},
-        "abilities": [
-          "0"
-        ],
-        "auras": []
-      },
       "Gold": {
         "attributes": {},
         "abilities": [

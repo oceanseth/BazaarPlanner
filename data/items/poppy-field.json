@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "When you use a Weapon, Poison 6",
-    "Your items have +Damage equal to (50 » 100)% of the Poison on your enemy"
+    "Your items have +Damage equal to (50 » 100)% of the Poison on an enemy"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -126,7 +126,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_0",

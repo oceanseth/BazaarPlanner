@@ -13,8 +13,8 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Shield (25 » 50 » 75) for each Chilled item you have",
-    "Chilled: Chill another item"
+    "Shield (30 » 60 » 120) for each Chilled item you have",
+    "Chill another item"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -38,7 +38,7 @@
           "CooldownMax": 4000,
           "Multicast": 1,
           "ShieldApplyAmount": 0,
-          "Custom_0": 25,
+          "Custom_0": 30,
           "Custom_2": 0
         },
         "abilities": [
@@ -52,7 +52,7 @@
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 50
+          "Custom_0": 60
         },
         "abilities": [
           "0",
@@ -65,7 +65,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 75
+          "Custom_0": 120
         },
         "abilities": [
           "0",
@@ -183,22 +183,6 @@
             }
           }
         },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Self",
-              "Conditions": {
-                "type": "Attribute",
-                "Attribute": "Chilled",
-                "ComparisonOperator": "NotEqual",
-                "ComparisonValue": 0
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ],
         "Priority": "Low"
       }
     },

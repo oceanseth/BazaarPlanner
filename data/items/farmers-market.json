@@ -27,7 +27,7 @@
     "Toxic": "When you Regen, Poison 4",
     "Fiery": "When you Regen, Burn 4",
     "Shiny": "This has double Food sell value bonus",
-    "Deadly": "Your Regen items have +40% Crit Chance",
+    "Deadly": "Your Regen items have +50% Crit Chance",
     "Radiant": "Your Regen items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you Regen, deal 40 Damage",
     "Mossy": "This has double Regen gain"
@@ -356,7 +356,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 40,
+              "Value": 50,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

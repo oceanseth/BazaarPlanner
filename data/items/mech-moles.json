@@ -13,18 +13,18 @@
     "DamageReference",
     "ShieldReference"
   ],
-  "cooldown": 5,
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Deal 8 Damage",
-    "Shield 8",
-    "When you Haste this, your items gain (4 » 8 » 12 » 16) Damage and (4 » 8 » 12 » 16) Shield"
+    "Deal 10 Damage",
+    "Shield 10",
+    "When you Haste this, your items gain (5 » 10 » 15 » 20) Damage and (5 » 10 » 15 » 20) Shield"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
+    "Heavy": "Slow 2 items 2 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
+    "Turbo": "Haste 2 items 2 second(s)",
     "Shielded": "This has double Shield",
     "Restorative": "When you Haste this, your items gain 5 Heal",
     "Toxic": "When you Haste this, your items gain 1 Poison",
@@ -39,30 +39,30 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 6000,
           "Multicast": 1,
-          "DamageAmount": 8,
-          "ShieldApplyAmount": 8,
-          "Custom_0": 4,
-          "Custom_1": 4
+          "DamageAmount": 10,
+          "ShieldApplyAmount": 10,
+          "Custom_0": 5,
+          "Custom_1": 5
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 8,
-          "Custom_1": 8
+          "Custom_0": 10,
+          "Custom_1": 10
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 12,
-          "Custom_1": 12
+          "Custom_0": 15,
+          "Custom_1": 15
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 16,
-          "Custom_1": 16
+          "Custom_0": 20,
+          "Custom_1": 20
         }
       }
     },
@@ -198,7 +198,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 1000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -250,7 +250,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 1000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "When you sell a Truffle, your leftmost and rightmost items permanently gain (1 » 2 » 3) value",
-    "When you buy this and at the start of each day, get a Truffle"
+    "When you buy or upgrade this and at the start of each day, get a Truffle"
   ],
   "enchants": {
     "Golden": "This has double value gain",

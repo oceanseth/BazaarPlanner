@@ -1,0 +1,38 @@
+{
+  "name": "Side Quests",
+  "cardId": "32bbe45a-d8a3-4d7d-a953-2968cc76359d",
+  "tier": 0,
+  "tags": [
+    "Mak",
+    "Skill",
+    "Gold",
+    "QuestReference"
+  ],
+  "text": [
+    "When you complete a quest, gain (3 » 6 » 9 » 12) Gold"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 12
+        }
+      }
+    }
+  }
+}

@@ -20,15 +20,15 @@
     "Heavy": "This Slows for twice as long",
     "Icy": "Freeze all enemy items 0.5 second(s)",
     "Turbo": "Haste your items 1 second(s)",
-    "Shielded": "Shield 80",
-    "Restorative": "Heal 80",
-    "Toxic": "Poison 8",
+    "Shielded": "Shield 60",
+    "Restorative": "Heal 60",
+    "Toxic": "Poison 6",
     "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items gain 40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 80 Damage",
-    "Mossy": "Regen 8"
+    "Obsidian": "Deal 60 Damage",
+    "Mossy": "Regen 6"
   },
   "rules": {
     "tiers": {
@@ -205,7 +205,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 60
         },
         "tags": [
           "Shield"
@@ -227,7 +227,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 80
+          "HealAmount": 60
         },
         "tags": [
           "Heal"
@@ -249,7 +249,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 8
+          "PoisonApplyAmount": 6
         },
         "tags": [
           "Poison"
@@ -344,7 +344,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 80
+          "DamageAmount": 60
         },
         "tags": [
           "Weapon",
@@ -371,7 +371,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 8
+          "RegenApplyAmount": 6
         },
         "tags": [
           "Regen"

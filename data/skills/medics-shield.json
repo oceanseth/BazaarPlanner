@@ -1,36 +1,30 @@
 {
-  "name": "Combat Medic",
-  "cardId": "83d940dd-4b3d-4b0c-9f46-43d0041f5626",
-  "tier": 1,
+  "name": "Medic's Shield",
+  "cardId": "96697fe9-291c-4a05-9048-2fc8c80d4bf5",
+  "tier": 2,
   "tags": [
-    "Jules",
-    "Mak",
     "Pygmalien",
+    "Jules",
     "Karnok",
     "TheDragons",
     "Skill",
     "HealReference",
     "RegenReference",
-    "Crit"
+    "ShieldReference"
   ],
   "text": [
-    "When you Heal or Regen, an item gains (3 » 6 » 9)% Crit Chance"
+    "When you Heal or Regen, your items gain +(5 » 10) Shield"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 3
-        }
-      },
       "Gold": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 5
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 9
+          "Custom_0": 10
         }
       }
     },
@@ -50,26 +44,17 @@
             "AttributeType": "Custom_0",
             "Target": {
               "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
             }
           },
-          "AttributeType": "CritChance",
+          "AttributeType": "ShieldApplyAmount",
           "Operation": "Add",
           "Duration": {
             "type": "DeterminantDuration",
             "DurationType": "UntilEndOfCombat"
           },
-          "TargetCount": 1,
           "Target": {
-            "type": "Random",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "CanCrit"
-            }
+            "type": "Section",
+            "TargetSection": "SelfHand"
           }
         },
         "Priority": "Low"
@@ -89,26 +74,17 @@
             "AttributeType": "Custom_0",
             "Target": {
               "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
             }
           },
-          "AttributeType": "CritChance",
+          "AttributeType": "ShieldApplyAmount",
           "Operation": "Add",
           "Duration": {
             "type": "DeterminantDuration",
             "DurationType": "UntilEndOfCombat"
           },
-          "TargetCount": 1,
           "Target": {
-            "type": "Random",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "CanCrit"
-            }
+            "type": "Section",
+            "TargetSection": "SelfHand"
           }
         },
         "Priority": "Low"

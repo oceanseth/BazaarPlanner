@@ -29,7 +29,7 @@
     "Toxic": "When your items start Flying, Poison equal to 10% of this item's Shield",
     "Fiery": "When your items start Flying, Burn equal to 10% of this item's Shield",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your items have +40% Crit Chance",
+    "Deadly": "Your items have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When your items start Flying, deal Damage equal to this item's Shield",
     "Mossy": "When your items start Flying, Regen equal to 10% of this item's Shield"
@@ -511,7 +511,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 40,
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

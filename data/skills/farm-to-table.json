@@ -84,7 +84,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "PlayerModifyAttribute",
           "Value": {

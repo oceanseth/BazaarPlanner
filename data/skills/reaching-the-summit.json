@@ -14,18 +14,18 @@
     "Crit"
   ],
   "text": [
-    "When you Freeze, your items gain (3 » 6)% Crit Chance"
+    "When you Freeze, your items gain (4 » 8)% Crit Chance"
   ],
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 4
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 8
         }
       }
     },

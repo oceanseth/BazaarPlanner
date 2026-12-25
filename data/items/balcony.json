@@ -24,7 +24,7 @@
     "Toxic": "When you use the Property to the left, Poison 5",
     "Fiery": "When you use the Property to the left, Burn 5",
     "Shiny": "The Property to the left has +1 Multicast",
-    "Deadly": "The Property to the left has +50% Crit Chance",
+    "Deadly": "The Property to the left has +40% Crit Chance",
     "Radiant": "The Property to the left is affected by Freeze and Slow for half as long",
     "Obsidian": "When you use the Property to the left, deal 50 Damage",
     "Mossy": "When you use the Property to the left, Regen 5"
@@ -421,7 +421,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 40,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

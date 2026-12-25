@@ -25,7 +25,7 @@
     "Toxic": "When you use an adjacent item, Poison 2",
     "Fiery": "When you use an adjacent item, Burn 2",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Adjacent items have +50% Crit Chance",
+    "Deadly": "Adjacent items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you use an adjacent item, deal 20 Damage",
     "Mossy": "When you use an adjacent item, Regen 2"
@@ -356,7 +356,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 40,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

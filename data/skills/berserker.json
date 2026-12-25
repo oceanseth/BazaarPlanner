@@ -9,7 +9,7 @@
     "Cooldown"
   ],
   "text": [
-    "While your enemy has more Health than you, your Weapons' Cooldowns are reduced by (5 » 10 » 15)%"
+    "While an enemy has more Health than you, your Weapons' Cooldowns are reduced by (5 » 10 » 15)%"
   ],
   "rules": {
     "tiers": {

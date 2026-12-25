@@ -18,18 +18,18 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
+    "Heavy": "When your items start Flying, Slow 1 item 1 second(s)",
+    "Icy": "When your items start Flying, Freeze an item 0.5 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 70",
-    "Restorative": "Heal 70",
-    "Toxic": "Poison 7",
-    "Fiery": "Burn 7",
+    "Shielded": "When your items start Flying, Shield 20",
+    "Restorative": "When your items start Flying, Heal 20",
+    "Toxic": "When your items start Flying, Poison 2",
+    "Fiery": "When your items start Flying, Burn 2",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Adjacent items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 70 Damage",
-    "Mossy": "Regen 7"
+    "Obsidian": "When your items start Flying, deal 20 Damage",
+    "Mossy": "When your items start Flying, Regen 2"
   },
   "rules": {
     "tiers": {
@@ -153,7 +153,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Slow",
@@ -171,7 +175,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -182,7 +186,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Freeze",
@@ -195,7 +203,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -224,7 +232,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -236,7 +248,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 70
+          "ShieldApplyAmount": 20
         },
         "tags": [
           "Shield"
@@ -246,7 +258,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -258,7 +274,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 70
+          "HealAmount": 20
         },
         "tags": [
           "Heal"
@@ -268,7 +284,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -280,7 +300,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 7
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -290,7 +310,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -302,7 +326,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 7
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -361,7 +385,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerDamage",
@@ -373,7 +401,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 70
+          "DamageAmount": 20
         },
         "tags": [
           "Weapon",
@@ -384,7 +412,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",
@@ -400,7 +432,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 7
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

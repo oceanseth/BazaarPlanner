@@ -278,6 +278,7 @@ const VALUES = {
     },
     CardAttributeAggregate: (v, ctx) => sum(resolve(v.Target, ctx).map(c => attr(c, v.AttributeType))),
     CardCount: (v, ctx) => resolve(v.Target, ctx).length,
+    UniqueCardCount: (v, ctx) => new Set(resolve(v.Target, ctx).map(c => c.cardId ?? c.name)).size,
     CardTagCount: (v, ctx) => {
         const all = resolve(v.Target, ctx).flatMap(c => tagsOf(c).filter(t => TYPE_TAGS.has(t)));
         return v.Distinct ? new Set(all).size : all.length;
@@ -816,6 +817,7 @@ const ACTIONS = {
     EnchantRemove: (a, ctx) => chosen(a, ctx, 'EnchantRemoveTargets').forEach(removeEnchant),
     Upgrade: (a, ctx) => chosen(a, ctx, 'UpgradeTargets').forEach(c => upgrade(c, a.UpgradeToTier)),
     Transform: (a, ctx) => chosen(a, ctx, 'TransformTargets').forEach(c => transform(c, a.SpawnContext, ctx)),
+    MirrorTransform: (a, ctx) => resolve(a.Target, ctx).forEach(c => transform(c, a.SpawnContext, ctx, mirrored(c, a.SpawnContext, ctx))),
     TransformDestroyed: (a, ctx) => chosen(a, ctx, 'TransformTargets').forEach(c => transform(c, a.SpawnContext, ctx)),
     AddTagsList: (a, ctx) => chosen(a, ctx).forEach(c => addTags(c, a.Tags)),
     AddTagsRandom: (a, ctx) => {
@@ -921,8 +923,19 @@ function spawnPool(query, ctx, original) {
     return pools[0] ?? [];
 }
 
-function transform(card, query, ctx) {
-    const pool = spawnPool(query, ctx, card);
+/** The items a Mirror copies, as built: same tier, enchantment and bonuses. Mirror's own enchantment wins. */
+function mirrored(card, query, ctx) {
+    const targets = query.Groups.flatMap(g => g.Filters.flatMap(f => resolve(f.Target, ctx))).filter(c => c !== card);
+    return targets.map(c => {
+        const data = structuredClone(c.startItemData);
+        data.tier = c.tier;
+        if (card.enchant && c.enchants?.[card.enchant]) data.enchant = card.enchant;
+        return data;
+    });
+}
+
+function transform(card, query, ctx, copyOf) {
+    const pool = copyOf ?? spawnPool(query, ctx, card);
     const battle = battleOf(ctx.card);
     if (!pool.length || card.rarity === 'Legendary' || !card.board) return;
     const keepEnchant = !query.Behaviors?.some(b => b.type === 'SpawnBehaviorInheritEnchantment' && !b.Inherits);
@@ -931,11 +944,11 @@ function transform(card, query, ctx) {
     let room = card.size;
     const copies = [];
     for (let i = 0; i < count; i++) {
-        const fitting = pool.filter(d => sizeOf(d) <= room);
+        const fitting = pool.filter(d => card.constructor.sizeOf(d) <= room);
         if (!fitting.length) break;
         const data = structuredClone(battle.pickRandom(fitting));
-        data.tier = Math.max(data.tier, TIERS.indexOf(tierName(card)));
-        if (keepEnchant && card.enchant && data.enchants?.[card.enchant]) data.enchant = card.enchant;
+        if (!copyOf) data.tier = Math.max(data.tier, TIERS.indexOf(tierName(card)));
+        if (!copyOf && keepEnchant && card.enchant && data.enchants?.[card.enchant]) data.enchant = card.enchant;
         delete data.rarity;
         const copy = new card.constructor(data, board);
         copy.setIndex(card.startIndex + card.size - room);
@@ -957,7 +970,6 @@ function transform(card, query, ctx) {
         emit(board, { type: 'CardTransformed', subject: copy, source: ctx.card, target: copy });
     });
 }
-const sizeOf = d => (d.tags.includes('Small') ? 1 : d.tags.includes('Medium') ? 2 : 3);
 
 /** Puts transformed items back when the board resets. */
 function undoTransforms(board) {

@@ -11,17 +11,17 @@
     "TempoReference",
     "Crit"
   ],
-  "cooldown": 4,
+  "cooldown": 3,
   "ammo": null,
   "text": [
-    "Deal (5 » 10 » 20 » 40) Damage",
+    "Deal (8 » 16 » 32 » 64) Damage",
     "1 Tempo : This gains +50% Crit Chance"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 2 second(s)",
+    "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 2 second(s)",
+    "Turbo": "Haste an item 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -36,26 +36,26 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 3000,
           "Multicast": 1,
-          "DamageAmount": 5,
+          "DamageAmount": 8,
           "Custom_0": 50,
           "TempoCost": 1
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 10
+          "DamageAmount": 16
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 32
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 64
         }
       }
     },
@@ -152,7 +152,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -204,7 +204,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

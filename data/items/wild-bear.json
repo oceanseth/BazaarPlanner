@@ -164,7 +164,6 @@
         }
       },
       "8": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",
@@ -187,7 +186,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",

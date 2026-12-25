@@ -41,18 +41,47 @@
           "ChargeAmount": 3000,
           "ChargeTargets": 10,
           "FlyingTargets": 1,
-          "TransformTargets": 1
-        }
+          "TransformTargets": 1,
+          "Custom_0": 2,
+          "Custom_1": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "8"
+        ]
       },
       "Gold": {
         "attributes": {
           "ChargeAmount": 4000
-        }
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "8"
+        ]
       },
       "Diamond": {
         "attributes": {
           "ChargeAmount": 5000
-        }
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "8"
+        ]
       }
     },
     "abilities": {
@@ -158,7 +187,13 @@
               }
             ],
             "SelectionMethod": "Sequential",
-            "Limit": 2,
+            "Limit": {
+              "type": "CardAttribute",
+              "AttributeType": "Custom_0",
+              "Target": {
+                "type": "Self"
+              }
+            },
             "Behaviors": [
               {
                 "type": "SpawnBehaviorAllowDuplicates",
@@ -187,6 +222,53 @@
           }
         },
         "Priority": "Highest"
+      }
+    },
+    "auras": {
+      "8": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

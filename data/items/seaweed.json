@@ -9,7 +9,7 @@
     "Food",
     "Heal"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Heal 20",
@@ -34,7 +34,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "HealAmount": 20,
           "Custom_0": 5

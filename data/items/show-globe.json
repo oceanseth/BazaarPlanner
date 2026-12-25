@@ -11,7 +11,7 @@
     "BurnReference",
     "RegenReference"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Burn 2",
@@ -29,7 +29,7 @@
     "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
-    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal Damage equal to 5 times this item's Burn",
     "Mossy": "This has double Regen"
   },
@@ -37,7 +37,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "BurnApplyAmount": 2,
           "RegenApplyAmount": 2,
@@ -451,33 +451,10 @@
         }
       },
       "Radiant": {
-        "auras": {
-          "e1": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentFreezeReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          },
-          "e2": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentSlowReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          }
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {

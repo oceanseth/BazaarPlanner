@@ -8,7 +8,7 @@
     "Tool",
     "Charge"
   ],
-  "cooldown": 12,
+  "cooldown": 10,
   "ammo": null,
   "text": [
     "Charge all your Food 1 second"
@@ -18,22 +18,22 @@
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 50",
-    "Restorative": "Heal 50",
-    "Toxic": "Poison 5",
-    "Fiery": "Burn 5",
+    "Shielded": "Shield 10",
+    "Restorative": "Heal 10",
+    "Toxic": "Poison 1",
+    "Fiery": "Burn 1",
     "Shiny": "This has +2 Multicast",
-    "Deadly": "Your items gain 10% Crit Chance",
+    "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 50 Damage",
-    "Mossy": "Regen 5"
+    "Obsidian": "Deal 10 Damage",
+    "Mossy": "Regen 1"
   },
   "multicast": "(4/6)",
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 12000,
+          "CooldownMax": 10000,
           "Multicast": 4,
           "ChargeAmount": 1000
         }
@@ -180,7 +180,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 50
+          "ShieldApplyAmount": 10
         },
         "tags": [
           "Shield"
@@ -202,7 +202,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 50
+          "HealAmount": 10
         },
         "tags": [
           "Heal"
@@ -224,7 +224,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 5
+          "PoisonApplyAmount": 1
         },
         "tags": [
           "Poison"
@@ -246,7 +246,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 5
+          "BurnApplyAmount": 1
         },
         "tags": [
           "Burn"
@@ -269,30 +269,18 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 20,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
+                  "type": "CanCrit"
                 }
               }
             }
@@ -325,7 +313,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 50
+          "DamageAmount": 10
         },
         "tags": [
           "Weapon",
@@ -352,7 +340,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 5
+          "RegenApplyAmount": 1
         },
         "tags": [
           "Regen"

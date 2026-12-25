@@ -1,56 +1,59 @@
 {
   "name": "Bomb Voyage",
   "cardId": "49c93b98-cd66-4d3a-923c-c4e2871e87fb",
-  "tier": 2,
+  "tier": 1,
   "tags": [
     "Stelle",
     "Medium",
     "Weapon",
     "Vehicle",
     "Damage",
-    "Burn",
+    "Flying",
     "FlyingReference",
     "DamageReference",
-    "BurnReference"
+    "HasteReference"
   ],
-  "cooldown": 6,
+  "cooldown": 4,
   "ammo": null,
   "text": [
-    "Deal (50 » 100) Damage",
-    "Burn (5 » 10)",
-    "When this stops Flying, destroy it",
-    "When this is destroyed, deal 10 times this item's Damage and Burn"
+    "This starts or stops Flying",
+    "When you Haste, this gains (20 » 40 » 80) Damage",
+    "When this stops Flying, deal 40 Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When this is destroyed, Slow 4 items 4 second(s)",
-    "Icy": "When this is destroyed, Freeze 2 item(s) 4 second(s)",
-    "Turbo": "When this is destroyed, Haste 4 items 4 second(s)",
-    "Shielded": "When this is destroyed, Shield equal to 10 times this item's Damage",
-    "Restorative": "When this is destroyed, Heal equal to 10 times this item's Damage",
-    "Toxic": "When this is destroyed, Poison equal to this item's Damage",
-    "Fiery": "This has double Burn",
-    "Shiny": "This has double Damage",
-    "Deadly": "When this is Destroyed, your items gain 50% Crit Chance",
-    "Radiant": "This is immune to Freeze and Slow",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
+    "Shielded": "When this stops Flying, Shield equal to this item's Damage",
+    "Restorative": "When this stops Flying, Heal equal to this item's Damage",
+    "Toxic": "When this stops Flying, Poison equal to 10% of this item's Damage",
+    "Fiery": "When this stops Flying, Burn equal to 10% of this item's Damage",
+    "Shiny": "This has double Damage gain",
+    "Deadly": "Your items have +25% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
-    "Mossy": "When this is destroyed, Regen equal to this item's Damage"
+    "Mossy": "When this stops Flying, Regen equal to 10% of this item's Damage"
   },
   "rules": {
     "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "DamageAmount": 40,
+          "Custom_0": 20,
+          "Custom_8": 0
+        }
+      },
       "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
-          "Multicast": 1,
-          "DamageAmount": 50,
-          "BurnApplyAmount": 5,
-          "Custom_1": 0
+          "Custom_0": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 100,
-          "BurnApplyAmount": 10
+          "Custom_0": 80
         }
       }
     },
@@ -60,78 +63,48 @@
           "type": "CardFired"
         },
         "Action": {
-          "type": "PlayerDamage",
+          "type": "FlyingToggle",
           "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Opponent"
-          }
-        }
-      },
-      "1": {
-        "Trigger": {
-          "type": "CardFired"
-        },
-        "Action": {
-          "type": "PlayerBurnApply",
-          "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Opponent"
-          }
-        }
-      },
-      "2": {
-        "Trigger": {
-          "type": "BeforeCardDestroyed",
-          "Subject": {
             "type": "Self"
           }
         },
-        "Action": {
-          "type": "And",
-          "Actions": [
-            {
-              "type": "PlayerDamage",
-              "ReferenceValue": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 10,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            },
-            {
-              "type": "PlayerBurnApply",
-              "ReferenceValue": {
-                "type": "CardAttribute",
-                "AttributeType": "BurnApplyAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 10,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          ]
-        },
         "Priority": "Immediate"
       },
-      "3": {
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "2": {
         "Trigger": {
           "type": "CardStoppedFlying",
           "Subject": {
@@ -139,13 +112,30 @@
           }
         },
         "Action": {
-          "type": "Disable",
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_8",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
           "Target": {
             "type": "Self"
           }
-        },
-        "Prerequisites": [],
-        "Priority": "Low"
+        }
       }
     },
     "enchants": {
@@ -169,10 +159,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "BeforeCardDestroyed",
-              "Subject": {
-                "type": "Self"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Slow",
@@ -190,8 +177,8 @@
           }
         },
         "attributes": {
-          "SlowTargets": 4,
-          "SlowAmount": 4000
+          "SlowTargets": 2,
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -201,10 +188,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "BeforeCardDestroyed",
-              "Subject": {
-                "type": "Self"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Freeze",
@@ -216,8 +200,8 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
-          "FreezeAmount": 4000
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"
@@ -227,10 +211,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "BeforeCardDestroyed",
-              "Subject": {
-                "type": "Self"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Haste",
@@ -248,8 +229,8 @@
           }
         },
         "attributes": {
-          "HasteTargets": 4,
-          "HasteAmount": 4000
+          "HasteTargets": 2,
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"
@@ -259,7 +240,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "BeforeCardDestroyed",
+              "type": "CardStoppedFlying",
               "Subject": {
                 "type": "Self"
               }
@@ -289,7 +270,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 10,
+                  "Value": 1,
                   "ShouldRound": true
                 }
               },
@@ -310,7 +291,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "BeforeCardDestroyed",
+              "type": "CardStoppedFlying",
               "Subject": {
                 "type": "Self"
               }
@@ -340,7 +321,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 10,
+                  "Value": 1,
                   "ShouldRound": true
                 }
               },
@@ -361,7 +342,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "BeforeCardDestroyed",
+              "type": "CardStoppedFlying",
               "Subject": {
                 "type": "Self"
               }
@@ -391,7 +372,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 1,
+                  "Value": 0.1,
                   "ShouldRound": true
                 }
               },
@@ -409,12 +390,63 @@
         ]
       },
       "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardStoppedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
         "auras": {
           "e1": {
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "BurnApplyAmount",
+              "AttributeType": "Custom_0",
               "Operation": "Multiply",
               "Value": 2,
               "Target": {
@@ -424,43 +456,17 @@
           }
         },
         "tags": [
-          "BurnReference"
+          "DamageReference"
         ]
       },
-      "Shiny": {
+      "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "DamageAmount",
-              "Operation": "Multiply",
-              "Value": 2,
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        }
-      },
-      "Deadly": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "BeforeCardDestroyed",
-              "Subject": {
-                "type": "Self"
-              }
-            },
-            "Action": {
-              "type": "ModifyAttribute",
-              "Value": 50,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -473,8 +479,7 @@
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [
@@ -484,7 +489,8 @@
       "Radiant": {
         "attributes": {
           "PercentSlowReduction": 100,
-          "PercentFreezeReduction": 100
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {
@@ -510,7 +516,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "BeforeCardDestroyed",
+              "type": "CardStoppedFlying",
               "Subject": {
                 "type": "Self"
               }
@@ -544,7 +550,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 1,
+                  "Value": 0.1,
                   "ShouldRound": true
                 }
               },

@@ -8,33 +8,35 @@
     "Property",
     "FreezeReference",
     "SlowReference",
+    "Heal",
     "Charge"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you Slow or Freeze one of your items, Charge it (1 » 1.5) second(s)"
+    "When you Slow or Freeze one of your items, Charge it (1 » 1.5) second(s) and Heal 25"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "When you Freeze or Slow one of your items, Slow an item 1 second(s)",
     "Icy": "When you Freeze or Slow one of your items, Freeze an item 0.5 second(s)",
     "Turbo": "When you Freeze or Slow one of your items, Haste an item 1 second(s)",
-    "Shielded": "When you Freeze or Slow one of your items, Shield 30",
-    "Restorative": "This has +30 Heal",
-    "Toxic": "When you Freeze or Slow one of your items, Poison 3",
-    "Fiery": "When you Freeze or Slow one of your items, Burn 3",
-    "Shiny": "This has double Charge",
+    "Shielded": "When you Freeze or Slow one of your items, Shield equal to this item's Heal",
+    "Restorative": "This has double Heal",
+    "Toxic": "When you Freeze or Slow one of your items, Poison equal to 20% of this item's Heal",
+    "Fiery": "When you Freeze or Slow one of your items, Burn equal to 20% of this item's Heal",
+    "Shiny": "This has double Charge and Heal",
     "Deadly": "Your items have +30% Crit Chance",
     "Radiant": "Your items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you Freeze or Slow one of your items, deal 30 Damage",
-    "Mossy": "When you Freeze or Slow one of your items, Regen 3"
+    "Obsidian": "When you Freeze or Slow one of your items, deal Damage equal to this item's Heal",
+    "Mossy": "When you Freeze or Slow one of your items, Regen equal to 20% of this item's Heal"
   },
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "ChargeAmount": 1000
+          "ChargeAmount": 1000,
+          "HealAmount": 25
         }
       },
       "Diamond": {
@@ -64,7 +66,28 @@
         },
         "Priority": "High"
       },
-      "3": {
+      "4": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "PlayerHeal",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Priority": "High"
+      },
+      "5": {
         "Trigger": {
           "type": "CardPerformedFreeze",
           "Subject": {
@@ -80,6 +103,27 @@
           "type": "Charge",
           "Target": {
             "type": "TriggerTarget"
+          }
+        },
+        "Priority": "High"
+      },
+      "6": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "PlayerHeal",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
           }
         },
         "Priority": "High"
@@ -106,31 +150,41 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
                 }
-              ]
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Slow",
@@ -159,31 +213,35 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                }
-              ]
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Freeze",
@@ -206,31 +264,41 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
                 }
-              ]
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Haste",
@@ -259,31 +327,35 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                }
-              ]
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -294,16 +366,52 @@
             }
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "HealAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "ShieldApplyAmount": 30
+          "ShieldApplyAmount": 0
         },
         "tags": [
           "Shield"
         ]
       },
       "Restorative": {
-        "attributes": {
-          "HealAmount": 30
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
         },
         "tags": [
           "HealReference"
@@ -313,31 +421,35 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                }
-              ]
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -348,8 +460,33 @@
             }
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "HealAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "PoisonApplyAmount": 3
+          "PoisonApplyAmount": 0
         },
         "tags": [
           "Poison"
@@ -359,31 +496,35 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                }
-              ]
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -394,8 +535,33 @@
             }
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "HealAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "BurnApplyAmount": 3
+          "BurnApplyAmount": 0
         },
         "tags": [
           "Burn"
@@ -408,6 +574,18 @@
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "ChargeAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
               "Operation": "Multiply",
               "Value": 2,
               "Target": {
@@ -468,31 +646,35 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                }
-              ]
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerDamage",
@@ -503,8 +685,33 @@
             }
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "HealAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "DamageAmount": 30
+          "DamageAmount": 0
         },
         "tags": [
           "Weapon",
@@ -515,31 +722,39 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                },
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  },
-                  "Target": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand"
-                  }
-                }
-              ]
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",
@@ -554,8 +769,33 @@
             }
           }
         },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "HealAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
         "attributes": {
-          "RegenApplyAmount": 3
+          "RegenApplyAmount": 0
         },
         "tags": [
           "Regen"

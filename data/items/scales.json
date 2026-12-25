@@ -11,7 +11,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Charge adjacent items (1 » 2) second(s)",
+    "Charge adjacent items (1 » 1.5) second(s)",
     "If you have the same amount of items on both sides of this, Charge all other items instead"
   ],
   "enchants": {
@@ -19,15 +19,15 @@
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield 100",
-    "Restorative": "Heal 100",
-    "Toxic": "Poison 10",
-    "Fiery": "Burn 10",
+    "Shielded": "Shield 75",
+    "Restorative": "Heal 75",
+    "Toxic": "Poison 7",
+    "Fiery": "Burn 7",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Adjacent items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 100 Damage",
-    "Mossy": "Regen 10"
+    "Obsidian": "Deal 75 Damage",
+    "Mossy": "Regen 7"
   },
   "rules": {
     "tiers": {
@@ -42,7 +42,7 @@
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 2000
+          "ChargeAmount": 1500
         }
       }
     },
@@ -272,7 +272,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 100
+          "ShieldApplyAmount": 75
         },
         "tags": [
           "Shield"
@@ -294,7 +294,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 100
+          "HealAmount": 75
         },
         "tags": [
           "Heal"
@@ -316,7 +316,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 10
+          "PoisonApplyAmount": 7
         },
         "tags": [
           "Poison"
@@ -338,7 +338,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 10
+          "BurnApplyAmount": 7
         },
         "tags": [
           "Burn"
@@ -411,7 +411,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 100
+          "DamageAmount": 75
         },
         "tags": [
           "Weapon",
@@ -438,7 +438,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 10
+          "RegenApplyAmount": 7
         },
         "tags": [
           "Regen"

@@ -8,7 +8,7 @@
     "Vehicle",
     "Haste"
   ],
-  "cooldown": "(9/8/7)",
+  "cooldown": "(8/7/6)",
   "ammo": null,
   "text": [
     "Haste an item 1 second(s)",
@@ -20,21 +20,21 @@
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 20",
-    "Restorative": "Heal 20",
+    "Shielded": "Shield 25",
+    "Restorative": "Heal 25",
     "Toxic": "Poison 2",
     "Fiery": "Burn 2",
-    "Shiny": "This has +1 Multicast",
+    "Shiny": "This has double Multicast scaling",
     "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 20 Damage",
+    "Obsidian": "Deal 25 Damage",
     "Mossy": "Regen 2"
   },
   "rules": {
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 9000,
+          "CooldownMax": 8000,
           "Multicast": 1,
           "HasteAmount": 1000,
           "HasteTargets": 1
@@ -42,12 +42,12 @@
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 8000
+          "CooldownMax": 7000
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 7000
+          "CooldownMax": 6000
         }
       }
     },
@@ -214,7 +214,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 25
         },
         "tags": [
           "Shield"
@@ -236,7 +236,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 25
         },
         "tags": [
           "Heal"
@@ -294,7 +294,18 @@
               "type": "ModifyAttribute",
               "AttributeType": "Multicast",
               "Operation": "Add",
-              "Value": 1,
+              "Value": {
+                "type": "CardTagCount",
+                "Distinct": true,
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
               "Target": {
                 "type": "Self"
               }
@@ -352,7 +363,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 25
         },
         "tags": [
           "Weapon",

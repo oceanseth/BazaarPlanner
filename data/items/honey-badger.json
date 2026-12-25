@@ -13,7 +13,7 @@
   "cooldown": "(6/5/4/3)",
   "ammo": null,
   "text": [
-    "Deal 10 Damage",
+    "Deal 25 Damage",
     "When you gain Rage, Charge this 1 second(s)",
     "When you stop being Enraged, increase this item's Charge and Cooldown by 1 second"
   ],
@@ -38,7 +38,7 @@
         "attributes": {
           "CooldownMax": 6000,
           "Multicast": 1,
-          "DamageAmount": 10,
+          "DamageAmount": 25,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }

@@ -24,7 +24,7 @@
     "Restorative": ".. and your items gain (10 » 15 » 20) Heal",
     "Toxic": ".. and your items gain (2 » 3 » 4) Poison",
     "Fiery": ".. and your items gain (2 » 3 » 4) Burn",
-    "Deadly": "Your Food have +30% Crit Chance",
+    "Deadly": "Your Food have +40% Crit Chance",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage gain",
@@ -445,7 +445,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 30,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

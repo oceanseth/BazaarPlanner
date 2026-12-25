@@ -8,6 +8,7 @@
     "Weapon",
     "Relic",
     "Damage",
+    "Lifesteal",
     "CritReference",
     "PoisonReference"
   ],
@@ -15,7 +16,8 @@
   "ammo": null,
   "text": [
     "Deal (10 » 20 » 40 » 80) Damage",
-    "While your enemy is Poisoned, this has +(25 » 50 » 75 » 100)% Crit Chance"
+    "While an enemy is Poisoned, this has +(25 » 50 » 75 » 100)% Crit Chance",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",

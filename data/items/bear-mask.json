@@ -15,7 +15,7 @@
   "ammo": null,
   "text": [
     "The first time any item is used, gain 30 Rage",
-    "When you Enrage, gain (10 » 15 » 20)% Max Health"
+    "When you Enrage, gain (1000 » 2000 » 3000) Max Health"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -37,7 +37,7 @@
       "Silver": {
         "attributes": {
           "RageApplyAmount": 30,
-          "Custom_0": 10,
+          "Custom_0": 1000,
           "Custom_1": 0
         },
         "abilities": [
@@ -49,7 +49,7 @@
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 15
+          "Custom_0": 2000
         },
         "abilities": [
           "0",
@@ -60,7 +60,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 20
+          "Custom_0": 3000
         },
         "abilities": [
           "0",
@@ -116,27 +116,10 @@
           "type": "PlayerModifyAttribute",
           "AttributeType": "HealthMax",
           "Value": {
-            "type": "PlayerAttributeUnscaled",
-            "AttributeType": "HealthMax",
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
             "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "Custom_0",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.01,
-                  "ShouldRound": false
-                }
-              },
-              "ShouldRound": true
+              "type": "Self"
             }
           },
           "Operation": "Add",
@@ -194,7 +177,6 @@
     },
     "auras": {
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_0",

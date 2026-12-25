@@ -7,13 +7,14 @@
     "Small",
     "Apparel",
     "Rage",
-    "FreezeReference"
+    "FreezeReference",
+    "SlowReference"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
     "When you use an adjacent item, gain (3 » 6 » 9) Rage",
-    "Adjacent items are affected by Freeze for half as long"
+    "Adjacent items are affected by Freeze and Slow for half as long"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -25,8 +26,8 @@
     "Toxic": "When you use an adjacent item, Poison 3",
     "Fiery": "When you use an adjacent item, Burn 3",
     "Shiny": "This has double Rage gain",
-    "Deadly": "Adjacent items have +20% Crit Chance",
-    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Deadly": "Your items have +20% Crit Chance",
+    "Radiant": "Adjacent items cannot be Frozen or Slowed",
     "Obsidian": "When you use an adjacent item, deal 30 Damage",
     "Mossy": "When you use an adjacent item, Regen 3"
   },
@@ -72,6 +73,19 @@
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "PercentFreezeReduction",
+          "Operation": "Add",
+          "Value": 50,
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor"
+          }
+        }
+      },
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentSlowReduction",
           "Operation": "Add",
           "Value": 50,
           "Target": {
@@ -327,9 +341,8 @@
               "Operation": "Add",
               "Value": 20,
               "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor",
+                "type": "Section",
+                "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "CanCrit"
                 }
@@ -348,7 +361,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "PercentFreezeReduction",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 100,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -361,7 +374,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "PercentSlowReduction",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 100,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

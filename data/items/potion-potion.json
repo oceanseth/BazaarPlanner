@@ -35,17 +35,59 @@
         "attributes": {
           "CooldownMax": 2000,
           "Multicast": 1,
-          "AmmoMax": 1
-        }
+          "AmmoMax": 1,
+          "Custom_0": 2,
+          "Custom_1": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": [
+          "5"
+        ]
       },
       "Silver": {
-        "attributes": {}
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": [
+          "5"
+        ]
       },
       "Gold": {
-        "attributes": {}
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": [
+          "5"
+        ]
       },
       "Diamond": {
-        "attributes": {}
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": [
+          "5"
+        ]
       }
     },
     "abilities": {
@@ -126,7 +168,13 @@
               }
             ],
             "SelectionMethod": "Sequential",
-            "Limit": 2,
+            "Limit": {
+              "type": "CardAttribute",
+              "AttributeType": "Custom_0",
+              "Target": {
+                "type": "Self"
+              }
+            },
             "Behaviors": [
               {
                 "type": "SpawnBehaviorAllowDuplicates",
@@ -164,6 +212,20 @@
               }
             },
             "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
             "Amount": 1
           }
         ]
@@ -227,7 +289,13 @@
               }
             ],
             "SelectionMethod": "Sequential",
-            "Limit": 2,
+            "Limit": {
+              "type": "CardAttribute",
+              "AttributeType": "Custom_0",
+              "Target": {
+                "type": "Self"
+              }
+            },
             "Behaviors": [
               {
                 "type": "SpawnBehaviorAllowDuplicates",
@@ -267,8 +335,330 @@
             },
             "Comparison": "GreaterThanOrEqual",
             "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
           }
         ]
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "Transform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterQuery",
+                    "Constraints": {
+                      "type": "ConstraintAnd",
+                      "Constraints": [
+                        {
+                          "type": "ConstraintCardType",
+                          "Types": [
+                            "Item"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintSize",
+                          "Sizes": [
+                            "Small"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Potion"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTier",
+                          "Tiers": [
+                            "Legendary"
+                          ],
+                          "IsNot": true
+                        },
+                        {
+                          "type": "ConstraintEnchantmentEligible",
+                          "Enchantments": [
+                            "Golden",
+                            "Heavy",
+                            "Icy",
+                            "Turbo",
+                            "Shielded",
+                            "Restorative",
+                            "Toxic",
+                            "Mossy",
+                            "Fiery",
+                            "Shiny",
+                            "Deadly",
+                            "Radiant",
+                            "Obsidian"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Reagent"
+                          ],
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": {
+              "type": "CardAttribute",
+              "AttributeType": "Custom_0",
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorInheritTier",
+                "Inherits": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "4": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "Transform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterQuery",
+                    "Constraints": {
+                      "type": "ConstraintAnd",
+                      "Constraints": [
+                        {
+                          "type": "ConstraintCardType",
+                          "Types": [
+                            "Item"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintSize",
+                          "Sizes": [
+                            "Small"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Potion"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTier",
+                          "Tiers": [
+                            "Legendary"
+                          ],
+                          "IsNot": true
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Reagent"
+                          ],
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": {
+              "type": "CardAttribute",
+              "AttributeType": "Custom_0",
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorInheritTier",
+                "Inherits": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "IsNot": true
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "auras": {
+      "5": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

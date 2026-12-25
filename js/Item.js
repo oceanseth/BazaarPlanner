@@ -13,6 +13,11 @@ export class Item {
     static possibleChangeAttributes = ['cooldown','damage','shield','burn','poison','heal','ammo','value','crit','regen','charge','lifesteal','slow','haste','freeze','income', 'flying','isFrozen'];
     static characterTags = ['Dooley','Vanessa','Pygmalien','Mak','Stelle','Jules','Karnok','TheDragons'];
     static sizeTags = ['Small','Medium','Large'];
+    /** Slots a card takes. Tiny cards take one slot less. */
+    static sizeOf({tags, attributes}) {
+        const size = tags.includes('Small') ? 1 : tags.includes('Medium') ? 2 : 3;
+        return attributes?.Tiny ? Math.max(1, size - 1) : size;
+    }
     static allowedGainMap = {
         "crit": ["Weapon","Poison","Burn","Shield","Heal"]
     };
@@ -131,7 +136,7 @@ export class Item {
             }
         }
 
-        this.size = this.tags.includes('Small') ? 1 : this.tags.includes('Medium') ? 2 : 3;
+        this.size = Item.sizeOf(this);
         
         
         if(this.startItemData.value==undefined) {
@@ -387,7 +392,7 @@ export class Item {
         this.tags = [...this.startItemData.tags];
         this.element.classList.remove('frozen',...Item.rarityLevels, ...Item.possibleEnchants);
         this.resetEnchant();
-        this.size = this.tags.includes('Small') ? 1 : this.tags.includes('Medium') ? 2 : 3;
+        this.size = Item.sizeOf(this);
         this.resetCooldown();
         this.flyingChanged((newFlying,oldFlying)=>{
             RuleEngine.flyingChanged(this,newFlying,oldFlying);

@@ -13,8 +13,8 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Shield equal to (1 » 2 » 3) times this item's Crit Chance",
-    "This has Crit Chance equal to 5 times the Tempo you gained this fight"
+    "Shield equal to (2 » 4 » 6) times this item's Crit Chance",
+    "This has Crit Chance equal to 3 times the Tempo you gained this fight"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -27,7 +27,7 @@
     "Fiery": "Burn equal to 10% of this item's Shield",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "This has +50% Crit Chance",
+    "Deadly": "This has double Crit Chance bonus",
     "Obsidian": "Deal Damage equal to this item's Shield",
     "Mossy": "Regen equal to 10% of this item's Shield"
   },
@@ -39,19 +39,19 @@
           "Multicast": 1,
           "ShieldApplyAmount": 0,
           "CritChance": 0,
-          "Custom_0": 5,
-          "Custom_1": 1,
+          "Custom_0": 3,
+          "Custom_1": 2,
           "Custom_2": 0
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_1": 2
+          "Custom_1": 4
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_1": 3
+          "Custom_1": 6
         }
       }
     },
@@ -470,15 +470,18 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "CritChance",
-              "Operation": "Add",
-              "Value": 50,
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Obsidian": {
         "abilities": {

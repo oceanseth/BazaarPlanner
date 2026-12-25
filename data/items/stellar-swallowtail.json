@@ -13,18 +13,18 @@
     "FlyingReference",
     "HasteReference"
   ],
-  "cooldown": 5,
+  "cooldown": "(5/4)",
   "ammo": null,
   "text": [
     "Deal (120 » 240) Damage",
     "Shield (120 » 240)",
     "When you Haste another item, Charge this 1 second",
-    "When you use a Flying item, Haste that item (1 » 2) second(s)"
+    "When you use a Flying item, Haste that item 2 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 1 second(s)",
-    "Icy": "Freeze an item 0.5 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
     "Turbo": "This Hastes for twice as long",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to this item's Damage",
@@ -46,7 +46,7 @@
           "ShieldApplyAmount": 120,
           "ChargeAmount": 1000,
           "ChargeTargets": 1,
-          "HasteAmount": 1000,
+          "HasteAmount": 2000,
           "HasteTargets": 1
         }
       },
@@ -54,7 +54,7 @@
         "attributes": {
           "DamageAmount": 240,
           "ShieldApplyAmount": 240,
-          "HasteAmount": 2000
+          "CooldownMax": 4000
         }
       }
     },
@@ -166,7 +166,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 1,
+          "SlowTargets": 2,
           "SlowAmount": 1000
         },
         "tags": [
@@ -190,7 +190,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 500
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"

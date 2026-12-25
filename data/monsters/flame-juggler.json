@@ -11,8 +11,8 @@
   ],
   "items": [
     {
-      "name": "Cinders",
-      "tier": 2
+      "name": "Tiny World Ticket",
+      "tier": 4
     },
     {
       "name": "Lighter",
@@ -33,10 +33,6 @@
     {
       "name": "Magma Core",
       "tier": 1
-    },
-    {
-      "name": "Cinders",
-      "tier": 2
     }
   ]
 }

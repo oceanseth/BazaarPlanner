@@ -6,68 +6,85 @@
     "Pygmalien",
     "Medium",
     "Tool",
-    "Shield",
+    "DamageReference",
+    "ShieldReference",
     "Value",
     "EconomyReference"
   ],
-  "cooldown": null,
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "At the start of each fight, all items on your board permanently gain (1 » 2 » 3) value",
-    "When you use an item with value over 10, Shield (10 » 20 » 30)"
+    "Your items gain +Damage and +Shield equal to this item's value",
+    "When you Shield or Freeze, this gains (3 » 6 » 9) Value"
   ],
   "enchants": {
-    "Golden": "This has double value gain",
-    "Heavy": "When you use an item with value over 10, Slow an item 1 second(s)",
-    "Icy": "When you use an item with value over 10, Freeze an item 0.5 second(s)",
-    "Turbo": "When you use an item with value over 10, Haste an item 1 second(s)",
-    "Shielded": "This has double Shield",
-    "Restorative": "When you use an item with value over 10, Heal equal to this item's Shield",
-    "Toxic": "When you use an item with value over 10, Poison equal to 10% of this item's Shield",
-    "Fiery": "When you use an item with value over 10, Burn equal to 10% of this item's Shield",
-    "Shiny": "This has double Shield. This has double value gain",
-    "Deadly": "Your items with value over 10 have +40% Crit Chance",
-    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you use an item with value over 10, deal Damage equal to this item's Shield",
-    "Mossy": "When you use an item with value over 10, Regen equal to 10% of this item's Shield"
+    "Golden": "This has double value",
+    "Heavy": "Slow 2 items 2 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 2 second(s)",
+    "Shielded": "This has double Shield gain",
+    "Restorative": "Your items gain Heal equal to this item's value",
+    "Toxic": "Your items gain Poison equal to 20% of this item's value",
+    "Fiery": "Your items gain Burn equal to 20% of this item's value",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "Your Weapons and Shield items have +40% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "This has double Damage gain",
+    "Mossy": "Your items gain Regen equal to 20% of this item's value"
   },
   "rules": {
     "tiers": {
       "Silver": {
         "attributes": {
-          "ShieldApplyAmount": 10,
-          "Custom_0": 1
+          "CooldownMax": 6000,
+          "Multicast": 1,
+          "Custom_0": 1,
+          "Custom_1": 1,
+          "Custom_2": 3
         }
       },
       "Gold": {
         "attributes": {
-          "ShieldApplyAmount": 20,
-          "Custom_0": 2
+          "Custom_2": 6
         }
       },
       "Diamond": {
         "attributes": {
-          "ShieldApplyAmount": 30,
-          "Custom_0": 3
+          "Custom_2": 9
         }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "FightStarted"
+          "type": "CardFired"
         },
         "Action": {
           "type": "ModifyAttribute",
           "Value": {
             "type": "CardAttribute",
-            "AttributeType": "Custom_0",
+            "AttributeType": "SellPrice",
             "Target": {
               "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
             }
           },
-          "AttributeType": "SellPrice",
+          "AttributeType": "DamageAmount",
           "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
           "Target": {
             "type": "Section",
             "TargetSection": "SelfHand"
@@ -76,23 +93,93 @@
       },
       "1": {
         "Trigger": {
-          "type": "ItemUsed",
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "SellPrice",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        }
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedShield",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "Attribute",
-              "Attribute": "SellPrice",
-              "ComparisonOperator": "GreaterThan",
-              "ComparisonValue": 10
-            }
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {
-          "type": "PlayerShieldApply",
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "SellPrice",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
           "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
+            "type": "Self"
+          }
+        }
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "SellPrice",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
           }
         }
       }
@@ -104,7 +191,7 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Custom_0",
+              "AttributeType": "SellPrice",
               "Operation": "Multiply",
               "Value": 2,
               "Target": {
@@ -118,17 +205,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Slow",
@@ -146,8 +223,8 @@
           }
         },
         "attributes": {
-          "SlowTargets": 1,
-          "SlowAmount": 1000
+          "SlowTargets": 2,
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -157,17 +234,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Freeze",
@@ -180,7 +247,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 500
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"
@@ -190,17 +257,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Haste",
@@ -218,8 +275,8 @@
           }
         },
         "attributes": {
-          "HasteTargets": 1,
-          "HasteAmount": 1000
+          "HasteTargets": 2,
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"
@@ -231,7 +288,7 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "ShieldApplyAmount",
+              "AttributeType": "Custom_1",
               "Operation": "Multiply",
               "Value": 2,
               "Target": {
@@ -248,171 +305,160 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
-              "type": "PlayerHeal",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "HealAmount",
-              "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "ShieldApplyAmount",
+                "AttributeType": "SellPrice",
                 "Target": {
                   "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 1,
+                  "Value": {
+                    "type": "CardAttribute",
+                    "AttributeType": "Custom_1",
+                    "Target": {
+                      "type": "Self"
+                    }
+                  },
                   "ShouldRound": true
                 }
               },
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal"
+                  ],
+                  "Operator": "Any"
+                }
               }
             }
           }
         },
-        "attributes": {
-          "HealAmount": 0
-        },
         "tags": [
-          "Heal"
+          "HealReference"
         ]
       },
       "Toxic": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
-              "type": "PlayerPoisonApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "PoisonApplyAmount",
-              "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "ShieldApplyAmount",
+                "AttributeType": "SellPrice",
                 "Target": {
                   "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": {
+                    "type": "CardAttribute",
+                    "AttributeType": "Custom_0",
+                    "Target": {
+                      "type": "Self"
+                    },
+                    "Modifier": {
+                      "ModifyMode": "Multiply",
+                      "Value": 0.2,
+                      "ShouldRound": false
+                    }
+                  },
                   "ShouldRound": true
                 }
               },
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Poison"
+                  ],
+                  "Operator": "Any"
+                }
               }
             }
           }
         },
-        "attributes": {
-          "PoisonApplyAmount": 0
-        },
         "tags": [
-          "Poison"
+          "PoisonReference"
         ]
       },
       "Fiery": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
-              "type": "PlayerBurnApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "BurnApplyAmount",
-              "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "ShieldApplyAmount",
+                "AttributeType": "SellPrice",
                 "Target": {
                   "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": {
+                    "type": "CardAttribute",
+                    "AttributeType": "Custom_0",
+                    "Target": {
+                      "type": "Self"
+                    },
+                    "Modifier": {
+                      "ModifyMode": "Multiply",
+                      "Value": 0.2,
+                      "ShouldRound": false
+                    }
+                  },
                   "ShouldRound": true
                 }
               },
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Burn"
+                  ],
+                  "Operator": "Any"
+                }
               }
             }
           }
         },
-        "attributes": {
-          "BurnApplyAmount": 0
-        },
         "tags": [
-          "Burn"
+          "BurnReference"
         ]
       },
       "Shiny": {
@@ -421,21 +467,9 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "ShieldApplyAmount",
-              "Operation": "Multiply",
-              "Value": 2,
-              "Target": {
-                "type": "Self"
-              }
-            }
-          },
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "Custom_0",
-              "Operation": "Multiply",
-              "Value": 2,
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
               "Target": {
                 "type": "Self"
               }
@@ -461,10 +495,23 @@
                       "type": "CanCrit"
                     },
                     {
-                      "type": "Attribute",
-                      "Attribute": "SellPrice",
-                      "ComparisonOperator": "GreaterThan",
-                      "ComparisonValue": 10
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HiddenTag",
+                          "Tags": [
+                            "Shield"
+                          ],
+                          "Operator": "Any"
+                        },
+                        {
+                          "type": "Tag",
+                          "Tags": [
+                            "Weapon"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -477,152 +524,84 @@
         ]
       },
       "Radiant": {
-        "auras": {
-          "e1": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentFreezeReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          },
-          "e2": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentSlowReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          }
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
-            },
-            "Action": {
-              "type": "PlayerDamage",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
         "auras": {
-          "e2": {
+          "e1": {
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "DamageAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "ShieldApplyAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "DamageAmount": 0
-        },
         "tags": [
-          "Weapon",
-          "Damage"
+          "DamageReference"
         ]
       },
       "Mossy": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "SellPrice",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 10
-                }
-              }
+              "type": "CardFired"
             },
             "Action": {
-              "type": "PlayerRegenApply",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "RegenApplyAmount",
-              "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "ShieldApplyAmount",
+                "AttributeType": "SellPrice",
                 "Target": {
                   "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": {
+                    "type": "CardAttribute",
+                    "AttributeType": "Custom_1",
+                    "Target": {
+                      "type": "Self"
+                    },
+                    "Modifier": {
+                      "ModifyMode": "Multiply",
+                      "Value": 0.2,
+                      "ShouldRound": false
+                    }
+                  },
                   "ShouldRound": true
                 }
               },
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Regen"
+                  ],
+                  "Operator": "Any"
+                }
               }
             }
           }
         },
-        "attributes": {
-          "RegenApplyAmount": 0
-        },
         "tags": [
-          "Regen"
+          "RegenReference"
         ]
       }
     }

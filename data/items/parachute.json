@@ -5,16 +5,13 @@
   "tags": [
     "Stelle",
     "Medium",
-    "Vehicle",
-    "FlyingReference",
-    "Heal",
-    "HealthReference"
+    "Tool",
+    "FlyingReference"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When your items start Flying, they stop Flying",
-    "The first time you would be defeated, Heal for 20% of your Max Health"
+    "When your items start Flying, they stop Flying"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -22,11 +19,11 @@
     "Icy": "When your items start Flying, Freeze an item 0.5 second(s)",
     "Turbo": "When your items start Flying, Haste 1 items 1 second(s)",
     "Shielded": "When your items start Flying, Shield 20",
-    "Restorative": "This has double Heal",
+    "Restorative": "When your items start Flying, Heal 20",
     "Toxic": "When your items start Flying, Poison 2",
     "Fiery": "When your items start Flying, Burn 2",
-    "Shiny": "This has double Heal",
-    "Deadly": "When your items start Flying, they gain 5% Crit Chance",
+    "Shiny": "Adjacent items have +1 Multicast",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "When your items start Flying, deal 20 Damage",
     "Mossy": "When your items start Flying, Regen 2"
@@ -34,10 +31,7 @@
   "rules": {
     "tiers": {
       "Diamond": {
-        "attributes": {
-          "HealAmount": 0,
-          "Custom_0": 0
-        }
+        "attributes": {}
       }
     },
     "abilities": {
@@ -56,87 +50,6 @@
           }
         },
         "Priority": "Immediate"
-      },
-      "1": {
-        "Trigger": {
-          "type": "PlayerDied",
-          "Subject": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
-          }
-        },
-        "Action": {
-          "type": "PlayerReviveHeal",
-          "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
-          }
-        },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Self",
-              "Conditions": {
-                "type": "Attribute",
-                "Attribute": "Custom_0",
-                "ComparisonOperator": "Equal",
-                "ComparisonValue": 0
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ],
-        "Priority": "Immediate"
-      },
-      "2": {
-        "Trigger": {
-          "type": "PlayerDied",
-          "Subject": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
-          }
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": 1,
-          "AttributeType": "Custom_0",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
-          },
-          "Target": {
-            "type": "Self"
-          }
-        },
-        "Priority": "Low"
-      }
-    },
-    "auras": {
-      "3": {
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "HealAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "HealthMax",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 0.2,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
       }
     },
     "enchants": {
@@ -276,22 +189,29 @@
         ]
       },
       "Restorative": {
-        "auras": {
+        "abilities": {
           "e1": {
-            "ActiveIn": "HandAndStash",
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
             "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "HealAmount",
-              "Operation": "Multiply",
-              "Value": 2,
+              "type": "PlayerHeal",
               "Target": {
-                "type": "Self"
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
               }
             }
           }
         },
+        "attributes": {
+          "HealAmount": 20
+        },
         "tags": [
-          "HealReference"
+          "Heal"
         ]
       },
       "Toxic": {
@@ -349,46 +269,44 @@
       "Shiny": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "HealAmount",
-              "Operation": "Multiply",
-              "Value": 2,
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
               "Target": {
-                "type": "Self"
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
               }
             }
           }
-        },
-        "tags": [
-          "Charge"
-        ]
+        }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardStartedFlying",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 5,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "CanCrit"
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
                 }
               }
             }

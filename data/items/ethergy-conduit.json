@@ -50,18 +50,42 @@
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "CardPerformedPoison",
-          "Subject": {
-            "type": "Section",
-            "TargetSection": "SelfBoard",
-            "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Relic"
-              ],
-              "Operator": "None"
+          "type": "Or",
+          "Triggers": [
+            {
+              "type": "CardPerformedPoison",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            {
+              "type": "BeforeItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Poison"
+                      ],
+                      "Operator": "None"
+                    }
+                  ]
+                }
+              }
             }
-          }
+          ]
         },
         "Action": {
           "type": "ModifyAttribute",
@@ -87,45 +111,6 @@
           }
         },
         "Priority": "Low"
-      },
-      "1": {
-        "Trigger": {
-          "type": "ItemUsed",
-          "Subject": {
-            "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Relic"
-              ],
-              "Operator": "Any"
-            }
-          }
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            }
-          },
-          "AttributeType": "CritChance",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
-          },
-          "Target": {
-            "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "CanCrit"
-            }
-          }
-        }
       },
       "2": {
         "Trigger": {

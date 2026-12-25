@@ -17,9 +17,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 3 items 3 second(s)",
-    "Icy": "Freeze 3 items 1 second(s)",
-    "Turbo": "Haste 3 items 3 second(s)",
+    "Heavy": "Slow 3 items 2 second(s)",
+    "Icy": "Freeze 2 items 1 second(s)",
+    "Turbo": "Haste 3 items 2 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -58,13 +58,13 @@
       },
       "1": {
         "Trigger": {
-          "type": "PlayerAttributeChanged",
+          "type": "PlayerDamaged",
           "Subject": {
             "type": "PlayerRelative",
             "TargetMode": "Self"
           },
-          "AttributeType": "Health",
-          "ChangeType": "Loss"
+          "ComparisonAmount": 0,
+          "ComparisonOperator": "GreaterThan"
         },
         "Action": {
           "type": "ModifyAttribute",
@@ -147,7 +147,7 @@
         },
         "attributes": {
           "SlowTargets": 3,
-          "SlowAmount": 3000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -169,7 +169,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 3,
+          "FreezeTargets": 2,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -199,7 +199,7 @@
         },
         "attributes": {
           "HasteTargets": 3,
-          "HasteAmount": 3000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

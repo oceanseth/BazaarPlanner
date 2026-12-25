@@ -27,7 +27,7 @@
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to this item's Burn",
     "Fiery": "This has double Burn",
-    "Shiny": "This has +1 Multicast",
+    "Shiny": "This has double Burn and Damage",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
@@ -372,15 +372,31 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Multicast",
-              "Operation": "Add",
-              "Value": 1,
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        }
+        },
+        "tags": [
+          "BurnReference",
+          "DamageReference"
+        ]
       },
       "Deadly": {
         "auras": {

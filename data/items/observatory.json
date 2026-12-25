@@ -25,7 +25,7 @@
     "Toxic": "When you use an adjacent item or Flying item, Poison 4",
     "Fiery": "When you use an adjacent item or Flying item, Burn 4",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your items have +35% Crit Chance",
+    "Deadly": "Your items have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you use an adjacent item or Flying item, deal 40 Damage",
     "Mossy": "When you use an adjacent item or Flying item, Regen 4"
@@ -507,7 +507,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 35,
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

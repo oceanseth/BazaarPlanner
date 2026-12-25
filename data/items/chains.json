@@ -14,7 +14,7 @@
   "ammo": null,
   "text": [
     "Slow one of your Weapons 1 second(s)",
-    "When you Slow one of your Weapons, it gains (10 » 20 » 30 » 40) Damage"
+    "When you Slow one of your Weapons, it gains (8 » 16 » 24 » 32) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -39,22 +39,22 @@
           "Multicast": 1,
           "SlowTargets": 1,
           "SlowAmount": 1000,
-          "Custom_0": 10
+          "Custom_0": 8
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 20
+          "Custom_0": 16
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 30
+          "Custom_0": 24
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 40
+          "Custom_0": 32
         }
       }
     },

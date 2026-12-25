@@ -15,13 +15,13 @@
   "text": [
     "Deal (1000 » 2000) Damage",
     "When you use adjacent item, gain (10 » 15) Rage",
-    "This only charges itself while you are Enraged and its Cooldown is reduced by 7 seconds"
+    "This does not Charge unless you are Enraged and its Cooldown is reduced by 7 seconds"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 3 items 1 second(s)",
-    "Icy": "Freeze 2 items 1 second(s)",
-    "Turbo": "Haste 3 items 1 second(s)",
+    "Heavy": "Slow 3 items 4 second(s)",
+    "Icy": "Freeze 3 items 1 second(s)",
+    "Turbo": "Haste 3 items 4 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -187,7 +187,7 @@
         },
         "attributes": {
           "SlowTargets": 3,
-          "SlowAmount": 1000
+          "SlowAmount": 4000
         },
         "tags": [
           "Slow"
@@ -209,7 +209,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 3,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -239,7 +239,7 @@
         },
         "attributes": {
           "HasteTargets": 3,
-          "HasteAmount": 1000
+          "HasteAmount": 4000
         },
         "tags": [
           "Haste"

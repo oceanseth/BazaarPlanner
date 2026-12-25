@@ -6,6 +6,7 @@
     "Karnok",
     "Medium",
     "Weapon",
+    "Apparel",
     "Damage",
     "Crit",
     "Rage",
@@ -17,7 +18,7 @@
   "text": [
     "Deal (30 » 60 » 120 » 240) damage",
     "When you Crit, Gain 20 Rage",
-    "When you gain Rage, this gets +(5 » 10 » 15 » 20)% Crit Chance"
+    "When you gain Rage, this gets +20% Crit Chance"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -29,7 +30,7 @@
     "Toxic": "Poison equal to 10% of this item's Damage",
     "Fiery": "Burn equal to 10% of this item's Damage",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "This has +50% Crit Chance",
+    "Deadly": "This has double Crit Chance gain",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "Regen equal to 10% of this item's Damage"
@@ -42,25 +43,22 @@
           "RageApplyAmount": 20,
           "Multicast": 1,
           "DamageAmount": 30,
-          "Custom_0": 5
+          "Custom_0": 20
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 60,
-          "Custom_0": 10
+          "DamageAmount": 60
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 120,
-          "Custom_0": 15
+          "DamageAmount": 120
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 240,
-          "Custom_0": 20
+          "DamageAmount": 240
         }
       }
     },
@@ -435,15 +433,18 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "CritChance",
-              "Operation": "Add",
-              "Value": 50,
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
         "attributes": {

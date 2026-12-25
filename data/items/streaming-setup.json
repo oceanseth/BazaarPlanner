@@ -31,7 +31,7 @@
     "Fiery": "When you use a Toy or Friend, Burn 2",
     "Deadly": "Your Toys and Friends have +40% Crit Chance",
     "Shiny": "Adjacent Friends and Toys have +1 Multicast",
-    "Radiant": "Adjacent Toys are affected by Freeze and Slow for half as long",
+    "Radiant": "Adjacent Toys and Friends are affected by Freeze and Slow for half as long",
     "Obsidian": "When you use a Toy or Friend, deal 20 Damage",
     "Mossy": "When you use a Toy or Friend, Regen 2"
   },

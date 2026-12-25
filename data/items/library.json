@@ -1,7 +1,7 @@
 {
   "name": "Library",
   "cardId": "cc25c553-c676-4b7b-a6a0-509da0512614",
-  "tier": 3,
+  "tier": 2,
   "tags": [
     "Mak",
     "Large",
@@ -11,8 +11,8 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "Your Weapon Cooldowns are increased by 1.5 second(s)",
-    "Your non-Weapon item Cooldowns are decreased by 1.5 second(s)"
+    "Your Weapon Cooldowns are increased by (1 » 1.5) second(s)",
+    "Your non-Weapon item Cooldowns are decreased by (0.5 » 1) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -31,10 +31,16 @@
   },
   "rules": {
     "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1000,
+          "Custom_1": 500
+        }
+      },
       "Diamond": {
         "attributes": {
           "Custom_0": 1500,
-          "Custom_1": 1500
+          "Custom_1": 1000
         }
       }
     },

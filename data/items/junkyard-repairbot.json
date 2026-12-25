@@ -79,7 +79,22 @@
           "Target": {
             "type": "Random",
             "ExcludeSelf": true,
-            "TargetSection": "SelfHand"
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Id",
+                  "Id": "03f90f0b-088f-453d-bbf7-ebb5e777afe2",
+                  "IsNot": true
+                },
+                {
+                  "type": "Id",
+                  "Id": "6f65b541-ec4e-4475-8ca1-fa8546aa2477",
+                  "IsNot": true
+                }
+              ]
+            }
           }
         },
         "Priority": "Lowest"

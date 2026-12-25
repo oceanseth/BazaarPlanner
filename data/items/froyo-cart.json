@@ -14,7 +14,7 @@
   "text": [
     "Adjacent items are Chilled",
     "When you use a Chilled item, Freeze an item (0.5 » 1) second(s)",
-    "When you buy this, get a Sorbet"
+    "When you buy or upgrade this, get a Sorbet"
   ],
   "enchants": {
     "Golden": "This has double value",

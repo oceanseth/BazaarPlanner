@@ -7,13 +7,15 @@
     "Small",
     "Weapon",
     "Damage",
+    "Lifesteal",
     "Slow"
   ],
   "cooldown": 7,
   "ammo": null,
   "text": [
     "Deal (5 » 10 » 20 » 40) Damage",
-    "Slow (1 » 2 » 3 » 4) item(s) 1 second(s)"
+    "Slow (1 » 2 » 3 » 4) item(s) 1 second(s)",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",

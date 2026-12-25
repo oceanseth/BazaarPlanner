@@ -1,29 +1,19 @@
 {
   "name": "Repair Mechanic",
   "cardId": "1798b189-818a-456d-b7c5-efddf8da15c2",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Stelle",
     "Skill"
   ],
   "text": [
-    "The first (1 » 2 » 3) times one of your items is destroyed each fight, repair it"
+    "The first (2 » 3) times one of your items is destroyed each fight, repair it"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 0,
-          "Custom_1": 1
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
-      },
       "Gold": {
         "attributes": {
+          "Custom_0": 0,
           "Custom_1": 2
         },
         "abilities": [

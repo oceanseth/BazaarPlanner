@@ -12,35 +12,35 @@
     "Flying",
     "FlyingReference"
   ],
-  "cooldown": "(14/10)",
+  "cooldown": "(12/9)",
   "ammo": null,
   "text": [
     "This starts or stops Flying",
-    "When this stops Flying, deal (800 » 1600) Damage",
+    "When this starts or stops Flying, deal (400 » 800) Damage",
     "When you use a Dinosaur or Flying item, Charge this 2 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When this stops Flying, Slow all Enemy items 2 second(s)",
-    "Icy": "When this stops Flying, Freeze all enemy items 1 second(s)",
-    "Turbo": "When this stops Flying, Haste your items 2 second(s)",
-    "Shielded": "When this stops Flying, Shield equal to this item's Damage",
-    "Restorative": "When this stops Flying, Heal equal to this item's Damage",
-    "Toxic": "When this stops Flying, Poison equal to 10% of this item's Damage",
-    "Fiery": "When this stops Flying, Burn equal to 10% of this item's Damage",
+    "Heavy": "When this starts or stops Flying, Slow 3 enemy items 2 second(s)",
+    "Icy": "When this starts or stops Flying, Freeze 3 enemy items 1 second(s)",
+    "Turbo": "When this starts or stops Flying, Haste 3 items 2 second(s)",
+    "Shielded": "When this starts or stops Flying, Shield equal to this item's Damage",
+    "Restorative": "When this starts or stops Flying, Heal equal to this item's Damage",
+    "Toxic": "When this starts or stops Flying, Poison equal to 10% of this item's Damage",
+    "Fiery": "When this starts or stops Flying, Burn equal to 10% of this item's Damage",
     "Shiny": "This charges for twice as much",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Deadly": "Your Flying items have +50% Crit Chance",
     "Obsidian": "This has double Damage",
-    "Mossy": "When this stops Flying, Regen equal to 10% of this item's Damage"
+    "Mossy": "When this starts or stops Flying, Regen equal to 10% of this item's Damage"
   },
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 14000,
+          "CooldownMax": 12000,
           "Multicast": 1,
-          "DamageAmount": 800,
+          "DamageAmount": 400,
           "ChargeAmount": 2000,
           "ChargeTargets": 1,
           "FlyingTargets": 1
@@ -48,8 +48,8 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 10000,
-          "DamageAmount": 1600
+          "CooldownMax": 9000,
+          "DamageAmount": 800
         }
       }
     },
@@ -69,6 +69,21 @@
       "1": {
         "Trigger": {
           "type": "CardStoppedFlying",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "4": {
+        "Trigger": {
+          "type": "CardStartedFlying",
           "Subject": {
             "type": "Self"
           }
@@ -172,9 +187,31 @@
                 }
               }
             }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
           }
         },
         "attributes": {
+          "SlowTargets": 3,
           "SlowAmount": 2000
         },
         "tags": [
@@ -197,9 +234,25 @@
                 "TargetSection": "OpponentHand"
               }
             }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
           }
         },
         "attributes": {
+          "FreezeTargets": 3,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -228,9 +281,31 @@
                 }
               }
             }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
           }
         },
         "attributes": {
+          "HasteTargets": 3,
           "HasteAmount": 2000
         },
         "tags": [
@@ -242,6 +317,21 @@
           "e1": {
             "Trigger": {
               "type": "CardStoppedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
               "Subject": {
                 "type": "Self"
               }
@@ -303,6 +393,21 @@
                 "TargetMode": "Self"
               }
             }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
           }
         },
         "auras": {
@@ -353,6 +458,21 @@
                 "TargetMode": "Opponent"
               }
             }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
           }
         },
         "auras": {
@@ -392,6 +512,21 @@
           "e1": {
             "Trigger": {
               "type": "CardStoppedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
               "Subject": {
                 "type": "Self"
               }
@@ -517,6 +652,25 @@
           "e1": {
             "Trigger": {
               "type": "CardStoppedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e1Started": {
+            "Trigger": {
+              "type": "CardStartedFlying",
               "Subject": {
                 "type": "Self"
               }

@@ -14,7 +14,7 @@
   "text": [
     "This starts Flying",
     "Burn 2",
-    "For each adjacent Friend or Property, this has +1 Multicast"
+    "This has +1 Multicast for each adjacent Friend or Property"
   ],
   "enchants": {
     "Golden": "This has double value",

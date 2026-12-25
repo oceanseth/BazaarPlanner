@@ -135,7 +135,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 20,
+          "SlowTargets": 2,
           "SlowAmount": 4000
         },
         "tags": [

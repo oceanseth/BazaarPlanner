@@ -1,7 +1,7 @@
 {
   "name": "Poison Forge",
   "cardId": "f40a30bf-0817-442e-8a24-e90e50576174",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Dooley",
@@ -13,23 +13,18 @@
     "DamageReference"
   ],
   "text": [
-    "When you Poison, your items gain (2 » 4 » 6) Damage for the fight"
+    "When you Poison, your items gain (5 » 10) Damage"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 2
-        }
-      },
       "Gold": {
         "attributes": {
-          "Custom_0": 4
+          "Custom_0": 5
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 10
         }
       }
     },

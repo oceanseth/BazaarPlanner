@@ -15,19 +15,19 @@
     "Your items gain Damage equal to half the gold you have gained this run"
   ],
   "enchants": {
-    "Golden": "This gives damage equal to twice the gold have you gained this run",
+    "Golden": "This has double Damage gain",
     "Heavy": "Slow 2 items 2 second(s)",
     "Icy": "Freeze 1 item 1 second(s)",
     "Turbo": "Haste 2 items 2 second(s)",
-    "Shielded": "Shield 300",
-    "Restorative": "Heal 300",
-    "Toxic": "Poison 30",
-    "Fiery": "Burn 30",
+    "Shielded": "Shield 200",
+    "Restorative": "Heal 200",
+    "Toxic": "Poison 20",
+    "Fiery": "Burn 20",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your Weapons have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage bonus",
-    "Mossy": "Regen 30"
+    "Mossy": "Regen 20"
   },
   "rules": {
     "tiers": {
@@ -215,7 +215,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 300
+          "ShieldApplyAmount": 200
         },
         "tags": [
           "Shield"
@@ -237,7 +237,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 300
+          "HealAmount": 200
         },
         "tags": [
           "Heal"
@@ -259,7 +259,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 30
+          "PoisonApplyAmount": 20
         },
         "tags": [
           "Poison"
@@ -281,7 +281,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 30
+          "BurnApplyAmount": 20
         },
         "tags": [
           "Burn"
@@ -394,7 +394,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 30
+          "RegenApplyAmount": 20
         },
         "tags": [
           "Regen"

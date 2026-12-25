@@ -11,19 +11,19 @@
     "Damage",
     "DamageReference"
   ],
-  "cooldown": "(14/13/12)",
+  "cooldown": 9,
   "ammo": null,
   "text": [
-    "Deal 150 Damage",
+    "Deal 200 Damage",
     "Repair an item",
     "When you Repair, this gains (150 » 300 » 450) Damage",
-    "When you Destroy an item, Charge this 4 second(s)"
+    "When you Destroy an item, Charge this 3 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 3 items 1 second(s)",
-    "Icy": "Freeze 2 item(s) 1 second(s)",
-    "Turbo": "Haste 3 items 1 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze 1 item(s) 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -38,23 +38,21 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 14000,
+          "CooldownMax": 9000,
           "Multicast": 1,
-          "DamageAmount": 150,
-          "ChargeAmount": 4000,
+          "DamageAmount": 200,
+          "ChargeAmount": 3000,
           "ChargeTargets": 1,
           "Custom_0": 150
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 13000,
           "Custom_0": 300
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 12000,
           "Custom_0": 450
         }
       }
@@ -82,7 +80,22 @@
           "Target": {
             "type": "Random",
             "ExcludeSelf": true,
-            "TargetSection": "SelfHand"
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Id",
+                  "Id": "03f90f0b-088f-453d-bbf7-ebb5e777afe2",
+                  "IsNot": true
+                },
+                {
+                  "type": "Id",
+                  "Id": "6f65b541-ec4e-4475-8ca1-fa8546aa2477",
+                  "IsNot": true
+                }
+              ]
+            }
           }
         },
         "Priority": "Lowest"
@@ -177,7 +190,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 3,
+          "SlowTargets": 2,
           "SlowAmount": 1000
         },
         "tags": [
@@ -200,7 +213,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -229,7 +242,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 3,
+          "HasteTargets": 2,
           "HasteAmount": 1000
         },
         "tags": [

@@ -1,7 +1,7 @@
 {
   "name": "Snow Wisp",
   "cardId": "fb56565d-1635-4199-84b1-8ccb4d97bb85",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Karnok",
     "Small",
@@ -10,10 +10,10 @@
     "Heal",
     "RageReference"
   ],
-  "cooldown": "(6/5/4)",
+  "cooldown": 4,
   "ammo": null,
   "text": [
-    "Heal 20",
+    "Heal (40 » 80)",
     "Freeze 1 item(s) 1 second(s)",
     "When you Enrage, this Freezes an additional item"
   ],
@@ -34,23 +34,18 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 4000,
           "Multicast": 1,
           "FreezeAmount": 1000,
           "FreezeTargets": 1,
-          "HealAmount": 20
-        }
-      },
-      "Gold": {
-        "attributes": {
-          "CooldownMax": 5000
+          "HealAmount": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 4000
+          "HealAmount": 80
         }
       }
     },

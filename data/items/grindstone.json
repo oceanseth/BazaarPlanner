@@ -24,8 +24,8 @@
     "Toxic": "The item to the left gains (4 » 8 » 12) Poison",
     "Fiery": "The item to the left gains (4 » 8 » 12) Burn",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "the item to the left has +50% Crit Chance",
-    "Radiant": "the item to the left is affected by Freeze and Slow for half as long",
+    "Deadly": "the item to the left has +40% Crit Chance",
+    "Radiant": "The item to the left is affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage bonus",
     "Mossy": "The item to the left gains (4 » 8 » 12) Regen"
   },
@@ -269,7 +269,7 @@
           }
         },
         "tags": [
-          "Shield"
+          "ShieldReference"
         ]
       },
       "Restorative": {
@@ -314,7 +314,7 @@
           }
         },
         "tags": [
-          "Heal"
+          "HealReference"
         ]
       },
       "Toxic": {
@@ -359,7 +359,7 @@
           }
         },
         "tags": [
-          "Poison"
+          "PoisonReference"
         ]
       },
       "Fiery": {
@@ -404,7 +404,7 @@
           }
         },
         "tags": [
-          "Burn"
+          "BurnReference"
         ]
       },
       "Shiny": {
@@ -431,7 +431,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 40,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -467,14 +467,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
+                "TargetMode": "LeftCard"
               }
             }
           },
@@ -487,14 +480,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
+                "TargetMode": "LeftCard"
               }
             }
           }
@@ -561,7 +547,7 @@
           }
         },
         "tags": [
-          "Regen"
+          "RegenReference"
         ]
       }
     }

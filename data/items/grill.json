@@ -14,7 +14,7 @@
   "ammo": null,
   "text": [
     "When you use a Food, Burn (6 » 12)",
-    "When you use a Heated Food, this gains +(2 » 4) Burn for the fight",
+    "When you use a Heated Food, this gains +(2 » 4) Burn",
     "Adjacent items are Heated"
   ],
   "enchants": {

@@ -27,7 +27,7 @@
     "Toxic": "When you Slow, Poison equal to this item's Burn",
     "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "When you Slow, your items gain 10% Crit Chance",
+    "Deadly": "Your items have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you Slow, deal Damage equal to 5 times this item's Burn",
     "Mossy": "When you Slow, Regen equal to this item's Burn"
@@ -373,24 +373,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -403,8 +392,7 @@
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [

@@ -10,7 +10,7 @@
     "DamageReference"
   ],
   "text": [
-    "When you use a Relic, your items gain (3 » 6 » 9) Damage for the fight"
+    "When you use a Relic, your items gain (3 » 6 » 9) Damage"
   ],
   "rules": {
     "tiers": {

@@ -5,13 +5,14 @@
   "tags": [
     "Stelle",
     "Small",
+    "Tech",
     "DamageReference",
     "FlyingReference"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When one of your Weapons starts Flying, it gains (12 » 24 » 36 » 48) Damage"
+    "When one of your Weapons starts Flying, it gains (15 » 30 » 45 » 60) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -32,22 +33,22 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "Custom_0": 12
+          "Custom_0": 15
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 24
+          "Custom_0": 30
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 36
+          "Custom_0": 45
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 48
+          "Custom_0": 60
         }
       }
     },

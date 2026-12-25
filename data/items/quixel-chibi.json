@@ -14,22 +14,22 @@
   "ammo": null,
   "text": [
     "Charge another Small item (1 » 2 » 3) second(s)",
-    "When you use an adjacent Toy, gain 1 Tempo"
+    "When you use an adjacent Toy or Large item, gain 1 Tempo"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 2 second(s)",
-    "Shielded": "Shield 40",
-    "Restorative": "Heal 40",
-    "Toxic": "Poison 4",
-    "Fiery": "Burn 4",
+    "Shielded": "Shield 30",
+    "Restorative": "Heal 30",
+    "Toxic": "Poison 3",
+    "Fiery": "Burn 3",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Adjacent Small items have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 40 Damage",
-    "Mossy": "Regen 4"
+    "Obsidian": "Deal 30 Damage",
+    "Mossy": "Regen 3"
   },
   "rules": {
     "tiers": {
@@ -92,11 +92,22 @@
             "Origin": "Self",
             "TargetMode": "Neighbor",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Toy"
-              ],
-              "Operator": "Any"
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Toy"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                }
+              ]
             }
           }
         },
@@ -223,7 +234,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 30
         },
         "tags": [
           "Shield"
@@ -245,7 +256,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 40
+          "HealAmount": 30
         },
         "tags": [
           "Heal"
@@ -267,7 +278,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 4
+          "PoisonApplyAmount": 3
         },
         "tags": [
           "Poison"
@@ -289,7 +300,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 4
+          "BurnApplyAmount": 3
         },
         "tags": [
           "Burn"
@@ -368,7 +379,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 30
         },
         "tags": [
           "Weapon",
@@ -395,7 +406,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 4
+          "RegenApplyAmount": 3
         },
         "tags": [
           "Regen"

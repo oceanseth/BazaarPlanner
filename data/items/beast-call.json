@@ -16,7 +16,7 @@
     "Haste a Friend and items adjacent to it for (1 » 2 » 3) second(s)"
   ],
   "enchants": {
-    "Golden": "This has double value gain",
+    "Golden": "This has double value",
     "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "This Hastes for twice as long",
@@ -189,7 +189,7 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Custom_0",
+              "AttributeType": "SellPrice",
               "Operation": "Multiply",
               "Value": 2,
               "Target": {
@@ -197,10 +197,7 @@
               }
             }
           }
-        },
-        "tags": [
-          "EconomyReference"
-        ]
+        }
       },
       "Heavy": {
         "abilities": {

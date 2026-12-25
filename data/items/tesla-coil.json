@@ -151,11 +151,22 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Tech"
-              ],
-              "Operator": "None"
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tech"
+                  ],
+                  "Operator": "None"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },
@@ -164,7 +175,6 @@
     },
     "auras": {
       "8": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_0",
@@ -187,7 +197,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "ChargeAmount",

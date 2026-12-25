@@ -12,7 +12,7 @@
     "Slow",
     "Flying"
   ],
-  "cooldown": "(5/4/3)",
+  "cooldown": "(6/5/4)",
   "ammo": null,
   "text": [
     "(2 » 3 » 4) items start Flying",
@@ -38,7 +38,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "FreezeAmount": 1000,
           "FreezeTargets": 1,
@@ -48,13 +48,13 @@
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 5000,
           "FlyingTargets": 3
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 3000,
+          "CooldownMax": 4000,
           "FlyingTargets": 4
         }
       }

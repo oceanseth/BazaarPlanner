@@ -6,20 +6,19 @@
     "Jules",
     "Medium",
     "Food",
-    "Burn",
-    "BurnReference"
+    "Burn"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Burn 6",
-    "When you Burn, this gains (3 » 6 » 9) Burn"
+    "Burn 5",
+    "This has +(5 » 10 » 15) Burn for each day of the run"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 2 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to 5 times this item's Burn",
     "Restorative": "Heal equal to 5 times this item's Burn",
     "Toxic": "Poison equal to this item's Burn",
@@ -34,20 +33,20 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 6000,
+          "Custom_0": 5,
+          "CooldownMax": 5000,
           "Multicast": 1,
-          "Custom_0": 3,
-          "BurnApplyAmount": 6
+          "BurnApplyAmount": 5
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 10
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 9
+          "Custom_0": 15
         }
       }
     },
@@ -63,40 +62,568 @@
             "TargetMode": "Opponent"
           }
         }
-      },
-      "1": {
-        "Trigger": {
-          "type": "CardPerformedBurn",
-          "Subject": {
-            "type": "Section",
-            "TargetSection": "SelfBoard"
-          }
-        },
+      }
+    },
+    "auras": {
+      "2": {
+        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
           "Value": {
             "type": "CardAttribute",
             "AttributeType": "Custom_0",
             "Target": {
               "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
             }
-          },
-          "AttributeType": "BurnApplyAmount",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
           },
           "Target": {
             "type": "Self"
           }
         },
-        "Priority": "Low"
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 1,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "3": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 2,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "4": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 3,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "5": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 4,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "6": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 5,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "7": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 6,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "8": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 7,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 8,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "10": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 9,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "11": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 10,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "12": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 11,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "13": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 12,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "14": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 13,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "15": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 14,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "16": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 15,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "17": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 16,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "18": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 17,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "19": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 18,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "20": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 19,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
+      },
+      "21": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Run",
+            "Conditions": {
+              "type": "RunConditionalCurrentDay",
+              "CurrentDay": 20,
+              "ComparisonOperator": "GreaterThanOrEqual"
+            }
+          }
+        ]
       }
     },
     "enchants": {
@@ -139,7 +666,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -191,7 +718,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

@@ -1,7 +1,7 @@
 {
   "name": "Tool Fight",
   "cardId": "18cd63c6-6235-45f5-b4e9-74f19fcf9edc",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Stelle",
     "Skill",
@@ -9,24 +9,29 @@
     "Flying"
   ],
   "text": [
-    "The first time your enemy uses an item, (1 » 2 » 3) of your Tools starts Flying"
+    "The first time you use an item, (1 » 2 » 3 » 4) of your Tools starts Flying"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
           "Custom_0": 0,
           "FlyingTargets": 1
         }
       },
-      "Gold": {
+      "Silver": {
         "attributes": {
           "FlyingTargets": 2
         }
       },
-      "Diamond": {
+      "Gold": {
         "attributes": {
           "FlyingTargets": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FlyingTargets": 4
         }
       }
     },
@@ -36,7 +41,8 @@
           "type": "ItemUsed",
           "Subject": {
             "type": "Section",
-            "TargetSection": "OpponentHand"
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
           }
         },
         "Action": {
@@ -87,7 +93,8 @@
           "type": "ItemUsed",
           "Subject": {
             "type": "Section",
-            "TargetSection": "OpponentHand"
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
           }
         },
         "Action": {

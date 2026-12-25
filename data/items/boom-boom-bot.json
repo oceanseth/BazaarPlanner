@@ -13,10 +13,11 @@
     "FlyingReference",
     "DamageReference"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "If this is Flying, destroy this",
+    "This starts Flying",
     "When this is destroyed, deal 80 damage",
     "When you Burn, this gains (20 » 40 » 80 » 160) Damage"
   ],
@@ -39,7 +40,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "DamageAmount": 80,
           "Custom_0": 20
@@ -89,6 +90,24 @@
           }
         ],
         "Priority": "Highest"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Self",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "High"
       },
       "1": {
         "Trigger": {

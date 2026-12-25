@@ -8,14 +8,13 @@
     "Weapon",
     "Relic",
     "Damage",
-    "PotionReference",
     "AmmoReference"
   ],
   "cooldown": 4,
   "ammo": null,
   "text": [
     "Deal (10 » 20 » 40 » 80) Damage",
-    "The Potion to the left has +(1 » 2 » 3 » 4) Max Ammo Ammo"
+    "The Ammo item to the left has +(1 » 2 » 3 » 4) Max Ammo"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -101,13 +100,6 @@
                   "Attribute": "AmmoMax",
                   "ComparisonOperator": "GreaterThan",
                   "ComparisonValue": 0
-                },
-                {
-                  "type": "Tag",
-                  "Tags": [
-                    "Potion"
-                  ],
-                  "Operator": "Any"
                 }
               ]
             }

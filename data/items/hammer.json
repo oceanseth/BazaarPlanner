@@ -16,19 +16,19 @@
     "Deal (80 » 160) Damage"
   ],
   "enchants": {
-    "Golden": "...and Enchant the item with Golden if able",
-    "Heavy": "Slow an item 3 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste an item 3 second(s)",
-    "Shielded": "Shield equal to this item's Damage",
-    "Restorative": "Heal equal to this item's Damage",
-    "Toxic": "Poison equal to 10% of this item's Damage",
-    "Fiery": "Burn equal to 10% of this item's Damage",
+    "Golden": "At the start of each day, an item permanently gains 3 value",
+    "Heavy": "At the start of each day, an item permanently gains 0.1 Slow duration",
+    "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
+    "Turbo": "At the start of each day, an item permanently gains 0.1 Haste duration",
+    "Shielded": "At the start of each day, an item permanently gains 10 Shield",
+    "Restorative": "At the start of each day, an item permanently gains 10 Heal",
+    "Toxic": "At the start of each day, an item permanently gains 1 Poison",
+    "Fiery": "At the start of each day, an item permanently gains 1 Burn",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "This has double Damage",
-    "Mossy": "Regen equal to 10% of this item's Damage"
+    "Obsidian": "At the start of each day, an item permanently gains 10 Damage",
+    "Mossy": "At the start of each day, an item permanently gains 1 Regen"
   },
   "quests": {
     "Buy 10 Tools": "When you sell this, upgrade your leftmost item"
@@ -66,274 +66,68 @@
       {}
     ],
     "enchants": {
-      "Golden": {},
-      "Heavy": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "Slow",
-              "Target": {
-                "type": "Random",
-                "TargetSection": "OpponentHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
-              }
-            }
-          }
-        },
+      "Golden": {
         "attributes": {
-          "SlowTargets": 1,
-          "SlowAmount": 3000
+          "Custom_1": 1
         },
         "tags": [
-          "Slow"
+          "EconomyReference"
+        ]
+      },
+      "Heavy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "SlowReference"
         ]
       },
       "Icy": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "Freeze",
-              "Target": {
-                "type": "Random",
-                "TargetSection": "OpponentHand"
-              }
-            }
-          }
-        },
         "attributes": {
-          "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "Custom_1": 1
         },
         "tags": [
-          "Freeze"
+          "FreezeReference"
         ]
       },
       "Turbo": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "Haste",
-              "Target": {
-                "type": "Random",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
-              }
-            }
-          }
-        },
         "attributes": {
-          "HasteTargets": 1,
-          "HasteAmount": 3000
+          "Custom_1": 1
         },
         "tags": [
-          "Haste"
+          "HasteReference"
         ]
       },
       "Shielded": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerShieldApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "ShieldApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "ShieldApplyAmount": 0
+          "Custom_1": 1
         },
         "tags": [
-          "Shield"
+          "ShieldReference"
         ]
       },
       "Restorative": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerHeal",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "HealAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "HealAmount": 0
+          "Custom_1": 1
         },
         "tags": [
-          "Heal"
+          "HealReference"
         ]
       },
       "Toxic": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerPoisonApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PoisonApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "PoisonApplyAmount": 0
+          "Custom_1": 1
         },
         "tags": [
-          "Poison"
+          "PoisonReference"
         ]
       },
       "Fiery": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerBurnApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "BurnApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "BurnApplyAmount": 0
+          "Custom_1": 1
         },
         "tags": [
-          "Burn"
+          "BurnReference"
         ]
       },
       "Shiny": {
@@ -376,73 +170,19 @@
         }
       },
       "Obsidian": {
-        "auras": {
-          "e1": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "DamageAmount",
-              "Operation": "Multiply",
-              "Value": 2,
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
+        "attributes": {
+          "Custom_1": 1
         },
         "tags": [
           "DamageReference"
         ]
       },
       "Mossy": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerRegenApply",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "RegenApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "RegenApplyAmount": 0
+          "Custom_1": 1
         },
         "tags": [
-          "Regen"
+          "RegenReference"
         ]
       }
     }

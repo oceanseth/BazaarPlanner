@@ -14,7 +14,7 @@
   "cooldown": 3,
   "ammo": 3,
   "text": [
-    "Slow an item (1 » 2 » 3 » 4) second(s)",
+    "Slow an item 2 second(s)",
     "Gain (1 » 2 » 3 » 4) Tempo"
   ],
   "enchants": {
@@ -22,15 +22,15 @@
     "Heavy": "This Slows for twice as long",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 60",
-    "Restorative": "Heal 60",
-    "Toxic": "Poison 6",
-    "Fiery": "Burn 6",
+    "Shielded": "Shield 20",
+    "Restorative": "Heal 20",
+    "Toxic": "Poison 2",
+    "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Deadly": "Your items have +20% Crit Chance",
-    "Obsidian": "Deal 60 Damage",
-    "Mossy": "Regen 6"
+    "Obsidian": "Deal 20 Damage",
+    "Mossy": "Regen 2"
   },
   "rules": {
     "tiers": {
@@ -42,7 +42,7 @@
           "Custom_0": 1,
           "Custom_2": 0,
           "TempoApplyAmount": 1,
-          "SlowAmount": 1000,
+          "SlowAmount": 2000,
           "SlowTargets": 1
         },
         "abilities": [
@@ -53,8 +53,7 @@
       },
       "Silver": {
         "attributes": {
-          "TempoApplyAmount": 2,
-          "SlowAmount": 2000
+          "TempoApplyAmount": 2
         },
         "abilities": [
           "0",
@@ -64,8 +63,7 @@
       },
       "Gold": {
         "attributes": {
-          "TempoApplyAmount": 3,
-          "SlowAmount": 3000
+          "TempoApplyAmount": 3
         },
         "abilities": [
           "0",
@@ -75,8 +73,7 @@
       },
       "Diamond": {
         "attributes": {
-          "TempoApplyAmount": 4,
-          "SlowAmount": 4000
+          "TempoApplyAmount": 4
         },
         "abilities": [
           "0",
@@ -244,7 +241,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 60
+          "ShieldApplyAmount": 20
         },
         "tags": [
           "Shield"
@@ -266,7 +263,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 60
+          "HealAmount": 20
         },
         "tags": [
           "Heal"
@@ -288,7 +285,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 6
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -310,7 +307,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 6
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -382,7 +379,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 60
+          "DamageAmount": 20
         },
         "tags": [
           "Weapon",
@@ -409,7 +406,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 6
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

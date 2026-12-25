@@ -14,8 +14,9 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Heal equal to (1 » 2 » 3 » 4) times this item's value",
-    "When you buy another Aquatic item, this permanently gains (1 » 2 » 3 » 4) Value"
+    "Heal equal to (2 » 3 » 4) times this item's value",
+    "When you buy another Aquatic item, this permanently gains (1 » 2 » 3 » 4) Value",
+    "Heal equal to this item's value"
   ],
   "enchants": {
     "Heavy": "Slow an item 2 second(s)",
@@ -74,8 +75,7 @@
         },
         "abilities": [
           "0",
-          "1",
-          "2"
+          "1"
         ],
         "auras": [
           "2"
@@ -89,8 +89,7 @@
         },
         "abilities": [
           "0",
-          "1",
-          "2"
+          "1"
         ],
         "auras": [
           "2"
@@ -142,7 +141,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",

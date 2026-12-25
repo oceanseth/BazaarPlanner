@@ -1,0 +1,25 @@
+{
+  "name": "So Refreshing",
+  "cardId": "b5f5ffed-3ed4-42fd-bb88-a20031ba923e",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "At the end of each fight, get a Beverage (Temporary Buff)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

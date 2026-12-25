@@ -8,13 +8,16 @@
     "Friend",
     "TempoReference",
     "Shield",
-    "Heal"
+    "Heal",
+    "HealReference",
+    "ShieldReference"
   ],
   "cooldown": 3,
   "ammo": null,
   "text": [
-    "Heal (5 » 10 » 15) Heal for each Tempo you have",
-    "Shield (5 » 10 » 15) Shield for each Tempo you have"
+    "Heal 10",
+    "Shield 10",
+    "When you gain Tempo, this gains (5 » 10 » 20) Heal and (5 » 10 » 20) Shield"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -36,8 +39,8 @@
       "Silver": {
         "attributes": {
           "CooldownMax": 3000,
-          "ShieldApplyAmount": 0,
-          "HealAmount": 0,
+          "ShieldApplyAmount": 10,
+          "HealAmount": 10,
           "Custom_0": 5
         }
       },
@@ -48,7 +51,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 15
+          "Custom_0": 20
         }
       }
     },
@@ -76,71 +79,61 @@
             "TargetMode": "Self"
           }
         }
-      }
-    },
-    "auras": {
-      "0": {
+      },
+      "3": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Tempo",
+          "ChangeType": "Gain"
+        },
         "Action": {
           "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
           "AttributeType": "HealAmount",
           "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Tempo",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "Custom_0",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "ShouldRound": true
-            }
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
           },
           "Target": {
             "type": "Self"
           }
         }
       },
-      "1": {
+      "4": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Tempo",
+          "ChangeType": "Gain"
+        },
         "Action": {
           "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
           "AttributeType": "ShieldApplyAmount",
           "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Tempo",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "Custom_0",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "ShouldRound": true
-            }
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
           },
           "Target": {
             "type": "Self"

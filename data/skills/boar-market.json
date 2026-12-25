@@ -6,10 +6,12 @@
     "Pygmalien",
     "Skill",
     "DamageReference",
+    "ShieldReference",
+    "HealReference",
     "EconomyReference"
   ],
   "text": [
-    "Your leftmost Weapon has +Damage equal to (1 » 2 » 3) times its value"
+    "Your leftmost item has +Damage, Shield and Heal equal to (1 » 2 » 3) times its value"
   ],
   "rules": {
     "tiers": {
@@ -21,7 +23,9 @@
         },
         "abilities": [],
         "auras": [
-          "0"
+          "0",
+          "1",
+          "2"
         ]
       },
       "Gold": {
@@ -31,7 +35,9 @@
         },
         "abilities": [],
         "auras": [
-          "0"
+          "0",
+          "1",
+          "2"
         ]
       },
       "Diamond": {
@@ -41,7 +47,9 @@
         },
         "abilities": [],
         "auras": [
-          "0"
+          "0",
+          "1",
+          "2"
         ]
       }
     },
@@ -60,12 +68,26 @@
               "TargetMode": "LeftMostCard",
               "ExcludeSelf": true,
               "Conditions": {
-                "type": "And",
+                "type": "Or",
                 "Conditions": [
                   {
                     "type": "Tag",
                     "Tags": [
                       "Weapon"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "HiddenTag",
+                    "Tags": [
+                      "Shield"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "HiddenTag",
+                    "Tags": [
+                      "Heal"
                     ],
                     "Operator": "Any"
                   }
@@ -90,12 +112,198 @@
             "TargetMode": "LeftMostCard",
             "ExcludeSelf": true,
             "Conditions": {
-              "type": "And",
+              "type": "Or",
               "Conditions": [
                 {
                   "type": "Tag",
                   "Tags": [
                     "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "SellPrice",
+            "Target": {
+              "type": "XMost",
+              "TargetSection": "SelfHand",
+              "TargetMode": "LeftMostCard",
+              "ExcludeSelf": true,
+              "Conditions": {
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "HiddenTag",
+                    "Tags": [
+                      "Shield"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "HiddenTag",
+                    "Tags": [
+                      "Heal"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "SellPrice",
+            "Target": {
+              "type": "XMost",
+              "TargetSection": "SelfHand",
+              "TargetMode": "LeftMostCard",
+              "ExcludeSelf": true,
+              "Conditions": {
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "HiddenTag",
+                    "Tags": [
+                      "Shield"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "HiddenTag",
+                    "Tags": [
+                      "Heal"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal"
                   ],
                   "Operator": "Any"
                 }
@@ -105,7 +313,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",

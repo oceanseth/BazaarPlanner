@@ -111,11 +111,22 @@
             "ExcludeSelf": true,
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Core"
-              ],
-              "Operator": "Any"
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Core"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         }

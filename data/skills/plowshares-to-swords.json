@@ -12,7 +12,7 @@
     "Tool"
   ],
   "text": [
-    "When you use a Tool, Weapons adjacent to it gain (3 » 6 » 9) Damage"
+    "When you use a Tool, your Weapons gain (3 » 6 » 9) Damage"
   ],
   "rules": {
     "tiers": {
@@ -65,9 +65,8 @@
             "DurationType": "UntilEndOfCombat"
           },
           "Target": {
-            "type": "Positional",
-            "Origin": "TriggerSource",
-            "TargetMode": "Neighbor",
+            "type": "Section",
+            "TargetSection": "SelfHand",
             "Conditions": {
               "type": "Tag",
               "Tags": [

@@ -9,7 +9,7 @@
     "TempoReference",
     "Burn"
   ],
-  "cooldown": 8,
+  "cooldown": "(12/10/8)",
   "ammo": null,
   "text": [
     "Burn (10 » 20 » 30)",
@@ -36,7 +36,7 @@
       "Silver": {
         "attributes": {
           "BurnApplyAmount": 10,
-          "CooldownMax": 8000,
+          "CooldownMax": 12000,
           "Multicast": 3,
           "ChargeAmount": 2000
         },
@@ -48,7 +48,8 @@
       },
       "Gold": {
         "attributes": {
-          "BurnApplyAmount": 20
+          "BurnApplyAmount": 20,
+          "CooldownMax": 10000
         },
         "abilities": [
           "0",
@@ -58,7 +59,8 @@
       },
       "Diamond": {
         "attributes": {
-          "BurnApplyAmount": 30
+          "BurnApplyAmount": 30,
+          "CooldownMax": 8000
         },
         "abilities": [
           "0",

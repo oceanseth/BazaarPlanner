@@ -40,7 +40,6 @@
         },
         "abilities": [
           "0",
-          "7",
           "2",
           "4"
         ],
@@ -53,7 +52,6 @@
         "attributes": {},
         "abilities": [
           "0",
-          "7",
           "3",
           "4"
         ],
@@ -323,7 +321,6 @@
     },
     "auras": {
       "5": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_2",
@@ -346,7 +343,6 @@
         }
       },
       "6": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_2",

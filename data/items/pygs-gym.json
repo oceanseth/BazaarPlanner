@@ -11,41 +11,38 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "Your items have +Damage equal to (2 » 4 » 6) times the number of Weapons you have bought this run"
+    "Your items have +Damage equal to (2 » 3 » 4) times the number of Weapons you have bought this run"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "When you use a Weapon, Slow an item 1 second(s)",
     "Icy": "When you use a Weapon, Freeze an item 0.5 second(s)",
     "Turbo": "When you use a Weapon, Haste an item 1 second(s)",
-    "Shielded": "Your items have +Shield equal to (2 » 4 » 6) times the number of Weapons you have bought this run",
-    "Restorative": "Your items have +Heal equal to (2 » 4 » 6) times the number of Weapons you have bought this run",
-    "Toxic": "Your items have +Poison equal to (1 » 2 » 3) times the number of Weapons you have bought this run",
-    "Fiery": "Your items have +Burn equal to (1 » 2 » 3) times the number of Weapons you have bought this run",
-    "Shiny": "This has +1 Multicast",
+    "Shielded": "Your items have +Shield equal to (2 » 3 » 4) times the number of Weapons you have bought this run",
+    "Restorative": "Your items have +Heal equal to (2 » 3 » 4) times the number of Weapons you have bought this run",
+    "Toxic": "Your items have +Poison equal to (1 » 1.5 » 2) times the number of Weapons you have bought this run",
+    "Fiery": "Your items have +Burn equal to (1 » 1.5 » 2) times the number of Weapons you have bought this run",
+    "Shiny": "This has double Damage bonus",
     "Deadly": "Your Weapons have +50% Crit Chance",
-    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Radiant": "Your items are affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage bonus",
-    "Mossy": "Your items have +Regen equal to (1 » 2 » 3) times the number of Weapons you have bought this run"
+    "Mossy": "Your items have +Regen equal to (1 » 1.5 » 2) times the number of Weapons you have bought this run"
   },
   "rules": {
     "tiers": {
       "Silver": {
         "attributes": {
-          "Custom_0": 2,
-          "Custom_1": 1
+          "Custom_0": 2
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 4,
-          "Custom_1": 2
+          "Custom_0": 3
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 6,
-          "Custom_1": 3
+          "Custom_0": 4
         }
       }
     },
@@ -351,14 +348,14 @@
                   "ModifyMode": "Multiply",
                   "Value": {
                     "type": "CardAttribute",
-                    "AttributeType": "Custom_1",
+                    "AttributeType": "Custom_0",
                     "Target": {
                       "type": "Self"
                     },
                     "Modifier": {
                       "ModifyMode": "Multiply",
-                      "Value": 1,
-                      "ShouldRound": true
+                      "Value": 0.5,
+                      "ShouldRound": false
                     }
                   },
                   "ShouldRound": true
@@ -393,14 +390,14 @@
                   "ModifyMode": "Multiply",
                   "Value": {
                     "type": "CardAttribute",
-                    "AttributeType": "Custom_1",
+                    "AttributeType": "Custom_0",
                     "Target": {
                       "type": "Self"
                     },
                     "Modifier": {
                       "ModifyMode": "Multiply",
-                      "Value": 1,
-                      "ShouldRound": true
+                      "Value": 0.5,
+                      "ShouldRound": false
                     }
                   },
                   "ShouldRound": true
@@ -423,15 +420,18 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Multicast",
-              "Operation": "Add",
-              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        }
+        },
+        "tags": [
+          "DamageReference"
+        ]
       },
       "Deadly": {
         "auras": {
@@ -468,10 +468,31 @@
         ]
       },
       "Radiant": {
-        "attributes": {
-          "PercentSlowReduction": 100,
-          "PercentFreezeReduction": 100,
-          "DestroyImmunity": 1
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            }
+          }
         }
       },
       "Obsidian": {
@@ -508,14 +529,14 @@
                   "ModifyMode": "Multiply",
                   "Value": {
                     "type": "CardAttribute",
-                    "AttributeType": "Custom_1",
+                    "AttributeType": "Custom_0",
                     "Target": {
                       "type": "Self"
                     },
                     "Modifier": {
                       "ModifyMode": "Multiply",
-                      "Value": 1,
-                      "ShouldRound": true
+                      "Value": 0.5,
+                      "ShouldRound": false
                     }
                   },
                   "ShouldRound": true

@@ -1,22 +1,20 @@
 {
   "name": "Peacewrought",
   "cardId": "ae22e12a-b6a8-4199-bf1c-82bcbad8f395",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Mak",
     "Medium",
     "Relic",
     "Regen",
     "Gold",
-    "Value",
-    "RegenReference"
+    "EconomyReference"
   ],
-  "cooldown": "(7/6/5/4)",
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Regen 4",
-    "When you visit a Merchant, destroy the item to the left to increase this item's Regen by its Value",
-    "When you destroy an item, gain (2 » 4 » 6 » 8) Gold"
+    "Regen equal to half the Gold you have gained this run",
+    "When you visit a Merchant, Destroy the item to the left and gain (4 » 6 » 8) Gold"
   ],
   "enchants": {
     "Heavy": "Slow 2 items 1 second(s)",
@@ -30,34 +28,26 @@
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal Damage equal to 5 times this item's Regen",
-    "Mossy": "This has double Regen"
+    "Mossy": "This has double Regen",
+    "Golden": "This has double value"
   },
   "rules": {
     "tiers": {
-      "Bronze": {
-        "attributes": {
-          "CooldownMax": 7000,
-          "Multicast": 1,
-          "RegenApplyAmount": 4,
-          "Custom_0": 0,
-          "Custom_1": 2
-        }
-      },
       "Silver": {
         "attributes": {
           "CooldownMax": 6000,
+          "Multicast": 1,
+          "RegenApplyAmount": 0,
           "Custom_1": 4
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 5000,
           "Custom_1": 6
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 4000,
           "Custom_1": 8
         }
       }
@@ -79,43 +69,11 @@
           }
         }
       },
-      "1": {
-        "Trigger": {
-          "type": "BeforeCardDestroyed",
-          "Subject": {
-            "type": "Positional",
-            "Origin": "Self",
-            "TargetMode": "LeftCard"
-          }
-        },
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
-          "AttributeType": "RegenApplyAmount",
-          "Operation": "Add",
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
       "4": {
         "Trigger": {
           "type": "CardPerformedDestruction",
           "Subject": {
-            "type": "Section",
-            "TargetSection": "SelfBoard"
+            "type": "Self"
           }
         },
         "ActiveIn": "HandAndStash",
@@ -138,24 +96,23 @@
       }
     },
     "auras": {
-      "3": {
+      "5": {
         "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
-          "AttributeType": "Custom_0",
+          "AttributeType": "RegenApplyAmount",
           "Operation": "Add",
           "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "SellPrice",
+            "type": "PlayerAttribute",
+            "AttributeType": "Custom_3",
             "Target": {
-              "type": "Positional",
-              "Origin": "Self",
-              "TargetMode": "LeftCard",
-              "Conditions": {
-                "type": "HasEnchantment",
-                "Enchantment": "Radiant",
-                "IsNot": true
-              }
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
             }
           },
           "Target": {
@@ -539,6 +496,22 @@
         "tags": [
           "RegenReference"
         ]
+      },
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -28,7 +28,7 @@
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal Damage to yourself equal to 5 times this item's Poison",
-    "Mossy": "Regen your enemy equal to this item's Poison"
+    "Mossy": "Regen an enemy equal to this item's Poison"
   },
   "rules": {
     "tiers": {

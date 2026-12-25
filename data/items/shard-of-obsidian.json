@@ -7,13 +7,15 @@
     "Small",
     "Weapon",
     "Reagent",
-    "Damage"
+    "Damage",
+    "Lifesteal"
   ],
   "cooldown": 5,
   "ammo": null,
   "text": [
     "Deal (10 » 20 » 40 » 80) Damage",
-    "When this is transformed, Enchant it with Obsidian if able"
+    "When this is transformed, Enchant it with Obsidian if able",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -38,42 +40,22 @@
           "Multicast": 1,
           "DamageAmount": 10,
           "Lifesteal": 100
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Silver": {
         "attributes": {
           "DamageAmount": 20
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "DamageAmount": 40
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "DamageAmount": 80
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

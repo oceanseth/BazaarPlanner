@@ -432,10 +432,7 @@
               }
             }
           }
-        },
-        "tags": [
-          "Charge"
-        ]
+        }
       },
       "Deadly": {
         "auras": {

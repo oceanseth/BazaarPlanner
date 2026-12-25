@@ -8,13 +8,15 @@
     "Weapon",
     "Relic",
     "Damage",
+    "Lifesteal",
     "DamageReference"
   ],
   "cooldown": 6,
   "ammo": null,
   "text": [
     "Deal (15 » 30 » 60 » 120) Damage",
-    "When you sell this, your Weapons gain (1 » 2 » 3 » 4) Damage."
+    "When you sell this, your leftmost Weapon gains Lifesteal for the day",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -38,26 +40,22 @@
           "CooldownMax": 6000,
           "Multicast": 1,
           "Lifesteal": 100,
-          "DamageAmount": 15,
-          "Custom_0": 1
+          "DamageAmount": 15
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 30,
-          "Custom_0": 2
+          "DamageAmount": 30
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 60,
-          "Custom_0": 3
+          "DamageAmount": 60
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 120,
-          "Custom_0": 4
+          "DamageAmount": 120
         }
       }
     },

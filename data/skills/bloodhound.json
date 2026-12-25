@@ -1,7 +1,7 @@
 {
   "name": "Bloodhound",
   "cardId": "13989ad3-2122-4d86-a323-bb90fda8360b",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Karnok",
@@ -9,25 +9,20 @@
     "Charge"
   ],
   "text": [
-    "The first time an enemy falls below half Health, Charge your items (1 » 2 » 3) second(s)"
+    "The first time an enemy falls below half Health, Charge your items (1 » 2) second(s)"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
           "ChargeAmount": 1000,
           "ChargeTargets": 10,
           "Custom_0": 0
         }
       },
-      "Gold": {
-        "attributes": {
-          "ChargeAmount": 2000
-        }
-      },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 3000
+          "ChargeAmount": 2000
         }
       }
     },

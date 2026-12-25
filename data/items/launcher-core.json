@@ -11,7 +11,7 @@
     "FlyingReference",
     "Charge"
   ],
-  "cooldown": 6,
+  "cooldown": 7,
   "ammo": null,
   "text": [
     "(2 » 3 » 4) other items start Flying",
@@ -37,7 +37,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 7000,
           "Multicast": 1,
           "FlyingTargets": 2,
           "ChargeAmount": 1000

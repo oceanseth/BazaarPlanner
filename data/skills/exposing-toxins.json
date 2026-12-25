@@ -1,7 +1,7 @@
 {
   "name": "Exposing Toxins",
   "cardId": "08db2099-a4a9-4d95-afad-e86d4abbf829",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Dooley",
@@ -12,15 +12,10 @@
     "Crit"
   ],
   "text": [
-    "When you Poison, your items gain (1 » 2 » 3)% Crit Chance"
+    "When you Poison, your items gain (2 » 4)% Crit Chance"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 1
-        }
-      },
       "Gold": {
         "attributes": {
           "Custom_0": 2
@@ -28,7 +23,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 4
         }
       }
     },

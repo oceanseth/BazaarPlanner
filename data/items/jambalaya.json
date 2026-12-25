@@ -1,7 +1,7 @@
 {
   "name": "Jambalaya",
   "cardId": "5e95fcfd-bacb-4bb6-bf65-fb16ba602b3d",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Jules",
     "Medium",
@@ -10,11 +10,11 @@
     "BurnReference",
     "RegenReference"
   ],
-  "cooldown": 6,
+  "cooldown": 7,
   "ammo": null,
   "text": [
-    "Burn (1 » 2 » 3 » 4)",
-    "When you gain Regen, this and another item gain (1 » 2 » 3 » 4) Burn for the fight"
+    "Burn (2 » 4 » 6)",
+    "When you gain Regen, this and another item gain (2 » 4 » 6) Burn"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -33,30 +33,24 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
-        "attributes": {
-          "CooldownMax": 6000,
-          "Multicast": 1,
-          "BurnApplyAmount": 1,
-          "Custom_0": 1
-        }
-      },
       "Silver": {
         "attributes": {
+          "CooldownMax": 7000,
+          "Multicast": 1,
           "BurnApplyAmount": 2,
           "Custom_0": 2
         }
       },
       "Gold": {
         "attributes": {
-          "BurnApplyAmount": 3,
-          "Custom_0": 3
+          "BurnApplyAmount": 4,
+          "Custom_0": 4
         }
       },
       "Diamond": {
         "attributes": {
-          "BurnApplyAmount": 4,
-          "Custom_0": 4
+          "BurnApplyAmount": 6,
+          "Custom_0": 6
         }
       }
     },

@@ -20,15 +20,15 @@
     "Heavy": "Slow 3 items 1 second(s)",
     "Icy": "Freeze 2 items 1 second(s)",
     "Turbo": "Haste 3 items 1 second(s)",
-    "Shielded": "Shield 80",
-    "Restorative": "Heal 80",
-    "Toxic": "Poison 8",
-    "Fiery": "Burn 8",
+    "Shielded": "Shield 120",
+    "Restorative": "Heal 120",
+    "Toxic": "Poison 12",
+    "Fiery": "Burn 12",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your Flying items have +50% Crit Chance",
-    "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 80 Damage",
-    "Mossy": "Regen 8"
+    "Radiant": "Your Flying items are affected by Freeze and Slow for half as long",
+    "Obsidian": "Deal 120 Damage",
+    "Mossy": "Regen 12"
   },
   "quests": {
     "Make your Weapons Fly 10 times": "Your Flying Weapons have +1 Multicast",
@@ -315,7 +315,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 120
         },
         "tags": [
           "Shield"
@@ -337,7 +337,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 80
+          "HealAmount": 120
         },
         "tags": [
           "Heal"
@@ -359,7 +359,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 8
+          "PoisonApplyAmount": 12
         },
         "tags": [
           "Poison"
@@ -381,7 +381,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 8
+          "BurnApplyAmount": 12
         },
         "tags": [
           "Burn"
@@ -437,11 +437,57 @@
         ]
       },
       "Radiant": {
-        "attributes": {
-          "PercentSlowReduction": 100,
-          "PercentFreezeReduction": 100,
-          "DestroyImmunity": 1
-        }
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "FlyingReference"
+        ]
       },
       "Obsidian": {
         "abilities": {
@@ -459,7 +505,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 80
+          "DamageAmount": 120
         },
         "tags": [
           "Weapon",
@@ -486,7 +532,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 8
+          "RegenApplyAmount": 12
         },
         "tags": [
           "Regen"

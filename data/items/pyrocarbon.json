@@ -12,7 +12,7 @@
   "cooldown": 6,
   "ammo": null,
   "text": [
-    "Shield (20 » 40 » 80)",
+    "Shield (30 » 60 » 120)",
     "Haste (1 » 2 » 3) item(s) 1 second(s)",
     "When you Burn, Charge this 2 seconds"
   ],
@@ -37,7 +37,7 @@
         "attributes": {
           "CooldownMax": 6000,
           "Multicast": 1,
-          "ShieldApplyAmount": 20,
+          "ShieldApplyAmount": 30,
           "HasteAmount": 1000,
           "HasteTargets": 1,
           "ChargeAmount": 2000,
@@ -47,13 +47,13 @@
       "Gold": {
         "attributes": {
           "HasteTargets": 2,
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 60
         }
       },
       "Diamond": {
         "attributes": {
           "HasteTargets": 3,
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 120
         }
       }
     },

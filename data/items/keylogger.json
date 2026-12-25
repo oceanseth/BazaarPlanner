@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "Adjacent items gain (2 » 4 » 6) Poison",
-    "When your enemy uses an item, Charge this 1 second"
+    "When another item is used, Charge this 1 second"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -92,7 +92,8 @@
           "type": "ItemUsed",
           "Subject": {
             "type": "Section",
-            "TargetSection": "OpponentHand"
+            "TargetSection": "AllHands",
+            "ExcludeSelf": true
           }
         },
         "Action": {

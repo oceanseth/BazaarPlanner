@@ -21,18 +21,18 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
+    "Heavy": "Slow an item 1 second(s)",
     "Icy": "This Freezes for twice as long",
-    "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield 150",
-    "Restorative": "Heal 150",
-    "Toxic": "Poison 15",
-    "Fiery": "Burn 15",
+    "Turbo": "Haste an item 1 second(s)",
+    "Shielded": "Shield 25",
+    "Restorative": "Heal 25",
+    "Toxic": "Poison 2",
+    "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Adjacent items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 150 Damage",
-    "Mossy": "Regen 15"
+    "Obsidian": "Deal 25 Damage",
+    "Mossy": "Regen 2"
   },
   "rules": {
     "tiers": {
@@ -65,30 +65,11 @@
       },
       "1": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedBurn",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedPoison",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            }
-          ]
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "Charge",
@@ -122,6 +103,38 @@
           }
         },
         "Priority": "High"
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "6": {
+        "Trigger": {
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
       }
     },
     "enchants": {
@@ -163,7 +176,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -211,7 +224,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 1,
           "HasteAmount": 1000
         },
         "tags": [
@@ -234,7 +247,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 150
+          "ShieldApplyAmount": 25
         },
         "tags": [
           "Shield"
@@ -256,7 +269,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 150
+          "HealAmount": 25
         },
         "tags": [
           "Heal"
@@ -278,7 +291,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 15
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -300,7 +313,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 15
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -373,7 +386,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 150
+          "DamageAmount": 25
         },
         "tags": [
           "Weapon",
@@ -400,7 +413,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 15
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

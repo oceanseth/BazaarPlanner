@@ -23,30 +23,17 @@
       "Silver": {
         "attributes": {
           "Custom_0": 2
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "Custom_0": 3
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 4
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": []
+        }
       }
     },
     "enchants": {

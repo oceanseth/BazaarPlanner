@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "Deal (20 » 40 » 80 » 160) Damage",
-    "When you sell this, reduce your items' Cooldowns by (1 » 2 » 3 » 4)%"
+    "Reduce this item's Cooldown by 3% for the day"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -36,26 +36,22 @@
         "attributes": {
           "CooldownMax": 4000,
           "Multicast": 1,
-          "DamageAmount": 20,
-          "Custom_0": 1
+          "DamageAmount": 20
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 40,
-          "Custom_0": 2
+          "DamageAmount": 40
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 80,
-          "Custom_0": 3
+          "DamageAmount": 80
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 160,
-          "Custom_0": 4
+          "DamageAmount": 160
         }
       }
     },
@@ -71,6 +67,25 @@
             "TargetMode": "Opponent"
           }
         }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 3,
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfDay"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
       }
     },
     "enchants": {

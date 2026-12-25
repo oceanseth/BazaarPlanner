@@ -12,7 +12,7 @@
   "cooldown": 4,
   "ammo": 2,
   "text": [
-    "Deal (30 » 60 » 120 » 240) Damage"
+    "Deal (35 » 70 » 140 » 280) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -37,22 +37,22 @@
           "CooldownMax": 4000,
           "Multicast": 2,
           "AmmoMax": 2,
-          "DamageAmount": 30
+          "DamageAmount": 35
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 60
+          "DamageAmount": 70
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 120
+          "DamageAmount": 140
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 240
+          "DamageAmount": 280
         }
       }
     },

@@ -1,7 +1,7 @@
 {
   "name": "Pendulum",
   "cardId": "25545684-3fd5-4adf-abcc-0e2bb6c500c1",
-  "tier": 2,
+  "tier": 3,
   "tags": [
     "Mak",
     "Medium",
@@ -12,7 +12,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you use an adjacent item, Charge the other adjacent item (1 » 1.5) second(s)"
+    "When you use an adjacent item, Charge the other adjacent item 1 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -31,30 +31,11 @@
   },
   "rules": {
     "tiers": {
-      "Gold": {
+      "Diamond": {
         "attributes": {
           "ChargeAmount": 1000,
           "ChargeTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
-      },
-      "Diamond": {
-        "attributes": {
-          "ChargeAmount": 1500
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

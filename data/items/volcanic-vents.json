@@ -8,7 +8,7 @@
     "Aquatic",
     "Burn"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Burn (3 » 6 » 9 » 12)"
@@ -33,7 +33,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 3,
           "BurnApplyAmount": 3
         }

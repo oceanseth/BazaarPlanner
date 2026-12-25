@@ -6,6 +6,7 @@
     "Vanessa",
     "Medium",
     "Aquatic",
+    "Tool",
     "Ammo"
   ],
   "cooldown": "(6/5/4)",
@@ -18,15 +19,15 @@
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield 150",
-    "Restorative": "Heal 150",
-    "Toxic": "Poison 15",
-    "Fiery": "Burn 15",
+    "Shielded": "Shield 100",
+    "Restorative": "Heal 100",
+    "Toxic": "Poison 10",
+    "Fiery": "Burn 10",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 150 Damage",
-    "Mossy": "Regen 15"
+    "Obsidian": "Deal 100 Damage",
+    "Mossy": "Regen 10"
   },
   "rules": {
     "tiers": {
@@ -189,7 +190,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 150
+          "ShieldApplyAmount": 100
         },
         "tags": [
           "Shield"
@@ -211,7 +212,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 150
+          "HealAmount": 100
         },
         "tags": [
           "Heal"
@@ -233,7 +234,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 15
+          "PoisonApplyAmount": 10
         },
         "tags": [
           "Poison"
@@ -255,7 +256,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 15
+          "BurnApplyAmount": 10
         },
         "tags": [
           "Burn"
@@ -327,7 +328,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 150
+          "DamageAmount": 100
         },
         "tags": [
           "Weapon",
@@ -354,7 +355,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 15
+          "RegenApplyAmount": 10
         },
         "tags": [
           "Regen"

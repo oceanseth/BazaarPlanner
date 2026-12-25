@@ -1,8 +1,8 @@
 {
-  "id": "639c5575-5078-4ff8-8100-e73dce6f5400",
+  "id": "a04b33a7-eb29-456a-9a7c-63dd8553b872",
   "name": "Wandering Shoal",
   "day": 8,
-  "health": 2325,
+  "health": 2550,
   "skills": [
     {
       "name": "Thick Hide",
@@ -28,7 +28,8 @@
     },
     {
       "name": "Piranha",
-      "tier": 1
+      "tier": 2,
+      "enchant": "Turbo"
     },
     {
       "name": "Amber",
@@ -36,7 +37,8 @@
     },
     {
       "name": "Seaweed",
-      "tier": 1
+      "tier": 2,
+      "enchant": "Heavy"
     },
     {
       "name": "Pufferfish",

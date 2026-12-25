@@ -352,6 +352,12 @@ def tooltips(localized: dict) -> list[str]:
     return [(t.get("Content") or {}).get("Text") for t in (localized.get("Localization") or {}).get("Tooltips") or []]
 
 
+def shown_tooltips(card: dict) -> list[tuple[int, str]]:
+    """Lines players can see. Retired lines stay in the data but no tier lists them."""
+    used = {i for t in card["Tiers"].values() for i in t["TooltipIds"]}
+    return [(i, t) for i, t in enumerate(tooltips(card)) if t and i in used]
+
+
 # ---------------------------------------------------------------------------
 # Cards
 # ---------------------------------------------------------------------------
@@ -394,7 +400,9 @@ def tier_rules(card: dict) -> dict:
 
 def base_record(card: dict) -> tuple[dict, dict]:
     text = CardText(card)
-    lines = [text.render(t, i) for i, t in enumerate(tooltips(card)) if t]
+    lines = [text.render(t, i) for i, t in shown_tooltips(card)]
+    if any(a.get("Lifesteal") for a in text.attrs.values()):
+        lines.append("Lifesteal")  # the game draws this on the card's art instead
     rules = {"tiers": tier_rules(card), **compact_rules(card)}
     tier = min(TIERS.index(t) for t in card["Tiers"])
     return {"name": title(card), "cardId": card["Id"], "tier": tier, "lines": lines}, rules
@@ -484,14 +492,18 @@ def site_lines(entry: dict) -> list[str]:
 
 def outdated(site: dict, card: dict) -> Optional[str]:
     """Why the game file's version of a card isn't the site's current one, or None if they agree."""
-    if sorted(map(template, site_lines(site))) != sorted(template(t) for t in tooltips(card) if t):
+    theirs = [template(t) for t in site_lines(site) if t != "Lifesteal"]
+    if sorted(theirs) != sorted(template(t) for _, t in shown_tooltips(card)):
         return "text changed"
     text = CardText(card)
     tiers = [t for t in text.tiers if t != "Legendary"] or text.tiers
     if set(site["Tiers"]) - {"Legendary"} != set(tiers) - {"Legendary"}:
         return "tiers changed"
     for token, values in (site.get("TooltipReplacements") or {}).items():
+        on = [i for i, line in shown_tooltips(card) if token in line]
         for t in tiers:
+            if not set(on) & set(card["Tiers"][t]["TooltipIds"]):
+                continue
             want = values.get(t, values.get("Fixed"))
             try:
                 got = text.token(token.strip("{}"), t)[0]
@@ -543,12 +555,21 @@ def from_site(entry: dict, record: Optional[dict]) -> dict:
     return out
 
 
-def reconcile(records: list[dict], kind: str, cards: dict, site: dict) -> tuple[list[dict], list[str]]:
+def reconcile(records: list[dict], kind: str, cards: dict, site: dict, build: Any) -> tuple[list[dict], list[str]]:
     """Keep the rules of cards that match the site; use the site's text for the rest."""
     listed: dict[str, list[dict]] = defaultdict(list)
     for e in site.values():
         if e["Type"] == kind:
             listed[e["Title"]].append(e)
+    same_name: dict[str, list[dict]] = defaultdict(list)
+    for c in cards.values():
+        if c["Type"] == kind:
+            same_name[title(c)].append(c)
+
+    def matching(entries: list[dict], name: str) -> Optional[dict]:
+        """Several cards can share a name. Any that agrees with the site will do."""
+        return next((c for c in same_name[name] for e in entries if outdated(e, c) is None), None)
+
     out, notes = [], []
     for r in records:
         entries = listed.pop(r["name"], None)
@@ -558,10 +579,15 @@ def reconcile(records: list[dict], kind: str, cards: dict, site: dict) -> tuple[
         reasons = [outdated(e, cards[r["cardId"]]) for e in entries]
         if None in reasons:
             out.append(r)
+        elif card := matching(entries, r["name"]):
+            out.append(build(card))
         else:
             out.append(from_site(entries[0], r))
             notes.append(f"{r['name']}: {reasons[0]}")
     for name, entries in listed.items():
+        if card := matching(entries, name):
+            out.append(build(card))
+            continue
         out.append(from_site(entries[0], None))
         notes.append(f"{name}: new card, not in the game file (no cooldown known)")
     return out, notes
@@ -667,8 +693,8 @@ def main() -> None:
     site = json.loads(args.dump.read_text(encoding="utf-8").replace('"The Dragons"', f'"{DRAGONS}"')) if args.dump.exists() else None
     notes: list[str] = []
     if site:
-        items, changed_items = reconcile(items, "Item", cards, site)
-        skills, changed_skills = reconcile(skills, "Skill", cards, site)
+        items, changed_items = reconcile(items, "Item", cards, site, item_record)
+        skills, changed_skills = reconcile(skills, "Skill", cards, site, skill_record)
         notes = changed_items + changed_skills
     else:
         print(f"No {args.dump}: skipping the bazaardb.gg comparison. Run `npm run data:fetch` first.")

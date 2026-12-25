@@ -15,9 +15,9 @@
   "cooldown": 9,
   "ammo": null,
   "text": [
-    "Deal 8 Damage",
+    "Deal (10 » 20 » 40 » 80) Damage",
     "Slow 1 item 1 second(s)",
-    "When you Slow, this gains (4 » 8 » 16 » 32) Damage"
+    "When you Slow, this gains (5 » 10 » 20 » 40) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -41,25 +41,28 @@
         "attributes": {
           "CooldownMax": 9000,
           "Multicast": 3,
-          "DamageAmount": 8,
+          "DamageAmount": 10,
           "SlowAmount": 1000,
           "SlowTargets": 1,
-          "Custom_0": 4
+          "Custom_0": 5
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 8
+          "Custom_0": 10,
+          "DamageAmount": 20
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 16
+          "Custom_0": 20,
+          "DamageAmount": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 32
+          "Custom_0": 40,
+          "DamageAmount": 80
         }
       }
     },

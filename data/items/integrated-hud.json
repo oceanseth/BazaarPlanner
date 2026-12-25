@@ -14,48 +14,48 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "The item to the right has +(20 » 30 » 40)% Crit Chance",
-    "When you Crit with the item to the right, Slow an item 1 second(s)"
+    "The item to the right has +(10 » 20 » 30)% Crit Chance",
+    "When you use the item to the right, Slow an item 1 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "This Slows for twice as long",
-    "Icy": "When you Crit with the item to the right, Freeze an item 0.5 second(s)",
-    "Turbo": "When you Crit with the item to the right, Haste 1 items 1 second(s)",
-    "Shielded": "When you Crit with the item to the right, Shield 20",
-    "Restorative": "When you Crit with the item to the right, Heal 20",
-    "Toxic": "When you Crit with the item to the right, Poison 2",
-    "Fiery": "When you Crit with the item to the right, Burn 2",
+    "Icy": "When you use the item to the right, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use the item to the right, Haste 1 items 1 second(s)",
+    "Shielded": "When you use the item to the right, Shield 20",
+    "Restorative": "When you use the item to the right, Heal 20",
+    "Toxic": "When you use the item to the right, Poison 2",
+    "Fiery": "When you use the item to the right, Burn 2",
     "Shiny": "This has double Crit Chance bonus. This Slows for twice as long",
     "Deadly": "This has double Crit Chance bonus",
     "Radiant": "The item to the right is affected by Freeze and Slow for half as long",
-    "Obsidian": "When you Crit with the item to the right, deal 20 Damage",
-    "Mossy": "When you Crit with the item to the right, Regen 2"
+    "Obsidian": "When you use the item to the right, deal 20 Damage",
+    "Mossy": "When you use the item to the right, Regen 2"
   },
   "rules": {
     "tiers": {
       "Silver": {
         "attributes": {
-          "Custom_0": 20,
+          "Custom_0": 10,
           "SlowAmount": 1000,
           "SlowTargets": 1
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 30
+          "Custom_0": 20
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 40
+          "Custom_0": 30
         }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "CardCritted",
+          "type": "ItemUsed",
           "Subject": {
             "type": "Positional",
             "Origin": "Self",
@@ -142,7 +142,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -170,7 +170,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -204,7 +204,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -231,7 +231,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -258,7 +258,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -285,7 +285,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -386,7 +386,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -414,7 +414,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardCritted",
+              "type": "ItemUsed",
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",

@@ -6,6 +6,7 @@
     "Stelle",
     "Large",
     "Weapon",
+    "Property",
     "Damage",
     "FreezeReference",
     "SlowReference",
@@ -49,23 +50,27 @@
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            }
-          ]
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "PlayerDamage",
@@ -157,23 +162,33 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                },
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
                 }
-              ]
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
             },
             "Action": {
               "type": "Haste",
@@ -202,23 +217,27 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                },
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                }
-              ]
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e4": {
+            "Trigger": {
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -265,23 +284,27 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                },
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                }
-              ]
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e4": {
+            "Trigger": {
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -328,23 +351,27 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                },
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                }
-              ]
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e4": {
+            "Trigger": {
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -391,23 +418,27 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                },
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                }
-              ]
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e4": {
+            "Trigger": {
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -547,23 +578,31 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedFreeze",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                },
-                {
-                  "type": "CardPerformedSlow",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfBoard"
-                  }
-                }
-              ]
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e4": {
+            "Trigger": {
+              "type": "CardPerformedSlow",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",

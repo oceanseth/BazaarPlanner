@@ -10,7 +10,7 @@
   "cooldown": "(7/6)",
   "ammo": null,
   "text": [
-    "Destroy the leftmost enemy Medium item and transform this into it"
+    "Destroy an enemy item equal to this item's size and Transform this into a copy of it"
   ],
   "enchants": {
     "Golden": "...and Enchant the item with Golden if able",
@@ -125,6 +125,20 @@
             },
             "Comparison": "Equal",
             "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
           }
         ],
         "Priority": "Immediate"
@@ -141,7 +155,7 @@
           }
         },
         "Action": {
-          "type": "Transform",
+          "type": "MirrorTransform",
           "SpawnContext": {
             "type": "SpawnContextQuery",
             "Groups": [
@@ -151,15 +165,7 @@
                   {
                     "type": "SpawnFilterTarget",
                     "Target": {
-                      "type": "XMost",
-                      "TargetSection": "OpponentHand",
-                      "TargetMode": "LeftMostCard",
-                      "Conditions": {
-                        "type": "Size",
-                        "Sizes": [
-                          "Medium"
-                        ]
-                      }
+                      "type": "TriggerTarget"
                     }
                   }
                 ],
@@ -232,9 +238,8 @@
           "type": "Disable",
           "TargetCount": 1,
           "Target": {
-            "type": "XMost",
+            "type": "Random",
             "TargetSection": "OpponentHand",
-            "TargetMode": "LeftMostCard",
             "Conditions": {
               "type": "Size",
               "Sizes": [
@@ -243,7 +248,116 @@
             }
           }
         },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
         "Priority": "Highest"
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Disable",
+          "TargetCount": 1,
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small"
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      },
+      "6": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "OpponentHand",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Small"
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
       }
     },
     "enchants": {

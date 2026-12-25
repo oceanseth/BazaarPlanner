@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "Charge the Tech item to the right 1 second(s)",
-    "When you buy this, get a Small Tech item from any Hero"
+    "When you buy or upgrade this, get a Small Tech item from any Hero"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -24,7 +24,7 @@
     "Toxic": "When you use the Tech item to the right, Poison 1",
     "Fiery": "When you use the Tech item to the right, Burn 1",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "The Tech item to the right has +50% Crit Chance",
+    "Deadly": "The Tech item to the right has +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you use the Tech item to the right, deal 10 Damage",
     "Mossy": "When you use the Tech item to the right, Regen 1"
@@ -366,12 +366,11 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

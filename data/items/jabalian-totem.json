@@ -18,7 +18,7 @@
   ],
   "enchants": {
     "Heavy": "Slow 2 items for 1 second(s)",
-    "Golden": "When you sell this, fill your board and stash with spare change instead",
+    "Golden": "This has has double value",
     "Icy": "Freeze an item for 1 second(s)",
     "Turbo": "Haste 2 items for 1 second(s)",
     "Shielded": "This has double Shield",
@@ -27,14 +27,15 @@
     "Fiery": "Burn equal to 10% of this item's Damage",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
-    "Radiant": "This item is immune to Freeze, Slow and Destroy",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "Regen equal to 10% of this item's Damage"
   },
   "quests": {
     "Visit Herma (1)": "Heal equal to this item's damage",
     "Visit Kev (1)": "Shield equal to this item's damage",
-    "Visit Mr. Tuskari (1)": "This gains 3 random Types"
+    "Visit Mr. Tuskari (1)": "This gains the Property or Toy type and 2 other random Types",
+    "Visit or Fight a Legendary-tier Encounter (1)": "Complete all other quests"
   },
   "rules": {
     "tiers": {
@@ -242,6 +243,7 @@
           "Shield"
         ]
       },
+      {},
       {}
     ],
     "enchants": {
@@ -275,9 +277,20 @@
         ]
       },
       "Golden": {
-        "tags": [
-          "EconomyReference"
-        ]
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
       },
       "Icy": {
         "abilities": {

@@ -1,7 +1,7 @@
 {
   "name": "Tracer Fire",
   "cardId": "7434f3a5-2432-4603-b6d7-46febb9272fd",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Dooley",
@@ -9,21 +9,17 @@
     "Stelle",
     "Mak",
     "Karnok",
+    "Pygmalien",
     "TheDragons",
     "Skill",
     "BurnReference",
     "Crit"
   ],
   "text": [
-    "When you Burn, your items gain (1 » 2 » 3)% Crit Chance"
+    "When you Burn, your items gain (2 » 4)% Crit Chance"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 1
-        }
-      },
       "Gold": {
         "attributes": {
           "Custom_0": 2
@@ -31,7 +27,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 4
         }
       }
     },

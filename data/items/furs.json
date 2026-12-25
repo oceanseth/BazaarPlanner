@@ -15,7 +15,7 @@
   "ammo": null,
   "text": [
     "Your items gain (10 » 15 » 20) Shield and (10 » 15 » 20) Heal",
-    "When you Freeze or Crit with a non-Weapon item, Charge this 1 second",
+    "When you Crit or Freeze, Charge this 1 second",
     "Your items are affected by Freeze for half as long"
   ],
   "enchants": {
@@ -164,13 +164,6 @@
                   "type": "HiddenTag",
                   "Tags": [
                     "Freeze"
-                  ],
-                  "Operator": "None"
-                },
-                {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
                   ],
                   "Operator": "None"
                 }

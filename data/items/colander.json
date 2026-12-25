@@ -9,17 +9,17 @@
     "Shield",
     "ShieldReference"
   ],
-  "cooldown": 5,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Shield 20",
-    "When you use a Small item, this gains (5 » 10 » 20 » 40) Shield"
+    "When you use a Tool, this gains (10 » 20 » 40 » 80) Shield"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
+    "Heavy": "Slow 2 items 2 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
+    "Turbo": "Haste 2 items 2 second(s)",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to this item's Shield",
     "Toxic": "Poison equal to 10% of this item's Shield",
@@ -34,25 +34,25 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "ShieldApplyAmount": 20,
-          "Custom_0": 5
+          "Custom_0": 10
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 10
+          "Custom_0": 20
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 20
+          "Custom_0": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 40
+          "Custom_0": 80
         }
       }
     },
@@ -76,10 +76,11 @@
             "type": "Section",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Size",
-              "Sizes": [
-                "Small"
-              ]
+              "type": "Tag",
+              "Tags": [
+                "Tool"
+              ],
+              "Operator": "Any"
             }
           }
         },
@@ -144,7 +145,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 1000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -196,7 +197,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 1000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

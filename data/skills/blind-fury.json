@@ -1,68 +1,79 @@
 {
   "name": "Blind Fury",
   "cardId": "0d915f3f-3025-4e7b-abf5-e3f9119c9ecc",
-  "tier": 3,
+  "tier": 2,
   "tags": [
     "Karnok",
     "Skill",
     "RageReference",
-    "Cooldown"
+    "Rage"
   ],
   "text": [
-    "While you are Enraged, your Large items have their cooldowns reduced by 1 second"
+    "You need +(25 » 50) Rage to Enrage and gain (25 » 50) Rage at the start of each fight"
   ],
   "rules": {
     "tiers": {
+      "Gold": {
+        "attributes": {
+          "RageApplyAmount": 25
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "1"
+        ]
+      },
       "Diamond": {
         "attributes": {
-          "Custom_0": 1000
+          "RageApplyAmount": 50
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "2"
+        ]
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
         }
       }
     },
     "auras": {
-      "0": {
+      "1": {
         "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "FlatCooldownReduction",
+          "type": "PlayerModifyAttribute",
+          "Value": 25,
+          "AttributeType": "RageMax",
           "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
           "Target": {
-            "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "Size",
-              "Sizes": [
-                "Large"
-              ]
-            }
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
           }
-        },
-        "Prerequisites": [
-          {
-            "type": "Player",
-            "Subject": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self",
-              "Conditions": {
-                "type": "PlayerConditionalAttribute",
-                "Attribute": "Enraged",
-                "ComparisonOperator": "GreaterThan",
-                "ComparisonValue": 0
-              }
-            }
+        }
+      },
+      "2": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": 50,
+          "AttributeType": "RageMax",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
           }
-        ]
+        }
       }
     }
   }

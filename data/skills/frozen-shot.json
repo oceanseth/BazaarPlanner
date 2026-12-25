@@ -14,7 +14,7 @@
     "DamageReference"
   ],
   "text": [
-    "Your Weapons' Cooldowns are reduced by (5 » 10 » 15)% while your enemy has a Frozen item"
+    "Your Weapons' Cooldowns are reduced by (5 » 10 » 15)% while an enemy has a Frozen item"
   ],
   "rules": {
     "tiers": {

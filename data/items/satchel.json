@@ -16,7 +16,7 @@
   "text": [
     "Reload (2 » 3 » 4) item(s)",
     "When you reload, Regen 2",
-    "When you buy a Potion, this permanently gains (2 » 4 » 6) Regen"
+    "When you buy or upgrade a Potion, this permanently gains (2 » 4 » 6) Regen"
   ],
   "enchants": {
     "Golden": "This has double value",

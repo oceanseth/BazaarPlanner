@@ -21,14 +21,14 @@
     "Heavy": "When you Enrage, Slow 2 items 4 second(s)",
     "Icy": "When you Enrage, Freeze 2 items 2 second(s)",
     "Turbo": "When you Enrage, Haste 2 items 4 second(s)",
-    "Shielded": "When you Enrage, your items gain Shield equal to 1% of your Max Health",
-    "Restorative": "When you Enrage, your items gain Heal equal to 1% of your Max Health",
+    "Shielded": "When you Enrage, your items gain Shield equal to 5% of your Max Health",
+    "Restorative": "When you Enrage, your items gain Heal equal to 5% of your Max Health",
     "Toxic": "When you Enrage, your items gain Poison equal to 1% of your Max Health",
     "Fiery": "This has double Burn gain",
     "Deadly": "Your Burn items have +40% Crit Chance",
     "Shiny": "This has double Rage gain",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you Enrage, your items gain Damage equal to 1% of your Max Health",
+    "Obsidian": "When you Enrage, your items gain Damage equal to 5% of your Max Health",
     "Mossy": "When you Enrage, your items gain Regen equal to 1% of your Max Health"
   },
   "rules": {
@@ -112,7 +112,6 @@
     },
     "auras": {
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_1",
@@ -138,7 +137,7 @@
                   "ShouldRound": false
                 }
               },
-              "ShouldRound": false
+              "ShouldRound": true
             }
           },
           "Target": {
@@ -286,7 +285,7 @@
                     },
                     "Modifier": {
                       "ModifyMode": "Multiply",
-                      "Value": 0.01,
+                      "Value": 0.05,
                       "ShouldRound": false
                     }
                   },
@@ -339,7 +338,7 @@
                     },
                     "Modifier": {
                       "ModifyMode": "Multiply",
-                      "Value": 0.01,
+                      "Value": 0.05,
                       "ShouldRound": false
                     }
                   },
@@ -544,7 +543,7 @@
                     },
                     "Modifier": {
                       "ModifyMode": "Multiply",
-                      "Value": 0.01,
+                      "Value": 0.05,
                       "ShouldRound": false
                     }
                   },
@@ -565,7 +564,6 @@
           }
         },
         "tags": [
-          "Weapon",
           "DamageReference"
         ]
       },

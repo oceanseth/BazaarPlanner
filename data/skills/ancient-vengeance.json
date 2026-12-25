@@ -43,11 +43,22 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Relic"
-              ],
-              "Operator": "Any"
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Relic"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         }

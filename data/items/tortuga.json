@@ -12,7 +12,7 @@
     "Damage",
     "Haste"
   ],
-  "cooldown": "(12/10)",
+  "cooldown": "(14/12)",
   "ammo": null,
   "text": [
     "Deal (450 » 900) Damage",
@@ -38,7 +38,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 12000,
+          "CooldownMax": 14000,
           "Multicast": 1,
           "DamageAmount": 450,
           "HasteAmount": 1000,
@@ -49,7 +49,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 10000,
+          "CooldownMax": 12000,
           "DamageAmount": 900
         }
       }

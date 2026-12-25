@@ -17,7 +17,7 @@
   "text": [
     "Deal (25 » 50 » 100) Damage",
     "Slow an item (2 » 3 » 4) seconds",
-    "When your enemy uses an item, use this"
+    "When an enemy uses an item, use this"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -44,40 +44,19 @@
           "SlowAmount": 2000,
           "SlowTargets": 1,
           "Custom_0": 0
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "DamageAmount": 50,
           "SlowAmount": 3000
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "DamageAmount": 100,
           "SlowAmount": 4000
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

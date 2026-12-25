@@ -1,0 +1,134 @@
+{
+  "name": "Herma's Smoothie",
+  "cardId": "199c5f39-cc7a-4ef1-ae55-b19d531e5e66",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Food",
+    "HealReference",
+    "RegenReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, your items gain +(5 » 10 » 20 » 40) Heal and +(1 » 2 » 4 » 8) Regen for the rest of the day"
+  ],
+  "enchants": {
+    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 5 Shield",
+    "Restorative": "This has double Heal bonus",
+    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
+    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 5 Damage",
+    "Mossy": "This has double Regen bonus"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0,
+          "Custom_0": 5,
+          "Custom_1": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10,
+          "Custom_1": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20,
+          "Custom_1": 4
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40,
+          "Custom_1": 8
+        }
+      }
+    },
+    "enchants": {
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Deadly": {},
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

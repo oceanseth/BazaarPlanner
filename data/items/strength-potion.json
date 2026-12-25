@@ -1,7 +1,7 @@
 {
   "name": "Strength Potion",
   "cardId": "d9aca67c-67e1-4388-a32e-b04579ad2102",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Mak",
     "Small",
@@ -13,48 +13,37 @@
   "cooldown": 6,
   "ammo": 1,
   "text": [
-    "Your items gain 100% Crit Chance for (2 » 3 » 4) seconds"
+    "Your items gain 100% Crit Chance for (2 » 4) seconds"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow an item 3 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste an item 3 second(s)",
-    "Shielded": "Shield 110",
-    "Restorative": "Heal 110",
-    "Toxic": "Poison 11",
-    "Fiery": "Burn 11",
+    "Shielded": "Shield 60",
+    "Restorative": "Heal 60",
+    "Toxic": "Poison 6",
+    "Fiery": "Burn 6",
     "Shiny": "This gives Crit for twice as long",
     "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 110 Damage",
-    "Mossy": "Regen 11"
+    "Obsidian": "Deal 60 Damage",
+    "Mossy": "Regen 6"
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
+          "Custom_1": 2,
           "CooldownMax": 6000,
           "Multicast": 1,
           "AmmoMax": 1,
           "Custom_0": 100,
-          "Custom_1": 2,
           "Custom_2": 0
         },
         "abilities": [
           "0",
           "3",
-          "6"
-        ],
-        "auras": []
-      },
-      "Gold": {
-        "attributes": {
-          "Custom_1": 3
-        },
-        "abilities": [
-          "1",
-          "4",
           "6"
         ],
         "auras": []
@@ -90,55 +79,6 @@
           "Duration": {
             "type": "CombatDuration",
             "DurationInMs": 2000
-          },
-          "Target": {
-            "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "CanCrit"
-            }
-          }
-        },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Self",
-              "Conditions": {
-                "type": "And",
-                "Conditions": [
-                  {
-                    "type": "HasEnchantment",
-                    "Enchantment": "Shiny",
-                    "IsNot": true
-                  }
-                ]
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ],
-        "Priority": "Immediate"
-      },
-      "1": {
-        "Trigger": {
-          "type": "CardFired"
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            }
-          },
-          "AttributeType": "CritChance",
-          "Operation": "Add",
-          "Duration": {
-            "type": "CombatDuration",
-            "DurationInMs": 3000
           },
           "Target": {
             "type": "Section",
@@ -267,54 +207,6 @@
         ],
         "Priority": "Immediate"
       },
-      "4": {
-        "Trigger": {
-          "type": "CardFired"
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            }
-          },
-          "AttributeType": "CritChance",
-          "Operation": "Add",
-          "Duration": {
-            "type": "CombatDuration",
-            "DurationInMs": 6000
-          },
-          "Target": {
-            "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "CanCrit"
-            }
-          }
-        },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Self",
-              "Conditions": {
-                "type": "And",
-                "Conditions": [
-                  {
-                    "type": "HasEnchantment",
-                    "Enchantment": "Shiny"
-                  }
-                ]
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ],
-        "Priority": "Immediate"
-      },
       "5": {
         "Trigger": {
           "type": "CardFired"
@@ -384,7 +276,6 @@
     },
     "auras": {
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_2",
@@ -521,7 +412,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 110
+          "ShieldApplyAmount": 60
         },
         "tags": [
           "Shield"
@@ -543,7 +434,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 110
+          "HealAmount": 60
         },
         "tags": [
           "Heal"
@@ -565,7 +456,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 11
+          "PoisonApplyAmount": 6
         },
         "tags": [
           "Poison"
@@ -587,7 +478,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 11
+          "BurnApplyAmount": 6
         },
         "tags": [
           "Burn"
@@ -659,7 +550,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 110
+          "DamageAmount": 60
         },
         "tags": [
           "Weapon",
@@ -686,7 +577,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 11
+          "RegenApplyAmount": 6
         },
         "tags": [
           "Regen"

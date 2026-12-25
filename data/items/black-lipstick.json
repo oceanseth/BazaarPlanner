@@ -15,9 +15,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "At the start of each fight, Slow an item 4 second(s)",
+    "Heavy": "At the start of each fight, Slow an item 3 second(s)",
     "Icy": "At the start of each fight, Freeze an item 2 second(s)",
-    "Turbo": "At the start of each fight, Haste an item 4 second(s)",
+    "Turbo": "At the start of each fight, Haste an item 3 second(s)",
     "Shielded": "At the start of each fight, Shield equal to 5 times this item's Tempo gain",
     "Restorative": "At the start of each fight, Heal equal to 5 times this item's Tempo gain",
     "Toxic": "At the start of each fight, Poison equal to this item's Tempo gain",
@@ -105,7 +105,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 4000
+          "SlowAmount": 3000
         },
         "tags": [
           "Slow"
@@ -157,7 +157,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 4000
+          "HasteAmount": 3000
         },
         "tags": [
           "Haste"

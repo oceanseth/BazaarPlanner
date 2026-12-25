@@ -24,7 +24,7 @@
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow an item 1 second(s)",
-    "Icy": "Freeze an item 0.5 second(s)",
+    "Icy": "Freeze 2 items 1 second(s)",
     "Turbo": "Haste an item 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
@@ -117,23 +117,27 @@
       },
       "2": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedHaste",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            }
-          ]
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "Charge",
@@ -206,8 +210,8 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 1,
-          "FreezeAmount": 500
+          "FreezeTargets": 2,
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"

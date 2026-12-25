@@ -13,23 +13,23 @@
     "RegenReference",
     "HeatedReference"
   ],
-  "cooldown": 3,
+  "cooldown": 4,
   "ammo": null,
   "text": [
-    "Charge your other Heated items (1 » 2) second(s)",
-    "Heated: When you Shield or Regen with another Food, Burn (6 » 12)"
+    "Charge your other Heated items (1 » 1.5) second(s)",
+    "Heated: When you Shield or Regen with another Food, Burn (7 » 14)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
+    "Heavy": "Slow 3 items 1 second(s)",
+    "Icy": "Freeze 2 items 1 second(s)",
+    "Turbo": "Haste 3 items 1 second(s)",
     "Shielded": "Heated: When you Shield or Regen with another item, Shield equal to 5 times this item's Burn",
     "Restorative": "Heated: When you Shield or Regen with another item, Heal equal to 5 times this item's Burn",
     "Toxic": "Heated: When you Shield or Regen with another item, Poison equal to this item's Burn",
     "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your items have +35% Crit Chance",
+    "Deadly": "Your Heated items have +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Heated: When you Shield or Regen with another item, deal Damage equal to 5 times this item's Burn",
     "Mossy": "Heated: When you Shield or Regen with another item, Regen equal to this item's Burn"
@@ -38,17 +38,17 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 3000,
+          "CooldownMax": 4000,
           "Multicast": 1,
           "ChargeTargets": 10,
           "ChargeAmount": 1000,
-          "BurnApplyAmount": 6
+          "BurnApplyAmount": 7
         }
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 2000,
-          "BurnApplyAmount": 12
+          "ChargeAmount": 1500,
+          "BurnApplyAmount": 14
         }
       }
     },
@@ -86,39 +86,59 @@
       },
       "1": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedShield",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard",
-                "ExcludeSelf": true,
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Food"
-                  ],
-                  "Operator": "Any"
-                }
+          "type": "CardPerformedShield",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerBurnApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Heated",
+                "ComparisonOperator": "NotEqual",
+                "ComparisonValue": 0
               }
             },
-            {
-              "type": "CardPerformedRegen",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard",
-                "ExcludeSelf": true,
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Food"
-                  ],
-                  "Operator": "Any"
-                }
-              }
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedRegen",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
             }
-          ]
+          }
         },
         "Action": {
           "type": "PlayerBurnApply",
@@ -184,7 +204,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 3,
           "SlowAmount": 1000
         },
         "tags": [
@@ -207,7 +227,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 1,
+          "FreezeTargets": 2,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -236,7 +256,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 3,
           "HasteAmount": 1000
         },
         "tags": [
@@ -247,25 +267,45 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedShield",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
+              "type": "CardPerformedShield",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Heated",
+                    "ComparisonOperator": "NotEqual",
+                    "ComparisonValue": 0
                   }
                 },
-                {
-                  "type": "CardPerformedRegen",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
-                  }
-                }
-              ]
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ]
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedRegen",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -328,25 +368,45 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedShield",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
+              "type": "CardPerformedShield",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Heated",
+                    "ComparisonOperator": "NotEqual",
+                    "ComparisonValue": 0
                   }
                 },
-                {
-                  "type": "CardPerformedRegen",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
-                  }
-                }
-              ]
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ]
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedRegen",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -409,25 +469,45 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedShield",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
+              "type": "CardPerformedShield",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Heated",
+                    "ComparisonOperator": "NotEqual",
+                    "ComparisonValue": 0
                   }
                 },
-                {
-                  "type": "CardPerformedRegen",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
-                  }
-                }
-              ]
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ]
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedRegen",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -528,13 +608,19 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 35,
+              "Value": 50,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "And",
                   "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Heated",
+                      "ComparisonOperator": "NotEqual",
+                      "ComparisonValue": 0
+                    },
                     {
                       "type": "CanCrit"
                     }
@@ -559,25 +645,45 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedShield",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
+              "type": "CardPerformedShield",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Heated",
+                    "ComparisonOperator": "NotEqual",
+                    "ComparisonValue": 0
                   }
                 },
-                {
-                  "type": "CardPerformedRegen",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
-                  }
-                }
-              ]
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ]
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedRegen",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
             },
             "Action": {
               "type": "PlayerDamage",
@@ -641,25 +747,49 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "Or",
-              "Triggers": [
-                {
-                  "type": "CardPerformedShield",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
+              "type": "CardPerformedShield",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Heated",
+                    "ComparisonOperator": "NotEqual",
+                    "ComparisonValue": 0
                   }
                 },
-                {
-                  "type": "CardPerformedRegen",
-                  "Subject": {
-                    "type": "Section",
-                    "TargetSection": "SelfHand",
-                    "ExcludeSelf": true
-                  }
-                }
-              ]
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ]
+          },
+          "e3": {
+            "Trigger": {
+              "type": "CardPerformedRegen",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",

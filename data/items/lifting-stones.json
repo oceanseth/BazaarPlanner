@@ -27,7 +27,7 @@
     "Toxic": "Your items gain (2 » 4 » 6 » 8) Poison",
     "Fiery": "Your items gain (2 » 4 » 6 » 8) Burn",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your items gain 20% Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage bonus",
     "Mossy": "Your items gain (2 » 4 » 6 » 8) Regen"
@@ -429,30 +429,18 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 20,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
+                  "type": "CanCrit"
                 }
               }
             }

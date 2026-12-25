@@ -26,7 +26,7 @@
     "Toxic": "When you use a Flying item, Vehicle or Drone, Poison 3",
     "Fiery": "When you use a Flying item, Vehicle or Drone, Burn 3",
     "Shiny": "This has double damage and shield gain",
-    "Deadly": "Your items have +40% Crit Chance",
+    "Deadly": "Your items have +30% Crit Chance",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you use a Flying item, Vehicle or Drone, deal 30 Damage",
     "Mossy": "When you use a Flying item, Vehicle or Drone, Regen 3"
@@ -538,7 +538,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 40,
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

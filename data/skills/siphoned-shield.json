@@ -9,7 +9,7 @@
     "PoisonReference"
   ],
   "text": [
-    "Your items have +Shield equal to (100 » 200)% of the Poison on your enemy"
+    "Your items have +Shield equal to (100 » 200)% of the Poison on an enemy"
   ],
   "rules": {
     "tiers": {

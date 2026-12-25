@@ -11,7 +11,7 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Shield (10 » 20 » 40 » 80)",
+    "Shield (15 » 30 » 60 » 120)",
     "When you use another Aquatic item, Charge this 1 second(s)"
   ],
   "enchants": {
@@ -35,24 +35,24 @@
         "attributes": {
           "CooldownMax": 5000,
           "Multicast": 1,
-          "ShieldApplyAmount": 10,
+          "ShieldApplyAmount": 15,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
       },
       "Silver": {
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 30
         }
       },
       "Gold": {
         "attributes": {
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 60
         }
       },
       "Diamond": {
         "attributes": {
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 120
         }
       }
     },

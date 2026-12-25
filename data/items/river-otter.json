@@ -367,7 +367,6 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",

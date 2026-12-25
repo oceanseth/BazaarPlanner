@@ -10,7 +10,7 @@
     "Cooldown"
   ],
   "text": [
-    "While your enemy has more Health than you, your Heal and Regen items' Cooldowns are reduced by (5 » 10 » 15)%"
+    "While an enemy has more Health than you, your Heal and Regen items' Cooldowns are reduced by (5 » 10 » 15)%"
   ],
   "rules": {
     "tiers": {

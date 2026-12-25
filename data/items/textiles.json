@@ -74,11 +74,22 @@
             "type": "Random",
             "TargetSection": "SelfNeighbors",
             "Conditions": {
-              "type": "HiddenTag",
-              "Tags": [
-                "Heal"
-              ],
-              "Operator": "None"
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal"
+                  ],
+                  "Operator": "None"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },

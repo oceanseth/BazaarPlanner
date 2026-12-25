@@ -9,10 +9,10 @@
     "Burn",
     "Haste"
   ],
-  "cooldown": "(9/8/7/6)",
+  "cooldown": 7,
   "ammo": null,
   "text": [
-    "Burn 6",
+    "Burn (5 » 10 » 15 » 20)",
     "When you use an adjacent Friend, Haste this 2 second(s)"
   ],
   "enchants": {
@@ -34,26 +34,26 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 9000,
+          "CooldownMax": 7000,
           "Multicast": 1,
-          "BurnApplyAmount": 6,
+          "BurnApplyAmount": 5,
           "HasteAmount": 2000,
           "HasteTargets": 1
         }
       },
       "Silver": {
         "attributes": {
-          "CooldownMax": 8000
+          "BurnApplyAmount": 10
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000
+          "BurnApplyAmount": 15
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000
+          "BurnApplyAmount": 20
         }
       }
     },

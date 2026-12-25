@@ -26,7 +26,7 @@
     "Fiery": "This has double Burn bonus",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Adjacent items have +40% Crit Chance",
-    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Adjacent items gain (5 » 10 » 15 » 20) Damage",
     "Mossy": "Adjacent items gain (1 » 2 » 3 » 4) Regen"
   },
@@ -411,33 +411,10 @@
         ]
       },
       "Radiant": {
-        "auras": {
-          "e1": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentFreezeReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          },
-          "e2": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentSlowReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          }
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {

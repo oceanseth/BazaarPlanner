@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "Destroy this",
-    "When this is destroyed, deal Damage equal to (25 » 35)% of your enemy's Max Health"
+    "When this is destroyed, deal Damage equal to (25 » 35)% of an enemy's Max Health"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -25,7 +25,7 @@
     "Toxic": "When this is destroyed, Poison equal to 10% of this item's Damage",
     "Fiery": "When this is destroyed, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Damage",
-    "Deadly": "When this is Destroyed, your items gain 50% Crit Chance",
+    "Deadly": "When this is Destroyed, your items gain 40% Crit Chance",
     "Radiant": "This is immune to Freeze and Slow",
     "Obsidian": "This has double Damage",
     "Mossy": "When this is destroyed, Regen equal to 10% of this item's Damage"
@@ -44,9 +44,7 @@
           "1"
         ],
         "auras": [
-          "2",
-          "3",
-          "6"
+          "3"
         ]
       },
       "Diamond": {
@@ -58,9 +56,7 @@
           "1"
         ],
         "auras": [
-          "2",
-          "4",
-          "6"
+          "4"
         ]
       }
     },
@@ -502,7 +498,7 @@
             },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 50,
+              "Value": 40,
               "AttributeType": "CritChance",
               "Operation": "Add",
               "Duration": {

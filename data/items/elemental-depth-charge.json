@@ -13,7 +13,7 @@
     "Freeze",
     "Ammo"
   ],
-  "cooldown": "(11/10/9)",
+  "cooldown": "(12/11/10)",
   "ammo": 1,
   "text": [
     "Poison 4, Burn 4, and Freeze an item 1 second(s)",
@@ -24,21 +24,21 @@
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "This Freezes for twice as long",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield equal to 5 times this item's Burn",
-    "Restorative": "Heal equal to 5 times this item's Burn",
+    "Shielded": "Shield equal to 5 times this item's Poison",
+    "Restorative": "Heal equal to 5 times this item's Poison",
     "Toxic": "This has double Poison",
     "Fiery": "This has double Burn",
     "Shiny": "This has double Poison, double Burn, and freezes for twice as long",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal Damage equal to 5 times this item's Burn",
+    "Obsidian": "Deal Damage equal to 5 times this item's Poison",
     "Mossy": "Regen equal to this item's Poison"
   },
   "rules": {
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 11000,
+          "CooldownMax": 12000,
           "BurnApplyAmount": 4,
           "PoisonApplyAmount": 4,
           "FreezeTargets": 1,
@@ -48,12 +48,12 @@
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 10000
+          "CooldownMax": 11000
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 9000
+          "CooldownMax": 10000
         }
       }
     },
@@ -246,7 +246,7 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "BurnApplyAmount",
+                "AttributeType": "PoisonApplyAmount",
                 "Target": {
                   "type": "Self"
                 },
@@ -293,7 +293,7 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "BurnApplyAmount",
+                "AttributeType": "PoisonApplyAmount",
                 "Target": {
                   "type": "Self"
                 },
@@ -441,7 +441,7 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "BurnApplyAmount",
+                "AttributeType": "PoisonApplyAmount",
                 "Target": {
                   "type": "Self"
                 },

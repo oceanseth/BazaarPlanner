@@ -1,0 +1,54 @@
+{
+  "name": "Dreampearl",
+  "cardId": "7f310e00-4379-4321-bc63-0fee747ca058",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Small",
+    "Loot"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this at a Merchant, enchant its items"
+  ],
+  "enchants": {
+    "Golden": "...with Golden if able",
+    "Heavy": "...with Heavy if able",
+    "Icy": "...with Icy if able",
+    "Turbo": "...with Turbo if able",
+    "Shielded": "...with Shielded if able",
+    "Restorative": "...with Restorative if able",
+    "Toxic": "...with Toxic if able",
+    "Fiery": "...with Fiery if able",
+    "Shiny": "...with Shiny if able",
+    "Deadly": "...with Deadly if able",
+    "Radiant": "...with Radiant if able",
+    "Obsidian": "...with Obsidian if able",
+    "Mossy": "...with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

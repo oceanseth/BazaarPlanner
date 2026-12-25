@@ -13,7 +13,7 @@
     "When you complete a quest on any item, gain a Skill from another Hero"
   ],
   "enchants": {
-    "Golden": "At the start of each day, an item permanently gains 1 value",
+    "Golden": "At the start of each day, an item permanently gains 3 value",
     "Heavy": "At the start of each day, an item permanently gains 0.2 Slow duration",
     "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
     "Turbo": "At the start of each day, an item permanently gains 0.2 Haste duration",

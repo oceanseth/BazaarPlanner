@@ -1,7 +1,7 @@
 {
   "name": "Balloon Bot",
   "cardId": "c9dd4c7b-d2c0-491a-95b6-d1a163e9d755",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Dooley",
     "Medium",
@@ -13,8 +13,8 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Shield (20 » 40 » 80)",
-    "A Small item starts Flying",
+    "Shield (10 » 20 » 40 » 80)",
+    "2 items start Flying",
     "While you are Shielded, this item's Cooldown is reduced by 2 seconds"
   ],
   "enchants": {
@@ -34,12 +34,17 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
           "CooldownMax": 4000,
           "Multicast": 1,
-          "ShieldApplyAmount": 20,
-          "FlyingTargets": 1
+          "ShieldApplyAmount": 10,
+          "FlyingTargets": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "ShieldApplyAmount": 20
         }
       },
       "Gold": {
@@ -76,21 +81,10 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "And",
-              "Conditions": [
-                {
-                  "type": "Size",
-                  "Sizes": [
-                    "Small"
-                  ]
-                },
-                {
-                  "type": "Attribute",
-                  "Attribute": "Flying",
-                  "ComparisonOperator": "Equal",
-                  "ComparisonValue": 0
-                }
-              ]
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
             }
           }
         }

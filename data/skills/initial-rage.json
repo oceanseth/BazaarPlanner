@@ -9,14 +9,14 @@
     "Cooldown"
   ],
   "text": [
-    "While you are Enraged, your leftmost item has its cooldown reduced by 1 second(s)"
+    "While you are Enraged, your leftmost item has its cooldown reduced by 2 second(s)"
   ],
   "rules": {
     "tiers": {
       "Diamond": {
         "attributes": {
-          "Custom_0": 1000,
-          "Custom_1": 1
+          "Custom_0": 2000,
+          "Custom_1": 2
         },
         "abilities": [],
         "auras": [

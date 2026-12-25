@@ -15,7 +15,7 @@
   "ammo": null,
   "text": [
     "Deal (10 » 20) Damage",
-    "Reduce the Cooldown of adjacent Food by 10%"
+    "Reduce the Cooldown of adjacent Food by 5%"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -39,7 +39,7 @@
           "CooldownMax": 4000,
           "Multicast": 1,
           "DamageAmount": 10,
-          "Custom_0": 10
+          "Custom_0": 5
         }
       },
       "Diamond": {

@@ -12,7 +12,7 @@
     "Charge",
     "TempoReference"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Shield (20 » 40 » 80 » 160)",
@@ -37,7 +37,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "ShieldApplyAmount": 20,
           "TempoCost": 8,

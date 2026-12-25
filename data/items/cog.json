@@ -24,7 +24,7 @@
     "Fiery": "Burn 3",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "An adjacent item gains 20% Crit Chance",
+    "Deadly": "Adjacent items have +30% Crit Chance",
     "Obsidian": "Deal 30 Damage",
     "Mossy": "Regen 3"
   },
@@ -275,31 +275,19 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 20,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "TargetCount": 1,
+              "Value": 30,
               "Target": {
-                "type": "Random",
-                "TargetSection": "SelfNeighbors",
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
                 "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
+                  "type": "CanCrit"
                 }
               }
             }

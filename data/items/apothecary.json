@@ -24,9 +24,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
+    "Heavy": "Slow an item 1 second(s)",
+    "Icy": "Freeze an item 0.5 second(s)",
+    "Turbo": "Haste an item 1 second(s)",
     "Shielded": "Shield equal to 5 times this item's Regen",
     "Restorative": "Heal equal to 5 times this item's Regen",
     "Toxic": "This has double Poison",
@@ -108,30 +108,43 @@
       },
       "3": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedHaste",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            }
-          ]
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "6": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "Charge",
@@ -181,7 +194,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -205,7 +218,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -233,7 +246,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 1,
           "HasteAmount": 1000
         },
         "tags": [

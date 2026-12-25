@@ -77,7 +77,6 @@
           "Subject": {
             "type": "Section",
             "TargetSection": "SelfHand",
-            "ExcludeSelf": true,
             "Conditions": {
               "type": "Tag",
               "Tags": [

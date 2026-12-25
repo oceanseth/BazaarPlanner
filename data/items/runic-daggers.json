@@ -8,13 +8,15 @@
     "Weapon",
     "Relic",
     "Damage",
+    "Lifesteal",
     "CritReference"
   ],
   "cooldown": 4,
   "ammo": null,
   "text": [
     "Deal (20 » 40) Damage",
-    "When you Crit with another item, Charge this 1 second(s)"
+    "When you Crit with another item, Charge this 1 second(s)",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",

@@ -1,22 +1,28 @@
 {
   "name": "Catch of the Day",
   "cardId": "2a2ef40a-38d6-4441-ad43-76fc01f31eb4",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Jules",
+    "Vanessa",
     "Skill",
     "Food",
     "Aquatic",
     "Crit"
   ],
   "text": [
-    "Your items have +(2 » 4 » 6)% Crit chance per Food or Aquatic item you have"
+    "Your items have +(2 » 3 » 4 » 5)% Crit chance per Food or Aquatic item you have"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
           "Custom_0": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 3
         }
       },
       "Gold": {
@@ -26,7 +32,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 5
         }
       }
     },

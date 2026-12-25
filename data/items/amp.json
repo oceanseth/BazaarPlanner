@@ -11,7 +11,7 @@
     "DamageReference",
     "TempoReference"
   ],
-  "cooldown": "(8/6)",
+  "cooldown": "(9/7)",
   "ammo": null,
   "text": [
     "Haste adjacent items 3 second(s)",
@@ -36,7 +36,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 8000,
+          "CooldownMax": 9000,
           "Multicast": 1,
           "HasteAmount": 3000,
           "HasteTargets": 2,
@@ -47,7 +47,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000
+          "CooldownMax": 7000
         }
       }
     },

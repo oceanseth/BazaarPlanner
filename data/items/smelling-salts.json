@@ -1,7 +1,7 @@
 {
   "name": "Smelling Salts",
   "cardId": "c61942c5-71b4-4761-9bfa-745107aa9cc3",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Mak",
     "Small",
@@ -9,11 +9,11 @@
     "Haste",
     "SlowReference"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Slow an item (1 » 2 » 3 » 4) second(s)",
-    "When this or an adjacent item Slows, Haste the item to the left (1 » 2 » 3 » 4) second(s)"
+    "Slow an item (1 » 2 » 3) second(s)",
+    "When this or an adjacent item Slows, Haste the item to the left (1 » 2 » 3) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -32,32 +32,26 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
+      "Silver": {
         "attributes": {
-          "CooldownMax": 7000,
-          "Multicast": 1,
           "SlowAmount": 1000,
-          "SlowTargets": 1,
           "HasteAmount": 1000,
+          "CooldownMax": 6000,
+          "Multicast": 1,
+          "SlowTargets": 1,
           "HasteTargets": 1
         }
       },
-      "Silver": {
+      "Gold": {
         "attributes": {
           "SlowAmount": 2000,
           "HasteAmount": 2000
         }
       },
-      "Gold": {
+      "Diamond": {
         "attributes": {
           "SlowAmount": 3000,
           "HasteAmount": 3000
-        }
-      },
-      "Diamond": {
-        "attributes": {
-          "SlowAmount": 4000,
-          "HasteAmount": 4000
         }
       }
     },

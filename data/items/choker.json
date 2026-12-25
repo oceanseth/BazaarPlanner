@@ -11,7 +11,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "Your items have +(3 » 4 » 5)% Crit chance for each Apparel or Dragon item you have"
+    "Your items have +(3 » 4 » 5)% Crit chance for each Apparel, Dragon or enchanted item you have"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -81,12 +81,21 @@
               "type": "Section",
               "TargetSection": "SelfHand",
               "Conditions": {
-                "type": "Tag",
-                "Tags": [
-                  "Apparel",
-                  "Dragon"
-                ],
-                "Operator": "Any"
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Apparel",
+                      "Dragon"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "HasEnchantment",
+                    "IsNot": true
+                  }
+                ]
               }
             },
             "Modifier": {

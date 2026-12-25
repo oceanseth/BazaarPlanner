@@ -1,7 +1,7 @@
 {
   "name": "Beast of Burden",
   "cardId": "d7cef361-2948-4b18-ad44-9c8b145d22ac",
-  "tier": 2,
+  "tier": 1,
   "tags": [
     "Pygmalien",
     "Large",
@@ -10,10 +10,10 @@
     "Vehicle",
     "Damage"
   ],
-  "cooldown": 9,
+  "cooldown": "(10/9/8)",
   "ammo": null,
   "text": [
-    "Deal (80 » 120) Damage",
+    "Deal (40 » 80 » 120) Damage",
     "This has the Types of items you have in your Stash",
     "This has +1 Multicast for each of its Types"
   ],
@@ -26,7 +26,7 @@
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
     "Fiery": "Burn equal to 10% of this item's Damage",
-    "Shiny": "This has +1 Multicast",
+    "Shiny": "This has double Multicast scaling",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
@@ -34,16 +34,23 @@
   },
   "rules": {
     "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 10000,
+          "Multicast": 1,
+          "DamageAmount": 40
+        }
+      },
       "Gold": {
         "attributes": {
           "CooldownMax": 9000,
-          "Multicast": 1,
           "DamageAmount": 80
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 120
+          "DamageAmount": 120,
+          "CooldownMax": 8000
         }
       }
     },
@@ -394,7 +401,18 @@
               "type": "ModifyAttribute",
               "AttributeType": "Multicast",
               "Operation": "Add",
-              "Value": 1,
+              "Value": {
+                "type": "CardTagCount",
+                "Distinct": true,
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
               "Target": {
                 "type": "Self"
               }

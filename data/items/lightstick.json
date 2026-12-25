@@ -10,7 +10,7 @@
     "Tempo",
     "TempoReference"
   ],
-  "cooldown": 3,
+  "cooldown": 4,
   "ammo": 2,
   "text": [
     "Enchant a non-Enchanted item",
@@ -34,7 +34,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 3000,
+          "CooldownMax": 4000,
           "Multicast": 1,
           "AmmoMax": 2,
           "EnchantTargets": 1,

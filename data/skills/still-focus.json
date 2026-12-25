@@ -17,22 +17,12 @@
         "attributes": {
           "ChargeAmount": 1000,
           "ChargeTargets": 10
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "ChargeAmount": 2000
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

@@ -10,7 +10,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "At the start of each fight, transform into a copy of another Small item you have"
+    "At the start of each fight, transform into a base version of another Small item you have"
   ],
   "enchants": {
     "Golden": "...and Enchant it with Golden if able",

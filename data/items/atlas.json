@@ -16,7 +16,7 @@
     "When you fight a Monster, this permanently gains +(1 » 2 » 3) value"
   ],
   "enchants": {
-    "Golden": "At the start of each day, an item permanently gains 1 value",
+    "Golden": "At the start of each day, an item permanently gains 3 value",
     "Heavy": "At the start of each day, an item permanently gains 0.2 Slow duration",
     "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
     "Turbo": "At the start of each day, an item permanently gains 0.2 Haste duration",
@@ -25,7 +25,7 @@
     "Toxic": "At the start of each day, an item permanently gains 2 Poison",
     "Fiery": "At the start of each day, an item permanently gains 2 Burn",
     "Shiny": "This has double value gain",
-    "Deadly": "At the start of each day, an item permanently gains 20% Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "At the start of each day, an item permanently gains 20 Damage",
     "Mossy": "At the start of each day, an item permanently gains 2 Regen"
@@ -170,11 +170,30 @@
         }
       },
       "Deadly": {
-        "attributes": {
-          "Custom_1": 1
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 25,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
         },
         "tags": [
-          "CritReference"
+          "Crit"
         ]
       },
       "Radiant": {

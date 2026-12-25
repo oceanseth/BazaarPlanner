@@ -12,7 +12,7 @@
   "cooldown": 8,
   "ammo": "(3/4/5/6)",
   "text": [
-    "Deal (5 » 10 » 20 » 40) Damage",
+    "Deal (15 » 30 » 45 » 60) Damage",
     "This has Multicast equal to its current ammo",
     "When you use this, spend all its Ammo"
   ],
@@ -25,7 +25,7 @@
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
     "Fiery": "Burn equal to 10% of this item's Damage",
-    "Shiny": "This has double damage",
+    "Shiny": "This has double Multicast scaling",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
@@ -38,25 +38,25 @@
           "CooldownMax": 8000,
           "Multicast": 1,
           "AmmoMax": 3,
-          "DamageAmount": 5
+          "DamageAmount": 15
         }
       },
       "Silver": {
         "attributes": {
           "AmmoMax": 4,
-          "DamageAmount": 10
+          "DamageAmount": 30
         }
       },
       "Gold": {
         "attributes": {
           "AmmoMax": 5,
-          "DamageAmount": 20
+          "DamageAmount": 45
         }
       },
       "Diamond": {
         "attributes": {
           "AmmoMax": 6,
-          "DamageAmount": 40
+          "DamageAmount": 60
         }
       }
     },
@@ -413,9 +413,15 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "DamageAmount",
-              "Operation": "Multiply",
-              "Value": 2,
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Ammo",
+                "Target": {
+                  "type": "Self"
+                }
+              },
               "Target": {
                 "type": "Self"
               }

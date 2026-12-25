@@ -1,7 +1,7 @@
 {
   "name": "Lemonade Stand",
   "cardId": "832afbee-fdb4-47e2-b4ac-0206b8955816",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Pygmalien",
     "Large",
@@ -11,17 +11,17 @@
     "Health",
     "HealthReference"
   ],
-  "cooldown": "(11/10/9)",
+  "cooldown": 9,
   "ammo": null,
   "text": [
     "Regen equal to 5% of your Max Health",
-    "When you sell a Small item, gain (10 » 15 » 20) Max Health"
+    "When you sell a Small item, gain (5 » 10 » 15 » 20) Max Health"
   ],
   "enchants": {
     "Golden": "Your Small items have +1 value",
-    "Heavy": "Slow 3 items 4 second(s)",
+    "Heavy": "Slow 3 items 3 second(s)",
     "Icy": "Freeze 3 items 1 second(s)",
-    "Turbo": "Haste 3 items 4 second(s)",
+    "Turbo": "Haste 3 items 3 second(s)",
     "Shielded": "Shield equal to 5 times this item's Regen",
     "Restorative": "Heal equal to 5 times this item's Regen",
     "Toxic": "Poison equal to half this item's Regen",
@@ -34,12 +34,12 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
-          "CooldownMax": 11000,
+          "CooldownMax": 9000,
           "Multicast": 1,
           "RegenApplyAmount": 0,
-          "Custom_0": 10,
+          "Custom_0": 5,
           "Custom_1": 5,
           "Custom_2": 5,
           "Custom_3": 0
@@ -52,9 +52,20 @@
           "2"
         ]
       },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "2"
+        ]
+      },
       "Gold": {
         "attributes": {
-          "CooldownMax": 10000,
           "Custom_0": 15
         },
         "abilities": [
@@ -67,7 +78,6 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 9000,
           "Custom_0": 20
         },
         "abilities": [
@@ -134,7 +144,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",
@@ -207,7 +216,7 @@
         },
         "attributes": {
           "SlowTargets": 3,
-          "SlowAmount": 4000
+          "SlowAmount": 3000
         },
         "tags": [
           "Slow"
@@ -259,7 +268,7 @@
         },
         "attributes": {
           "HasteTargets": 3,
-          "HasteAmount": 4000
+          "HasteAmount": 3000
         },
         "tags": [
           "Haste"

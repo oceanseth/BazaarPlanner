@@ -16,9 +16,11 @@
   "ammo": null,
   "text": [
     "Gain (2 » 4 » 6 » 8) Tempo",
-    "Heal equal to (3 » 6 » 9 » 12) times the Tempo you have gained this fight"
+    "Heal (3 » 6 » 9 » 12) Heal for each Tempo you have",
+    "At the start of each day, get a Raffle Ticket"
   ],
   "enchants": {
+    "Golden": "This has double value",
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 1 second(s)",
@@ -40,7 +42,6 @@
           "Multicast": 1,
           "TempoApplyAmount": 2,
           "Custom_1": 3,
-          "Custom_2": 0,
           "HealAmount": 0
         }
       },
@@ -77,39 +78,6 @@
         },
         "Priority": "Immediate"
       },
-      "1": {
-        "Trigger": {
-          "type": "PlayerAttributeChanged",
-          "Subject": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
-          },
-          "AttributeType": "Tempo",
-          "ChangeType": "Gain"
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "AttributeChange",
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
-          "AttributeType": "Custom_2",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
-          },
-          "Target": {
-            "type": "Self"
-          }
-        },
-        "Priority": "Low",
-        "WorksIn": "CombatOnly"
-      },
       "2": {
         "Trigger": {
           "type": "CardFired"
@@ -131,10 +99,11 @@
           "AttributeType": "HealAmount",
           "Operation": "Add",
           "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_2",
+            "type": "PlayerAttribute",
+            "AttributeType": "Tempo",
             "Target": {
-              "type": "Self"
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
             },
             "Modifier": {
               "ModifyMode": "Multiply",
@@ -155,6 +124,22 @@
       }
     },
     "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
       "Heavy": {
         "abilities": {
           "e1": {

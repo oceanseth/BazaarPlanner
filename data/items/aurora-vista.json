@@ -86,8 +86,14 @@
               "type": "TriggerSource"
             },
             "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
+              "ModifyMode": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "ShieldApplyAmount",
+                "Target": {
+                  "type": "Self"
+                }
+              },
               "ShouldRound": true
             }
           },
@@ -259,8 +265,14 @@
                   "type": "TriggerSource"
                 },
                 "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
+                  "ModifyMode": "Add",
+                  "Value": {
+                    "type": "CardAttribute",
+                    "AttributeType": "ShieldApplyAmount",
+                    "Target": {
+                      "type": "Self"
+                    }
+                  },
                   "ShouldRound": true
                 }
               },

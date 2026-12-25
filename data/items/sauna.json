@@ -14,8 +14,8 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Burn (4 » 5 » 6)",
-    "When you Burn, Heal (15 » 30 » 45) and Regen (2 » 4 » 6)"
+    "Burn (5 » 10 » 15)",
+    "When you Burn, Heal (20 » 40 » 60) and Regen (2 » 4 » 6)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -38,22 +38,22 @@
         "attributes": {
           "CooldownMax": 5000,
           "Multicast": 1,
-          "BurnApplyAmount": 4,
-          "HealAmount": 15,
+          "BurnApplyAmount": 5,
+          "HealAmount": 20,
           "RegenApplyAmount": 2
         }
       },
       "Gold": {
         "attributes": {
-          "BurnApplyAmount": 5,
-          "HealAmount": 30,
+          "BurnApplyAmount": 10,
+          "HealAmount": 40,
           "RegenApplyAmount": 4
         }
       },
       "Diamond": {
         "attributes": {
-          "BurnApplyAmount": 6,
-          "HealAmount": 45,
+          "BurnApplyAmount": 15,
+          "HealAmount": 60,
           "RegenApplyAmount": 6
         }
       }

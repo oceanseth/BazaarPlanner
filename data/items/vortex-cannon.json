@@ -12,7 +12,7 @@
     "FlyingReference",
     "DamageReference"
   ],
-  "cooldown": 4,
+  "cooldown": "(4/3)",
   "ammo": null,
   "text": [
     "Deal 50 Damage",
@@ -46,6 +46,7 @@
       },
       "Diamond": {
         "attributes": {
+          "CooldownMax": 3000,
           "Custom_0": 50
         }
       }

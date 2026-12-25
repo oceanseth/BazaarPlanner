@@ -125,7 +125,6 @@
     },
     "auras": {
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_0",
@@ -479,8 +478,7 @@
                   "type": "And",
                   "Conditions": [
                     {
-                      "type": "HasEnchantment",
-                      "IsNot": true
+                      "type": "HasEnchantment"
                     }
                   ]
                 }

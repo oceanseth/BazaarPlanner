@@ -12,7 +12,7 @@
   "cooldown": 5,
   "ammo": "(2/3/4)",
   "text": [
-    "Deal 30 Damage",
+    "Deal 45 Damage",
     "When you use another Ammo item, use this"
   ],
   "enchants": {
@@ -37,7 +37,7 @@
           "CooldownMax": 5000,
           "Multicast": 1,
           "AmmoMax": 2,
-          "DamageAmount": 30
+          "DamageAmount": 45
         }
       },
       "Gold": {

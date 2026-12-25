@@ -10,359 +10,49 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you buy this or Level Up, set this item's value to a number between 0 and (5 » 10 » 20 » 40) Value"
+    "When you sell this, get a random Enchanted Small item from any Hero"
   ],
   "enchants": {
-    "Golden": "This has double value",
-    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
-    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
-    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
-    "Shielded": "When you sell this, your leftmost Shield item gains 10 Shield",
-    "Restorative": "When you sell this, your leftmost Heal item gains 10 Heal",
-    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
-    "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
-    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
-    "Obsidian": "When you sell this, your leftmost Weapon gains 10 Damage",
-    "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
   },
   "rules": {
     "tiers": {
       "Bronze": {
         "attributes": {
-          "SellPrice": 0,
-          "Custom_0": 0,
-          "Custom_1": 5
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "8"
-        ]
+          "SellPrice": 0
+        }
       },
       "Silver": {
-        "attributes": {
-          "Custom_1": 10
-        },
-        "abilities": [
-          "0",
-          "2"
-        ],
-        "auras": [
-          "8"
-        ]
+        "attributes": {}
       },
       "Gold": {
-        "attributes": {
-          "Custom_1": 20
-        },
-        "abilities": [
-          "0",
-          "3"
-        ],
-        "auras": [
-          "8"
-        ]
+        "attributes": {}
       },
       "Diamond": {
-        "attributes": {
-          "Custom_1": 40
-        },
-        "abilities": [
-          "0",
-          "4"
-        ],
-        "auras": [
-          "8"
-        ]
-      }
-    },
-    "abilities": {
-      "0": {
-        "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "PlayerAttributeChanged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              },
-              "AttributeType": "Level",
-              "ChangeType": "Gain"
-            },
-            {
-              "type": "CardPurchased",
-              "Subject": {
-                "type": "Self"
-              }
-            }
-          ]
-        },
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": 0,
-          "AttributeType": "Custom_0",
-          "Operation": "Multiply",
-          "Target": {
-            "type": "Self"
-          }
-        },
-        "Priority": "Immediate"
-      },
-      "1": {
-        "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "PlayerAttributeChanged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              },
-              "AttributeType": "Level",
-              "ChangeType": "Gain"
-            },
-            {
-              "type": "CardPurchased",
-              "Subject": {
-                "type": "Self"
-              }
-            }
-          ]
-        },
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "RangeValue",
-            "MinValue": 0,
-            "MaxValue": 5
-          },
-          "AttributeType": "Custom_0",
-          "Operation": "Add",
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "2": {
-        "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "PlayerAttributeChanged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              },
-              "AttributeType": "Level",
-              "ChangeType": "Gain"
-            },
-            {
-              "type": "CardPurchased",
-              "Subject": {
-                "type": "Self"
-              }
-            }
-          ]
-        },
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "RangeValue",
-            "MinValue": 0,
-            "MaxValue": 10
-          },
-          "AttributeType": "Custom_0",
-          "Operation": "Add",
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "3": {
-        "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "PlayerAttributeChanged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              },
-              "AttributeType": "Level",
-              "ChangeType": "Gain"
-            },
-            {
-              "type": "CardPurchased",
-              "Subject": {
-                "type": "Self"
-              }
-            }
-          ]
-        },
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "RangeValue",
-            "MinValue": 0,
-            "MaxValue": 20
-          },
-          "AttributeType": "Custom_0",
-          "Operation": "Add",
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "4": {
-        "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "PlayerAttributeChanged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              },
-              "AttributeType": "Level",
-              "ChangeType": "Gain"
-            },
-            {
-              "type": "CardPurchased",
-              "Subject": {
-                "type": "Self"
-              }
-            }
-          ]
-        },
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": {
-            "type": "RangeValue",
-            "MinValue": 0,
-            "MaxValue": 40
-          },
-          "AttributeType": "Custom_0",
-          "Operation": "Add",
-          "Target": {
-            "type": "Self"
-          }
-        }
-      }
-    },
-    "auras": {
-      "8": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "SellPrice",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "9": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "SellPrice",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_1",
-            "Target": {
-              "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
+        "attributes": {}
       }
     },
     "enchants": {
-      "Golden": {
-        "auras": {
-          "e1": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "SellPrice",
-              "Operation": "Multiply",
-              "Value": 2,
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        }
-      },
-      "Heavy": {
-        "tags": [
-          "SlowReference"
-        ]
-      },
-      "Icy": {
-        "tags": [
-          "FreezeReference"
-        ]
-      },
-      "Turbo": {
-        "tags": [
-          "HasteReference"
-        ]
-      },
-      "Shielded": {
-        "tags": [
-          "ShieldReference"
-        ]
-      },
-      "Restorative": {
-        "tags": [
-          "HealReference"
-        ]
-      },
-      "Toxic": {
-        "tags": [
-          "PoisonReference"
-        ]
-      },
-      "Fiery": {
-        "tags": [
-          "BurnReference"
-        ]
-      },
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
       "Deadly": {},
-      "Obsidian": {
-        "tags": [
-          "DamageReference"
-        ]
-      },
+      "Obsidian": {},
       "Mossy": {}
     }
   }

@@ -4,7 +4,7 @@
   "tier": 1,
   "tags": [
     "Karnok",
-    "Small",
+    "Medium",
     "Rage",
     "RageReference",
     "Crit",
@@ -23,15 +23,15 @@
     "Heavy": "When you Enrage, Slow an item 4 second(s)",
     "Icy": "When you Enrage, Freeze an item 2 second(s)",
     "Turbo": "When you Enrage, Haste an item 4 second(s)",
-    "Shielded": "When you Enrage, Shield 100",
-    "Restorative": "When you Enrage, Heal equal to this item's Crit Chance",
-    "Toxic": "When you Enrage, Poison 10",
-    "Fiery": "When you Enrage, Burn 10",
+    "Shielded": "This has double Shield bonus",
+    "Restorative": "When you Enrage, your items gain Heal equal to their Crit Chance",
+    "Toxic": "When you Enrage, your items gain Poison equal to 20% of their Crit Chance",
+    "Fiery": "When you Enrage, your items gain Burn equal to 20% of their Crit Chance",
     "Deadly": "Your items have +20% Crit Chance",
     "Shiny": "This has double Rage gain",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you Enrage, deal 100 Damage",
-    "Mossy": "When you Enrage, Regen 10"
+    "Obsidian": "This has double Damage bonus",
+    "Mossy": "When you Enrage, your items gain Regen equal to 20% of their Crit Chance"
   },
   "rules": {
     "tiers": {
@@ -242,19 +242,27 @@
               }
             },
             "Action": {
-              "type": "PlayerShieldApply",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance"
+              },
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             }
           }
         },
-        "attributes": {
-          "ShieldApplyAmount": 100
-        },
         "tags": [
-          "Shield"
+          "ShieldReference",
+          "CritReference"
         ]
       },
       "Restorative": {
@@ -268,44 +276,26 @@
               }
             },
             "Action": {
-              "type": "PlayerHeal",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "HealAmount",
-              "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "CritChance",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
+                "AttributeType": "CritChance"
+              },
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
               },
               "Target": {
-                "type": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             }
           }
         },
-        "attributes": {
-          "HealAmount": 0
-        },
         "tags": [
-          "Heal",
+          "HealReference",
           "CritReference"
         ]
       },
@@ -320,19 +310,32 @@
               }
             },
             "Action": {
-              "type": "PlayerPoisonApply",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": false
+                }
+              },
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             }
           }
         },
-        "attributes": {
-          "PoisonApplyAmount": 10
-        },
         "tags": [
-          "Poison"
+          "PoisonReference",
+          "CritReference"
         ]
       },
       "Fiery": {
@@ -346,19 +349,32 @@
               }
             },
             "Action": {
-              "type": "PlayerBurnApply",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": false
+                }
+              },
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             }
           }
         },
-        "attributes": {
-          "BurnApplyAmount": 10
-        },
         "tags": [
-          "Burn"
+          "BurnReference",
+          "CritReference"
         ]
       },
       "Deadly": {
@@ -445,20 +461,27 @@
               }
             },
             "Action": {
-              "type": "PlayerDamage",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance"
+              },
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             }
           }
         },
-        "attributes": {
-          "DamageAmount": 100
-        },
         "tags": [
-          "Weapon",
-          "Damage"
+          "DamageReference",
+          "CritReference"
         ]
       },
       "Mossy": {
@@ -472,23 +495,32 @@
               }
             },
             "Action": {
-              "type": "PlayerRegenApply",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": false
+                }
+              },
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
               "Duration": {
                 "type": "DeterminantDuration",
                 "DurationType": "UntilEndOfCombat"
               },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             }
           }
         },
-        "attributes": {
-          "RegenApplyAmount": 10
-        },
         "tags": [
-          "Regen"
+          "RegenReference",
+          "CritReference"
         ]
       }
     }

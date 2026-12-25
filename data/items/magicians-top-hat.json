@@ -10,20 +10,20 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you sell this, upgrade your leftmost item"
+    "When you sell this, upgrade your leftmost item and enchant it if it's not already enchanted"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
-    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
-    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
-    "Shielded": "When you sell this, your leftmost Shield item gains 10 Shield",
-    "Restorative": "When you sell this, your leftmost Heal item gains 10 Heal",
-    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
-    "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
-    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
-    "Obsidian": "When you sell this, your leftmost Weapon gains 10 Damage",
-    "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
+    "Heavy": "When you sell this, your leftmost Slow item gains 1 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.5 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 1 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 25 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 25 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 5 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 5 Burn",
+    "Deadly": "When you sell this, your leftmost item gains 10% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 25 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 5 Regen"
   },
   "rules": {
     "tiers": {

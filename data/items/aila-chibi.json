@@ -95,7 +95,14 @@
           "Target": {
             "type": "Positional",
             "Origin": "Self",
-            "TargetMode": "Neighbor"
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
           }
         }
       }

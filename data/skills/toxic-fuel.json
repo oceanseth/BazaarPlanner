@@ -10,7 +10,7 @@
   ],
   "text": [
     "While you are Poisoned, your items' Cooldowns are reduced by (3 » 6)%",
-    "While your enemy is Poisoned, their items' Cooldowns are increased by (3 » 6)%"
+    "While an enemy is Poisoned, their items' Cooldowns are increased by (3 » 6)%"
   ],
   "rules": {
     "tiers": {

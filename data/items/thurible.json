@@ -13,7 +13,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Burn (3 » 5 » 7 » 9)",
+    "Burn (2 » 4 » 6 » 8)",
     "Regen (1 » 2 » 3 » 4)"
   ],
   "enchants": {
@@ -38,25 +38,25 @@
           "CooldownMax": 4000,
           "Multicast": 1,
           "RegenApplyAmount": 1,
-          "BurnApplyAmount": 3
+          "BurnApplyAmount": 2
         }
       },
       "Silver": {
         "attributes": {
           "RegenApplyAmount": 2,
-          "BurnApplyAmount": 5
+          "BurnApplyAmount": 4
         }
       },
       "Gold": {
         "attributes": {
           "RegenApplyAmount": 3,
-          "BurnApplyAmount": 7
+          "BurnApplyAmount": 6
         }
       },
       "Diamond": {
         "attributes": {
           "RegenApplyAmount": 4,
-          "BurnApplyAmount": 9
+          "BurnApplyAmount": 8
         }
       }
     },

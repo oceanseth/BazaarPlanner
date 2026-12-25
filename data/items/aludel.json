@@ -9,7 +9,7 @@
     "PotionReference",
     "Poison"
   ],
-  "cooldown": 5,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Poison (4 » 8 » 12 » 16)",
@@ -35,7 +35,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "PoisonApplyAmount": 4
         }

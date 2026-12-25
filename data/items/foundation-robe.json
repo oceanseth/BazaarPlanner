@@ -39,6 +39,9 @@
           "Custom_0": 0,
           "RegenApplyAmount": 12
         }
+      },
+      "Legendary": {
+        "attributes": {}
       }
     },
     "abilities": {
@@ -256,7 +259,7 @@
           }
         },
         "tags": [
-          "Shield"
+          "ShieldReference"
         ]
       },
       "Restorative": {
@@ -288,7 +291,7 @@
           }
         },
         "tags": [
-          "Heal"
+          "HealReference"
         ]
       },
       "Toxic": {
@@ -320,7 +323,7 @@
           }
         },
         "tags": [
-          "Poison"
+          "PoisonReference"
         ]
       },
       "Fiery": {
@@ -352,7 +355,7 @@
           }
         },
         "tags": [
-          "Burn"
+          "BurnReference"
         ]
       },
       "Deadly": {

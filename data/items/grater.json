@@ -15,7 +15,7 @@
   "text": [
     "Deal 1 Damage",
     "Slow an item 1 second(s)",
-    "For each adjacent Food, this has +1 Multicast"
+    "This has +1 Multicast for each adjacent Food"
   ],
   "enchants": {
     "Golden": "This has double value",

@@ -9,7 +9,7 @@
     "Apparel",
     "Shield"
   ],
-  "cooldown": 8,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Shield (25 » 50 » 100)",
@@ -34,7 +34,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 8000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "ShieldApplyAmount": 25
         }

@@ -13,7 +13,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you use a Chilled item, Shield (10 » 20 » 40 » 80) and Regen (1 » 2 » 3 » 4)",
+    "When you use a Chilled item, Shield (5 » 10 » 20 » 40) and Regen (1 » 2 » 3 » 4)",
     "Chilled: Adjacent items are Chilled"
   ],
   "enchants": {
@@ -26,7 +26,7 @@
     "Toxic": "When you use a Chilled item, Poison equal to this item's Regen",
     "Fiery": "When you use a Chilled item, Burn equal to this item's Regen",
     "Shiny": "This has double Shield and Regen",
-    "Deadly": "Your Chilled items have +35% Crit Chance",
+    "Deadly": "Your Chilled items have +40% Crit Chance",
     "Radiant": "Your Chilled items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you use a Chilled item, deal Damage equal to this item's Shield",
     "Mossy": "This has double Regen"
@@ -35,26 +35,26 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "ShieldApplyAmount": 10,
+          "ShieldApplyAmount": 5,
           "RegenApplyAmount": 1,
           "Custom_0": 1
         }
       },
       "Silver": {
         "attributes": {
-          "ShieldApplyAmount": 20,
+          "ShieldApplyAmount": 10,
           "RegenApplyAmount": 2
         }
       },
       "Gold": {
         "attributes": {
-          "ShieldApplyAmount": 40,
+          "ShieldApplyAmount": 20,
           "RegenApplyAmount": 3
         }
       },
       "Diamond": {
         "attributes": {
-          "ShieldApplyAmount": 80,
+          "ShieldApplyAmount": 40,
           "RegenApplyAmount": 4
         }
       }
@@ -517,7 +517,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 35,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

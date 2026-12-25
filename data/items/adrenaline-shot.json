@@ -1,7 +1,7 @@
 {
   "name": "Adrenaline Shot",
   "cardId": "ff5c6ad0-9b05-48af-9e90-6ebd0e73ffa7",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Karnok",
     "Small",
@@ -10,10 +10,10 @@
     "Ammo",
     "CritReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": 1,
   "text": [
-    "Gain (20 » 30 » 40 » 50) Rage",
+    "Gain (30 » 40 » 50) Rage",
     "When you Crit, reload this"
   ],
   "enchants": {
@@ -21,31 +21,26 @@
     "Heavy": "Slow an item 3 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste an item 3 second(s)",
-    "Shielded": "Shield 60",
-    "Restorative": "Heal 60",
-    "Toxic": "Poison 6",
-    "Fiery": "Burn 6",
+    "Shielded": "Shield 40",
+    "Restorative": "Heal 40",
+    "Toxic": "Poison 4",
+    "Fiery": "Burn 4",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 60 Damage",
-    "Mossy": "Regen 6"
+    "Obsidian": "Deal 40 Damage",
+    "Mossy": "Regen 4"
   },
   "rules": {
     "tiers": {
-      "Bronze": {
-        "attributes": {
-          "CooldownMax": 6000,
-          "Multicast": 1,
-          "AmmoMax": 1,
-          "RageApplyAmount": 20,
-          "ReloadAmount": 99,
-          "ReloadTargets": 1
-        }
-      },
       "Silver": {
         "attributes": {
-          "RageApplyAmount": 30
+          "RageApplyAmount": 30,
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "AmmoMax": 1,
+          "ReloadAmount": 99,
+          "ReloadTargets": 1
         }
       },
       "Gold": {
@@ -203,7 +198,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 60
+          "ShieldApplyAmount": 40
         },
         "tags": [
           "Shield"
@@ -225,7 +220,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 60
+          "HealAmount": 40
         },
         "tags": [
           "Heal"
@@ -247,7 +242,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 6
+          "PoisonApplyAmount": 4
         },
         "tags": [
           "Poison"
@@ -269,7 +264,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 6
+          "BurnApplyAmount": 4
         },
         "tags": [
           "Burn"
@@ -341,7 +336,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 60
+          "DamageAmount": 40
         },
         "tags": [
           "Weapon",
@@ -368,7 +363,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 6
+          "RegenApplyAmount": 4
         },
         "tags": [
           "Regen"

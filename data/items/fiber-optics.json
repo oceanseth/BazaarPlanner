@@ -11,7 +11,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you use your leftmost item, Charge your rightmost item (1 » 2) second(s)"
+    "When you use your leftmost item, Charge your rightmost item (1 » 1.5) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -23,7 +23,7 @@
     "Toxic": "When you use your leftmost item, Poison 1",
     "Fiery": "When you use your leftmost item, Burn 1",
     "Shiny": "This has double Charge",
-    "Deadly": "When you use the leftmost item, the rightmost item gains 10% Crit Chance",
+    "Deadly": "The rightmost item has +30% Crit Chance",
     "Radiant": "Your rightmost item with a cooldown is affected by Freeze and Slow for half as long",
     "Obsidian": "When you use your leftmost item, deal 10 Damage",
     "Mossy": "When you use your leftmost item, Regen 1"
@@ -38,7 +38,7 @@
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 2000
+          "ChargeAmount": 1500
         }
       }
     },
@@ -366,49 +366,27 @@
         ]
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "XMost",
-                "TargetSection": "SelfHand",
-                "TargetMode": "LeftMostCard",
-                "ExcludeSelf": true,
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 30,
               "Target": {
                 "type": "XMost",
                 "TargetSection": "SelfHand",
                 "TargetMode": "RightMostCard",
-                "ExcludeSelf": true,
                 "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
+                  "type": "CanCrit"
                 }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
         "auras": {

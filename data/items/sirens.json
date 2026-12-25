@@ -13,7 +13,7 @@
   "text": [
     "Slow (1 » 2 » 3) item(s) 1 second(s)",
     "Haste (1 » 2 » 3) item(s) 1 second(s)",
-    "For each adjacent Vehicle or Property, this has +1 Multicast",
+    "This has +1 Multicast for each adjacent Vehicle or Property",
     "The first time an enemy uses an item, use this"
   ],
   "enchants": {
@@ -26,7 +26,7 @@
     "Toxic": "Poison 2",
     "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Vehicles have +50% Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal 25 Damage",
     "Mossy": "Regen 2"
@@ -376,7 +376,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -385,13 +385,6 @@
                   "Conditions": [
                     {
                       "type": "CanCrit"
-                    },
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Vehicle"
-                      ],
-                      "Operator": "Any"
                     }
                   ]
                 }

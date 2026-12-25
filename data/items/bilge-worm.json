@@ -7,27 +7,29 @@
     "Small",
     "Weapon",
     "Aquatic",
-    "Damage"
+    "Damage",
+    "Lifesteal"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When your enemy uses their fastest item, deal (10 » 20 » 40 » 80) Damage"
+    "When an enemy uses their fastest item, deal (10 » 20 » 40 » 80) Damage",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When your Enemy uses their fastest item, Slow an item 1 second(s)",
-    "Icy": "When your Enemy uses their fastest item, Freeze an item 0.5 second(s)",
-    "Turbo": "When your Enemy uses their fastest item, Haste an item 1 second(s)",
-    "Shielded": "When your Enemy uses their fastest item, Shield equal to this item's Damage",
-    "Restorative": "When your Enemy uses their fastest item, Heal equal to this item's Damage",
-    "Toxic": "When your Enemy uses their fastest item, Poison equal to 10% of this item's Damage",
-    "Fiery": "When your Enemy uses their fastest item, Burn equal to 10% of this item's Damage",
+    "Heavy": "When an enemy uses their fastest item, Slow an item 1 second(s)",
+    "Icy": "When an enemy uses their fastest item, Freeze an item 0.5 second(s)",
+    "Turbo": "When an enemy uses their fastest item, Haste an item 1 second(s)",
+    "Shielded": "When an enemy uses their fastest item, Shield equal to this item's Damage",
+    "Restorative": "When an enemy uses their fastest item, Heal equal to this item's Damage",
+    "Toxic": "When an enemy uses their fastest item, Poison equal to 10% of this item's Damage",
+    "Fiery": "When an enemy uses their fastest item, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Damage",
-    "Deadly": "When your enemy uses their fastest item, your items gain 5% Crit Chance",
+    "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage",
-    "Mossy": "When your Enemy uses their fastest item, Regen equal to 10% of this item's Damage"
+    "Mossy": "When an enemy uses their fastest item, Regen equal to 10% of this item's Damage"
   },
   "rules": {
     "tiers": {
@@ -525,39 +527,13 @@
         ]
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "OpponentHand",
-                "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "AttributeLowest",
-                      "AttributeType": "CooldownMax"
-                    },
-                    {
-                      "type": "Attribute",
-                      "Attribute": "CooldownMax",
-                      "ComparisonOperator": "GreaterThan",
-                      "ComparisonValue": 0
-                    }
-                  ]
-                }
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 5,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 20,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

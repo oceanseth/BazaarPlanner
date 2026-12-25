@@ -23,7 +23,7 @@
     "Toxic": "When you use the item to the left, Poison 3",
     "Fiery": "When you use the item to the left, Burn 3",
     "Shiny": "This has double Rage gain",
-    "Deadly": "The item to the left has +50% Crit Chance",
+    "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "The item to the left is affected by Freeze and Slow for half as long",
     "Obsidian": "When you use the item to the left, deal 30 Damage",
     "Mossy": "When you use the item to the left, Regen 3"
@@ -299,11 +299,10 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 20,
               "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
+                "type": "Section",
+                "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "CanCrit"
                 }

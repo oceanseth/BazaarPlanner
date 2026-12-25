@@ -11,11 +11,11 @@
     "Ammo",
     "DamageReference"
   ],
-  "cooldown": "(7/6)",
+  "cooldown": 6,
   "ammo": 1,
   "text": [
     "Double this item's Damage",
-    "Deal (5 » 10) Damage"
+    "Deal (10 » 15) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -36,16 +36,15 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "AmmoMax": 1,
-          "DamageAmount": 5
+          "DamageAmount": 10
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000,
-          "DamageAmount": 10
+          "DamageAmount": 15
         }
       }
     },

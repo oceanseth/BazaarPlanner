@@ -8,13 +8,16 @@
     "Weapon",
     "Tool",
     "Damage",
-    "DamageReference"
+    "DamageReference",
+    "Burn",
+    "BurnReference"
   ],
   "cooldown": 6,
   "ammo": null,
   "text": [
     "Deal (20 » 40 » 80 » 160) Damage",
-    "When you sell this, your leftmost Weapon permanently gains (5 » 15 » 30 » 50) Damage"
+    "Burn (4 » 8 » 12 » 16)",
+    "When you sell this, your items gain +(5 » 10 » 20 » 40) Damage and +(1 » 2 » 4 » 8) Burn for the rest of the day"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -24,7 +27,7 @@
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
-    "Fiery": "Burn equal to 10% of this item's Damage",
+    "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
@@ -38,25 +41,33 @@
           "CooldownMax": 6000,
           "Multicast": 1,
           "DamageAmount": 20,
-          "Custom_0": 5
+          "BurnApplyAmount": 4,
+          "Custom_0": 5,
+          "Custom_1": 1
         }
       },
       "Silver": {
         "attributes": {
           "DamageAmount": 40,
-          "Custom_0": 15
+          "BurnApplyAmount": 8,
+          "Custom_0": 10,
+          "Custom_1": 2
         }
       },
       "Gold": {
         "attributes": {
           "DamageAmount": 80,
-          "Custom_0": 30
+          "BurnApplyAmount": 12,
+          "Custom_0": 20,
+          "Custom_1": 4
         }
       },
       "Diamond": {
         "attributes": {
           "DamageAmount": 160,
-          "Custom_0": 50
+          "BurnApplyAmount": 16,
+          "Custom_0": 40,
+          "Custom_1": 8
         }
       }
     },
@@ -67,6 +78,18 @@
         },
         "Action": {
           "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerBurnApply",
           "Target": {
             "type": "PlayerRelative",
             "TargetMode": "Opponent"
@@ -314,50 +337,22 @@
         ]
       },
       "Fiery": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerBurnApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
         "auras": {
-          "e2": {
+          "e1": {
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "BurnApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.1,
-                  "ShouldRound": true
-                }
-              },
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "BurnApplyAmount": 0
-        },
         "tags": [
-          "Burn"
+          "BurnReference"
         ]
       },
       "Shiny": {

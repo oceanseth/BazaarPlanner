@@ -14,7 +14,7 @@
   "ammo": null,
   "text": [
     "Heal equal to (1 » 2 » 3) times the Rage you have gained this fight",
-    "For each adjacent Tool, Food or Burn item, this has +1 Multicast"
+    "This has +1 Multicast for each adjacent Tool, Food or Burn item"
   ],
   "enchants": {
     "Golden": "This has double value",

@@ -67,10 +67,19 @@
             "type": "Random",
             "TargetSection": "OpponentHand",
             "Conditions": {
-              "type": "Attribute",
-              "Attribute": "CooldownMax",
-              "ComparisonOperator": "GreaterThan",
-              "ComparisonValue": 0
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "TriggerSource",
+                  "IsNot": true
+                }
+              ]
             }
           }
         },

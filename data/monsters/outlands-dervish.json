@@ -19,12 +19,14 @@
       "tier": 1
     },
     {
-      "name": "Clockwork Blades",
-      "tier": 1
+      "name": "Cutlass",
+      "tier": 1,
+      "enchant": "Turbo"
     },
     {
-      "name": "Clockwork Blades",
-      "tier": 1
+      "name": "Cutlass",
+      "tier": 1,
+      "enchant": "Heavy"
     },
     {
       "name": "Shoe Blade",

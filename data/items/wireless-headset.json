@@ -12,7 +12,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Haste an adjacent item (1 » 2 » 3 » 4) seconds"
+    "Haste an adjacent item (1 » 2 » 3 » 4) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",

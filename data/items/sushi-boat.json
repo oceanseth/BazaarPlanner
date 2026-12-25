@@ -15,7 +15,7 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Regen (3 » 6 » 9)",
+    "Regen (5 » 10 » 15)",
     "Your items gain (10 » 15 » 20)% Crit Chance",
     "When you use a non-Heated item, Charge this 1 second"
   ],
@@ -42,19 +42,19 @@
           "Multicast": 1,
           "Custom_0": 10,
           "ChargeAmount": 1000,
-          "RegenApplyAmount": 3
+          "RegenApplyAmount": 5
         }
       },
       "Gold": {
         "attributes": {
           "Custom_0": 15,
-          "RegenApplyAmount": 6
+          "RegenApplyAmount": 10
         }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 20,
-          "RegenApplyAmount": 9
+          "RegenApplyAmount": 15
         }
       }
     },

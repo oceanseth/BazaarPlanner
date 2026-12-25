@@ -2549,10 +2549,7 @@
               }
             }
           }
-        },
-        "tags": [
-          "Slow"
-        ]
+        }
       },
       "Deadly": {
         "abilities": {

@@ -9,7 +9,7 @@
     "Shield",
     "ShieldReference"
   ],
-  "cooldown": 5,
+  "cooldown": 4,
   "ammo": null,
   "text": [
     "Shield (5 » 10 » 20 » 40)",
@@ -34,7 +34,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 4000,
           "Multicast": 1,
           "ShieldApplyAmount": 5
         }

@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "At the start of each day, get a Catalyst and transform the Small item to the left into a Potion",
-    "When you buy this, get a Small Reagent"
+    "When you buy or upgrade this, get a Small Reagent"
   ],
   "enchants": {
     "Golden": "This has double value",

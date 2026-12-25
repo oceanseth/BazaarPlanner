@@ -37,35 +37,17 @@
         "attributes": {
           "Custom_0": 20,
           "Custom_1": 10
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1",
-          "2"
-        ]
+        }
       },
       "Gold": {
         "attributes": {
           "Custom_1": 15
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1",
-          "2"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_1": 20
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1",
-          "2"
-        ]
+        }
       }
     },
     "auras": {
@@ -365,9 +347,6 @@
               }
             }
           }
-        },
-        "attributes": {
-          "CritChance": 20
         },
         "tags": [
           "Crit"

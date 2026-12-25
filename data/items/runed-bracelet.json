@@ -21,15 +21,15 @@
     "Heavy": "When you use the Weapon to the left, Slow an item 1 second(s)",
     "Icy": "When you use the Weapon to the left, Freeze an item 0.5 second(s)",
     "Turbo": "When you use the Weapon to the left, Haste it 1 second(s)",
-    "Shielded": "When you use the Weapon to the left, Shield equal to that item's damage",
-    "Restorative": "When you use the Weapon to the left, Heal equal to that item's damage",
-    "Toxic": "When you use the Weapon to the left, Poison equal to 10% of that item's damage",
-    "Fiery": "When you use the Weapon to the left, Burn equal to 10% of that item's damage",
+    "Shielded": "The item to the left has +(20 » 40 » 60 » 80) Shield",
+    "Restorative": "The item to the left has +(20 » 40 » 60 » 80) Heal",
+    "Toxic": "The item to the left has +(4 » 8 » 12 » 16) Poison",
+    "Fiery": "The item to the left has +(4 » 8 » 12 » 16) Burn",
     "Shiny": "This has double bonus Damage",
     "Deadly": "The Weapon to the left has +30% Crit Chance",
     "Radiant": "The Weapon to the left is affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage bonus",
-    "Mossy": "When you use the Weapon to the left, Regen equal to 10% of that item's damage"
+    "Mossy": "The item to the left has +(4 » 8 » 12 » 16) Regen"
   },
   "rules": {
     "tiers": {
@@ -237,39 +237,17 @@
         ]
       },
       "Shielded": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
-              }
-            },
             "Action": {
-              "type": "PlayerShieldApply",
-              "ReferenceValue": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
-                  "type": "Positional",
-                  "Origin": "Self",
-                  "TargetMode": "LeftCard",
-                  "Conditions": {
-                    "type": "Tag",
-                    "Tags": [
-                      "Weapon"
-                    ],
-                    "Operator": "Any"
-                  }
+                  "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
@@ -278,53 +256,29 @@
                 }
               },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
               }
             }
           }
         },
-        "attributes": {
-          "ShieldApplyAmount": 0
-        },
         "tags": [
-          "Shield"
+          "ShieldReference"
         ]
       },
       "Restorative": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
-              }
-            },
             "Action": {
-              "type": "PlayerHeal",
-              "ReferenceValue": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
-                  "type": "Positional",
-                  "Origin": "Self",
-                  "TargetMode": "LeftCard",
-                  "Conditions": {
-                    "type": "Tag",
-                    "Tags": [
-                      "Weapon"
-                    ],
-                    "Operator": "Any"
-                  }
+                  "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
@@ -333,127 +287,77 @@
                 }
               },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
               }
             }
           }
         },
-        "attributes": {
-          "HealAmount": 0
-        },
         "tags": [
-          "Heal"
+          "HealReference"
         ]
       },
       "Toxic": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
-              }
-            },
             "Action": {
-              "type": "PlayerPoisonApply",
-              "ReferenceValue": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
-                  "type": "Positional",
-                  "Origin": "Self",
-                  "TargetMode": "LeftCard",
-                  "Conditions": {
-                    "type": "Tag",
-                    "Tags": [
-                      "Weapon"
-                    ],
-                    "Operator": "Any"
-                  }
+                  "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": 0.2,
                   "ShouldRound": true
                 }
               },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
               }
             }
           }
         },
-        "attributes": {
-          "PoisonApplyAmount": 0
-        },
         "tags": [
-          "Poison"
+          "PoisonReference"
         ]
       },
       "Fiery": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
-              }
-            },
             "Action": {
-              "type": "PlayerBurnApply",
-              "ReferenceValue": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
-                  "type": "Positional",
-                  "Origin": "Self",
-                  "TargetMode": "LeftCard",
-                  "Conditions": {
-                    "type": "Tag",
-                    "Tags": [
-                      "Weapon"
-                    ],
-                    "Operator": "Any"
-                  }
+                  "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": 0.2,
                   "ShouldRound": true
                 }
               },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
               }
             }
           }
         },
-        "attributes": {
-          "BurnApplyAmount": 0
-        },
         "tags": [
-          "Burn"
+          "BurnReference"
         ]
       },
       "Shiny": {
@@ -573,62 +477,34 @@
         ]
       },
       "Mossy": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
-              }
-            },
             "Action": {
-              "type": "PlayerRegenApply",
-              "ReferenceValue": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
-                  "type": "Positional",
-                  "Origin": "Self",
-                  "TargetMode": "LeftCard",
-                  "Conditions": {
-                    "type": "Tag",
-                    "Tags": [
-                      "Weapon"
-                    ],
-                    "Operator": "Any"
-                  }
+                  "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": 0.2,
                   "ShouldRound": true
                 }
               },
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
               }
             }
           }
         },
-        "attributes": {
-          "RegenApplyAmount": 0
-        },
         "tags": [
-          "Regen"
+          "RegenReference"
         ]
       }
     }

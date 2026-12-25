@@ -23,7 +23,7 @@
     "Restorative": "When this is destroyed, Heal 200",
     "Toxic": "When this is destroyed, Poison 20",
     "Fiery": "When this is destroyed, Burn 20",
-    "Deadly": "When this is destroyed, your items gain 50% Crit Chance",
+    "Deadly": "When this is Destroyed, your items gain 25% Crit Chance",
     "Shiny": "You take no damage for an additional second",
     "Radiant": "When this is destroyed, your items become immune to Freeze, Slow and Destroy 6 seconds",
     "Obsidian": "When this is destroyed, deal 200 Damage",
@@ -583,7 +583,7 @@
             },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 50,
+              "Value": 25,
               "AttributeType": "CritChance",
               "Operation": "Add",
               "Duration": {

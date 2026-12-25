@@ -77,11 +77,22 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Food"
-              ],
-              "Operator": "Any"
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Food"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },

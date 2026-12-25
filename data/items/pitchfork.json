@@ -13,7 +13,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Deal (20 » 40 » 80 » 160) Damage",
+    "Deal (40 » 80 » 160 » 320) Damage",
     "At the start of each day, get a Truffle for each Property and Tool you have"
   ],
   "enchants": {
@@ -35,24 +35,24 @@
         "attributes": {
           "CooldownMax": 4000,
           "Multicast": 1,
-          "DamageAmount": 20,
+          "DamageAmount": 40,
           "Custom_0": 1,
           "Custom_1": 0
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 80
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 80
+          "DamageAmount": 160
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 160
+          "DamageAmount": 320
         }
       }
     },

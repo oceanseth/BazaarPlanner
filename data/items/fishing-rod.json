@@ -9,7 +9,7 @@
     "Tool",
     "Haste"
   ],
-  "cooldown": 5,
+  "cooldown": 4,
   "ammo": null,
   "text": [
     "Haste the Aquatic item to the right 2 second(s)",
@@ -34,7 +34,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 4000,
           "Multicast": 1,
           "HasteAmount": 2000,
           "HasteTargets": 1

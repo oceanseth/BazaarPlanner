@@ -11,7 +11,7 @@
     "FreezeReference",
     "PoisonReference"
   ],
-  "cooldown": 7,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Freeze an item 1 second(s)",
@@ -26,7 +26,7 @@
     "Restorative": "When you Freeze, adjacent items gain (10 » 20 » 30 » 40) Heal",
     "Toxic": "This has double Poison gain",
     "Fiery": "When you Freeze, adjacent items gain (2 » 4 » 6 » 8) Burn",
-    "Deadly": "Your Poison items have +25% Crit Chance",
+    "Deadly": "Your Poison items have +30% Crit Chance",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you Freeze, adjacent items gain (10 » 20 » 30 » 40) Damage",
@@ -36,7 +36,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "FreezeTargets": 1,
           "FreezeAmount": 1000,
@@ -372,7 +372,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

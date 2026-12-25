@@ -11,7 +11,8 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you win a fight against a Hero, gain 1 XP. If you won the fight with this, gain 1 additional XP",
+    "When you win a fight against a Hero, gain 1 XP",
+    "If you won the fight with this, gain 1 additional XP",
     "Your items have +(10 » 20 » 30)% Crit Chance"
   ],
   "enchants": {

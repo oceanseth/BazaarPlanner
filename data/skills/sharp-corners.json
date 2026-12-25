@@ -1,7 +1,7 @@
 {
   "name": "Sharp Corners",
   "cardId": "f0955884-1ea7-4cac-ad73-c30798d3642c",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Pygmalien",
     "Dooley",
@@ -9,47 +9,35 @@
     "Jules",
     "Karnok",
     "TheDragons",
+    "Vanessa",
     "Skill",
     "Weapon",
     "ShieldReference",
     "DamageReference"
   ],
   "text": [
-    "When you use a Shield item, your items gain (3 » 6 » 9) Damage"
+    "When you Shield, your items gain +(5 » 10) Damage"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 3
-        }
-      },
       "Gold": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 5
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 9
+          "Custom_0": 10
         }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "ItemUsed",
+          "type": "CardPerformedShield",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "ExcludeSelf": true,
-            "Conditions": {
-              "type": "HiddenTag",
-              "Tags": [
-                "Shield"
-              ],
-              "Operator": "Any"
-            }
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {

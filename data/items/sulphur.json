@@ -36,42 +36,22 @@
           "CooldownMax": 6000,
           "Multicast": 1,
           "BurnApplyAmount": 3
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Silver": {
         "attributes": {
           "BurnApplyAmount": 6
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "BurnApplyAmount": 9
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "BurnApplyAmount": 12
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

@@ -17,18 +17,18 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 1 second(s)",
+    "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 10",
-    "Restorative": "Heal 10",
-    "Toxic": "Poison 1",
-    "Fiery": "Burn 1",
+    "Turbo": "Haste an item 2 second(s)",
+    "Shielded": "Shield 40",
+    "Restorative": "Heal 40",
+    "Toxic": "Poison 4",
+    "Fiery": "Burn 4",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Tech items have +25% Crit Chance",
+    "Deadly": "Your Tech items have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 10 Damage",
-    "Mossy": "Regen 1"
+    "Obsidian": "Deal 40 Damage",
+    "Mossy": "Regen 4"
   },
   "rules": {
     "tiers": {
@@ -62,12 +62,23 @@
             "ExcludeSelf": true,
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Tech",
-                "Relic"
-              ],
-              "Operator": "Any"
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tech",
+                    "Relic"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },
@@ -114,7 +125,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 1000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -166,7 +177,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 1000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"
@@ -188,7 +199,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 10
+          "ShieldApplyAmount": 40
         },
         "tags": [
           "Shield"
@@ -210,7 +221,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 10
+          "HealAmount": 40
         },
         "tags": [
           "Heal"
@@ -232,7 +243,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 1
+          "PoisonApplyAmount": 4
         },
         "tags": [
           "Poison"
@@ -254,7 +265,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 1
+          "BurnApplyAmount": 4
         },
         "tags": [
           "Burn"
@@ -283,7 +294,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -333,7 +344,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 10
+          "DamageAmount": 40
         },
         "tags": [
           "Weapon",
@@ -360,7 +371,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 1
+          "RegenApplyAmount": 4
         },
         "tags": [
           "Regen"

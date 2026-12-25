@@ -13,7 +13,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you Slow, Regen (5 » 10 » 15)",
+    "When you Slow, Regen (8 » 16 » 24)",
     "At the end of each fight, get a Coconut and a Citrus"
   ],
   "enchants": {
@@ -25,8 +25,8 @@
     "Shielded": "When you Slow, Shield equal to 5 times this item's Regen",
     "Toxic": "When you Slow, Poison equal to this item's Regen",
     "Fiery": "When you Slow, Burn equal to this item's Regen",
-    "Shiny": "This has double Regen gain., At the end of each fight, get an additional Coconut and Citrus",
-    "Deadly": "When you Slow, your items gain 5% Crit Chance",
+    "Shiny": "This has double Regen gain. At the end of each fight, get an additional Coconut and Citrus",
+    "Deadly": "Your items have +30% Crit Chance",
     "Radiant": "Your items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you Slow, deal Damage equal to 5 times this item's Regen",
     "Mossy": "This has double Regen"
@@ -35,17 +35,17 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "RegenApplyAmount": 5
+          "RegenApplyAmount": 8
         }
       },
       "Gold": {
         "attributes": {
-          "RegenApplyAmount": 10
+          "RegenApplyAmount": 16
         }
       },
       "Diamond": {
         "attributes": {
-          "RegenApplyAmount": 15
+          "RegenApplyAmount": 24
         }
       }
     },
@@ -402,24 +402,13 @@
         ]
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 5,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -432,8 +421,7 @@
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [

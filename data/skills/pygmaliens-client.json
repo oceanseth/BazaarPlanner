@@ -1,0 +1,29 @@
+{
+  "name": "Pygmalien's Client",
+  "cardId": "645e8d63-24be-4ce8-a633-7df736826d95",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from Pygmalien",
+    "Items from Pygmalien cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

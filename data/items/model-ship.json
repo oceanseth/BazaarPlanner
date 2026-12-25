@@ -1,7 +1,7 @@
 {
   "name": "Model Ship",
   "cardId": "c14e76be-2dd6-4d0b-8652-04c6b46412d5",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Pygmalien",
     "Medium",
@@ -11,7 +11,7 @@
     "Shield",
     "EconomyReference"
   ],
-  "cooldown": "(6/5/4)",
+  "cooldown": "(5/4)",
   "ammo": null,
   "text": [
     "Shield equal to this item's value",
@@ -34,18 +34,13 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "ShieldApplyAmount": 0,
           "Custom_0": 1,
           "Custom_1": 1
-        }
-      },
-      "Gold": {
-        "attributes": {
-          "CooldownMax": 5000
         }
       },
       "Diamond": {

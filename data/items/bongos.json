@@ -24,8 +24,8 @@
     "Fiery": "2 items gain +(1 » 2 » 3 » 4) Burn",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items have +20% Crit Chance",
-    "Radiant": "This and the item to the left are affected by Freeze and Slow for half as long",
-    "Obsidian": "Deal 20 Damage",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "This has double Damage gain",
     "Mossy": "2 items gain +(1 » 2 » 3 » 4) Regen"
   },
   "rules": {
@@ -401,58 +401,29 @@
         ]
       },
       "Radiant": {
-        "auras": {
-          "e1": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentFreezeReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "IncludeOrigin": true
-              }
-            }
-          },
-          "e2": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentSlowReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "IncludeOrigin": true
-              }
-            }
-          }
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
+            "ActiveIn": "HandAndStash",
             "Action": {
-              "type": "PlayerDamage",
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "DamageAmount": 20
-        },
         "tags": [
-          "Weapon",
-          "Damage"
+          "DamageReference"
         ]
       },
       "Mossy": {

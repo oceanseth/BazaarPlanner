@@ -1,7 +1,7 @@
 {
   "name": "Product Showcase",
   "cardId": "43b5e350-ec7f-4236-aaa4-fbcd0c7721de",
-  "tier": 2,
+  "tier": 3,
   "tags": [
     "Common",
     "Skill",
@@ -9,19 +9,14 @@
     "Charge"
   ],
   "text": [
-    "When one of your items runs out of ammo, Charge items adjacent to it (1 » 2) second(s)"
+    "When one of your items runs out of ammo, Charge items adjacent to it 1 second(s)"
   ],
   "rules": {
     "tiers": {
-      "Gold": {
+      "Diamond": {
         "attributes": {
           "ChargeAmount": 1000,
           "ChargeTargets": 2
-        }
-      },
-      "Diamond": {
-        "attributes": {
-          "ChargeAmount": 2000
         }
       }
     },

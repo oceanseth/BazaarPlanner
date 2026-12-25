@@ -6,6 +6,7 @@
     "TheDragons",
     "Small",
     "Apparel",
+    "Tech",
     "Tempo",
     "HealReference",
     "ShieldReference"
@@ -21,15 +22,15 @@
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 40",
-    "Restorative": "Heal 40",
-    "Toxic": "Poison 4",
-    "Fiery": "Burn 4",
+    "Shielded": "Shield 10",
+    "Restorative": "Heal 10",
+    "Toxic": "Poison 1",
+    "Fiery": "Burn 1",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 40 Damage",
-    "Mossy": "Regen 4"
+    "Obsidian": "Deal 10 Damage",
+    "Mossy": "Regen 1"
   },
   "rules": {
     "tiers": {
@@ -67,23 +68,33 @@
       },
       "1": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedShield",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedHeal",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+          "type": "CardPerformedShield",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
             }
-          ]
+          }
+        },
+        "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "Charge",
@@ -214,7 +225,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 10
         },
         "tags": [
           "Shield"
@@ -236,7 +247,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 40
+          "HealAmount": 10
         },
         "tags": [
           "Heal"
@@ -258,7 +269,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 4
+          "PoisonApplyAmount": 1
         },
         "tags": [
           "Poison"
@@ -280,7 +291,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 4
+          "BurnApplyAmount": 1
         },
         "tags": [
           "Burn"
@@ -347,7 +358,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 10
         },
         "tags": [
           "Weapon",
@@ -374,7 +385,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 4
+          "RegenApplyAmount": 1
         },
         "tags": [
           "Regen"

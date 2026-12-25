@@ -13,7 +13,7 @@
     "ShieldReference",
     "HasteReference"
   ],
-  "cooldown": "(6/5)",
+  "cooldown": "(5/4)",
   "ammo": null,
   "text": [
     "Gain 1 Tempo",
@@ -24,28 +24,28 @@
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 30",
-    "Restorative": "Heal 20",
-    "Toxic": "Poison 2",
-    "Fiery": "Burn 2",
+    "Shielded": "Shield 10",
+    "Restorative": "Heal 10",
+    "Toxic": "Poison 1",
+    "Fiery": "Burn 1",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items have +20% Crit Chance",
-    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "Deal 20 Damage",
-    "Mossy": "Regen 2"
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "Deal 10 Damage",
+    "Mossy": "Regen 1"
   },
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "TempoApplyAmount": 1
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 5000
+          "CooldownMax": 4000
         }
       }
     },
@@ -303,7 +303,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 30
+          "ShieldApplyAmount": 10
         },
         "tags": [
           "Shield"
@@ -325,7 +325,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 10
         },
         "tags": [
           "Heal"
@@ -347,7 +347,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 2
+          "PoisonApplyAmount": 1
         },
         "tags": [
           "Poison"
@@ -369,7 +369,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 2
+          "BurnApplyAmount": 1
         },
         "tags": [
           "Burn"
@@ -419,33 +419,10 @@
         ]
       },
       "Radiant": {
-        "auras": {
-          "e1": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentFreezeReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          },
-          "e2": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentSlowReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          }
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {
@@ -464,7 +441,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 10
         },
         "tags": [
           "Weapon",
@@ -491,7 +468,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 2
+          "RegenApplyAmount": 1
         },
         "tags": [
           "Regen"

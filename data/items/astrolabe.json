@@ -25,7 +25,7 @@
     "Fiery": "Burn 2 Burn for each non-Weapon item you have",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "Your non-Weapon items gain 30% Crit Chance",
+    "Deadly": "Your non-Weapon items have +40% Crit Chance",
     "Obsidian": "Deal 20 Damage for each non-Weapon item you have",
     "Mossy": "Regen 2 Regen for each non-Weapon item you have"
   },
@@ -425,20 +425,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 30,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

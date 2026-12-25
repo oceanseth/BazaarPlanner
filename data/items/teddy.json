@@ -11,11 +11,11 @@
     "Damage",
     "AmmoReference"
   ],
-  "cooldown": 9,
+  "cooldown": 8,
   "ammo": null,
   "text": [
-    "Deal 100 Damage",
-    "When you use another Toy, Friend or Ammo item, Charge this 1 second(s)"
+    "Deal 200 Damage",
+    "When you use another Toy, Friend or Ammo item, Charge this 2 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -37,28 +37,15 @@
     "tiers": {
       "Diamond": {
         "attributes": {
-          "CooldownMax": 9000,
+          "CooldownMax": 8000,
           "Multicast": 2,
-          "DamageAmount": 100,
-          "ChargeAmount": 1000,
-          "ChargeTargets": 1,
-          "CritChance": 25
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": []
+          "DamageAmount": 200,
+          "ChargeAmount": 2000,
+          "ChargeTargets": 1
+        }
       },
       "Legendary": {
-        "attributes": {},
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": []
+        "attributes": {}
       }
     },
     "abilities": {

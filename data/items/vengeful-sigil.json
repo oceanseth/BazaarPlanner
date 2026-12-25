@@ -11,7 +11,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When your enemy uses an item, gain (4 » 6 » 8) Rage",
+    "When an enemy uses an item, gain (4 » 6 » 8) Rage",
     "While you are Enraged, your Weapons have Lifesteal"
   ],
   "enchants": {

@@ -8,38 +8,36 @@
     "Charge"
   ],
   "text": [
-    "The first time one of your items is Destroyed each fight, Charge all your items (3 » 5) seconds"
+    "When you Destroy an item, Charge an item (1 » 2) second(s)"
   ],
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "ChargeTargets": 10,
-          "ChargeAmount": 3000,
-          "Custom_0": 0
+          "ChargeTargets": 1,
+          "ChargeAmount": 1000
         }
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 5000
+          "ChargeAmount": 2000
         }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "BeforeCardDestroyed",
+          "type": "CardPerformedDestruction",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand"
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {
           "type": "Charge",
           "Target": {
-            "type": "Section",
+            "type": "Random",
             "TargetSection": "SelfHand",
-            "ExcludeSelf": true,
             "Conditions": {
               "type": "Attribute",
               "Attribute": "CooldownMax",
@@ -47,46 +45,7 @@
               "ComparisonValue": 0
             }
           }
-        },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Self",
-              "Conditions": {
-                "type": "Attribute",
-                "Attribute": "Custom_0",
-                "ComparisonOperator": "Equal",
-                "ComparisonValue": 0
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ]
-      },
-      "1": {
-        "Trigger": {
-          "type": "BeforeCardDestroyed",
-          "Subject": {
-            "type": "Section",
-            "TargetSection": "SelfHand"
-          }
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": 1,
-          "AttributeType": "Custom_0",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
-          },
-          "Target": {
-            "type": "Self"
-          }
-        },
-        "Priority": "Immediate"
+        }
       }
     }
   }

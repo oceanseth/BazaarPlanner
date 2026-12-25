@@ -2,15 +2,15 @@
   "id": "25a7a800-1c64-4728-a4fe-eb5a3f3394a0",
   "name": "Joyful Jack",
   "day": 7,
-  "health": 1550,
+  "health": 1700,
   "skills": [
     {
       "name": "Equivalent Exchange",
       "tier": 3
     },
     {
-      "name": "Critical Aid",
-      "tier": 1
+      "name": "Farm to Table",
+      "tier": 2
     }
   ],
   "items": [
@@ -19,7 +19,7 @@
       "tier": 2
     },
     {
-      "name": "Black Rose",
+      "name": "Floor Spike",
       "tier": 2
     },
     {
@@ -27,20 +27,18 @@
       "tier": 2
     },
     {
-      "name": "Floor Spike",
+      "name": "Skewer",
       "tier": 1
     },
     {
-      "name": "Bushel",
-      "tier": 1
-    },
-    {
-      "name": "Succulents",
+      "name": "Pumpkin",
       "tier": 1,
-      "enchant": "Toxic",
-      "attributes": {
-        "HealAmount": 40
-      }
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Black Rose",
+      "tier": 2,
+      "enchant": "Obsidian"
     },
     {
       "name": "Temple Expedition Ticket",

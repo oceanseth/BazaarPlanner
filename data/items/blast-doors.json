@@ -7,20 +7,22 @@
     "Medium",
     "Shield",
     "BurnReference",
-    "HealthReference"
+    "HealthReference",
+    "Slow"
   ],
   "cooldown": 15,
   "ammo": null,
   "text": [
     "Shield (100 » 200 » 400 » 800)",
-    "When an enemy uses a Weapon or Burn item, Charge this 1 second",
-    "The first time you fall below half Health, use this"
+    "When any Weapon or Burn item is used, Charge this 1 second",
+    "The first time you fall below half Health, use this",
+    "Slow an item 5 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 4 second(s)",
-    "Icy": "Freeze 2 items 1 second(s)",
-    "Turbo": "Haste 2 items 4 second(s)",
+    "Heavy": "This Slows for twice as long",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 2 second(s)",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to this item's Shield",
     "Toxic": "Poison equal to 10% of this item's Shield",
@@ -40,7 +42,9 @@
           "ShieldApplyAmount": 100,
           "Custom_0": 0,
           "ChargeAmount": 1000,
-          "ChargeTargets": 1
+          "ChargeTargets": 1,
+          "SlowAmount": 5000,
+          "SlowTargets": 1
         }
       },
       "Silver": {
@@ -77,7 +81,7 @@
           "type": "ItemUsed",
           "Subject": {
             "type": "Section",
-            "TargetSection": "OpponentHand",
+            "TargetSection": "AllHands",
             "Conditions": {
               "type": "Or",
               "Conditions": [
@@ -216,6 +220,24 @@
           }
         ],
         "Priority": "Immediate"
+      },
+      "4": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
       }
     },
     "enchants": {
@@ -236,32 +258,22 @@
         }
       },
       "Heavy": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
+            "ActiveIn": "HandAndStash",
             "Action": {
-              "type": "Slow",
+              "type": "ModifyAttribute",
+              "AttributeType": "SlowAmount",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
-                "type": "Random",
-                "TargetSection": "OpponentHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
+                "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "SlowTargets": 2,
-          "SlowAmount": 4000
-        },
         "tags": [
-          "Slow"
+          "SlowReference"
         ]
       },
       "Icy": {
@@ -280,7 +292,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -310,7 +322,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 4000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

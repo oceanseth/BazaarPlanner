@@ -16,15 +16,15 @@
   ],
   "enchants": {
     "Heavy": "When you sell this, your leftmost Slow item gains 1 Slow duration",
-    "Icy": "When you sell this, your leftmost Freeze item gains 0.2 Freeze duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.5 Freeze duration",
     "Turbo": "When you sell this, your leftmost Haste item gains 1 Haste duration",
-    "Shielded": "When you sell this, your leftmost Shield item gains 20 Shield",
-    "Restorative": "When you sell this, your leftmost Heal item gains 20 Heal",
-    "Toxic": "When you sell this, your leftmost Poison item gains 2 Poison",
-    "Fiery": "When you sell this, your leftmost Burn item gains 2 Burn",
+    "Shielded": "When you sell this, your leftmost Shield item gains 25 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 25 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 5 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 5 Burn",
     "Deadly": "When you sell this, your leftmost item gains 10% Crit Chance",
-    "Obsidian": "When you sell this, your leftmost Weapon gains 20 Damage",
-    "Mossy": "When you sell this, your leftmost Regen item gains 2 Regen"
+    "Obsidian": "When you sell this, your leftmost Weapon gains 25 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 5 Regen"
   },
   "rules": {
     "tiers": {

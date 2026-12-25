@@ -1,19 +1,19 @@
 {
   "name": "Yarrow Paste",
   "cardId": "2b66528b-f129-4593-99a7-27146a857e12",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Karnok",
     "Small",
-    "RageReference",
     "Heal",
-    "HealReference"
+    "BurnReference",
+    "PoisonReference"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Heal (10 » 20 » 40 » 80)",
-    "When you Enrage, double this item's Heal"
+    "Heal (20 » 40 » 80)",
+    "Cleanse half your Burn and Poison"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -32,16 +32,13 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
-        "attributes": {
-          "CooldownMax": 4000,
-          "Multicast": 1,
-          "HealAmount": 10
-        }
-      },
       "Silver": {
         "attributes": {
-          "HealAmount": 20
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "HealAmount": 20,
+          "BurnRemoveAmount": 0,
+          "PoisonRemoveAmount": 0
         }
       },
       "Gold": {
@@ -70,37 +67,75 @@
       },
       "1": {
         "Trigger": {
-          "type": "PlayerEnraged",
-          "Subject": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerBurnRemove",
+          "Target": {
             "type": "PlayerRelative",
             "TargetMode": "Self"
           }
+        }
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
         },
         "Action": {
+          "type": "PlayerPoisonRemove",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    },
+    "auras": {
+      "2": {
+        "Action": {
           "type": "ModifyAttribute",
+          "AttributeType": "BurnRemoveAmount",
+          "Operation": "Add",
           "Value": {
-            "type": "CardAttributeUnscaled",
-            "AttributeType": "HealAmount",
+            "type": "PlayerAttribute",
+            "AttributeType": "Burn",
             "Target": {
-              "type": "Self"
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
             },
             "Modifier": {
               "ModifyMode": "Multiply",
-              "Value": 1,
+              "Value": 0.5,
               "ShouldRound": true
             }
-          },
-          "AttributeType": "HealAmount",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
           },
           "Target": {
             "type": "Self"
           }
-        },
-        "Priority": "Low"
+        }
+      },
+      "3": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PoisonRemoveAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "Poison",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

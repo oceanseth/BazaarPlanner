@@ -7,8 +7,6 @@
     "Medium",
     "Apparel",
     "Tech",
-    "Weapon",
-    "Damage",
     "Flying",
     "FlyingReference",
     "Haste"
@@ -16,24 +14,23 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Deal (10 » 20 » 40) Damage",
-    "When you use a Core, an item starts Flying",
+    "This and another item starts Flying",
     "When you use a Flying item, Haste an item (1 » 2 » 3) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "When you use a Flying item, Slow an item 1 second(s)",
     "Icy": "When you use a Flying item, Freeze an item 0.5 second(s)",
-    "Turbo": "This Hastes for twice as long",
-    "Shielded": "When you use a Flying item, Shield equal to this item's damage",
-    "Restorative": "When you use a Flying item, Heal equal to this item's damage",
-    "Toxic": "When you use a Flying item, Poison equal to 10% of this item's Damage",
-    "Fiery": "When you use a Flying item, Burn equal to 10% of this item's Damage",
-    "Shiny": "When you use a Core, an additional item starts Flying",
-    "Deadly": "Your items have +25% Crit Chance",
+    "Turbo": "When you use a Flying item, Haste an item 1 second(s)",
+    "Shielded": "When you use a Flying item, Shield 20",
+    "Restorative": "When you use a Flying item, Heal 20",
+    "Toxic": "When you use a Flying item, Poison 2",
+    "Fiery": "When you use a Flying item, Burn 2",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "Your Flying items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "This has double Damage",
-    "Mossy": "When you use a Flying item, Regen equal to 10% of this item's Damage"
+    "Obsidian": "When you use a Flying item, deal 20 Damage",
+    "Mossy": "When you use a Flying item, Regen 2"
   },
   "rules": {
     "tiers": {
@@ -43,43 +40,30 @@
           "HasteAmount": 1000,
           "HasteTargets": 1,
           "CooldownMax": 4000,
-          "Multicast": 1,
-          "DamageAmount": 10
+          "Multicast": 1
         }
       },
       "Gold": {
         "attributes": {
-          "HasteAmount": 2000,
-          "DamageAmount": 20
+          "HasteAmount": 2000
         }
       },
       "Diamond": {
         "attributes": {
-          "HasteAmount": 3000,
-          "DamageAmount": 40
+          "HasteAmount": 3000
         }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "ItemUsed",
-          "Subject": {
-            "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Core"
-              ],
-              "Operator": "Any"
-            }
-          }
+          "type": "CardFired"
         },
         "Action": {
           "type": "FlyingStart",
           "Target": {
             "type": "Random",
+            "ExcludeSelf": true,
             "TargetSection": "SelfHand",
             "Conditions": {
               "type": "Attribute",
@@ -88,8 +72,7 @@
               "ComparisonValue": 0
             }
           }
-        },
-        "Priority": "High"
+        }
       },
       "1": {
         "Trigger": {
@@ -125,10 +108,15 @@
           "type": "CardFired"
         },
         "Action": {
-          "type": "PlayerDamage",
+          "type": "FlyingStart",
           "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Opponent"
+            "type": "Self",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
+            }
           }
         }
       }
@@ -223,22 +211,42 @@
         ]
       },
       "Turbo": {
-        "auras": {
+        "abilities": {
           "e1": {
-            "ActiveIn": "HandAndStash",
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 1
+                }
+              }
+            },
             "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "HasteAmount",
-              "Operation": "Multiply",
-              "Value": 2,
+              "type": "Haste",
               "Target": {
-                "type": "Self"
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
               }
             }
           }
         },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
         "tags": [
-          "HasteReference"
+          "Haste"
         ]
       },
       "Shielded": {
@@ -266,33 +274,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "ShieldApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "ShieldApplyAmount": 0
+          "ShieldApplyAmount": 20
         },
         "tags": [
           "Shield"
@@ -323,33 +306,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "HealAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "HealAmount": 0
+          "HealAmount": 20
         },
         "tags": [
           "Heal"
@@ -380,33 +338,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PoisonApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "PoisonApplyAmount": 0
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -437,33 +370,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "BurnApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "BurnApplyAmount": 0
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -475,7 +383,7 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "FlyingTargets",
+              "AttributeType": "Multicast",
               "Operation": "Add",
               "Value": 1,
               "Target": {
@@ -492,7 +400,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -501,6 +409,12 @@
                   "Conditions": [
                     {
                       "type": "CanCrit"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
                     }
                   ]
                 }
@@ -520,22 +434,36 @@
         }
       },
       "Obsidian": {
-        "auras": {
+        "abilities": {
           "e1": {
-            "ActiveIn": "HandAndStash",
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 1
+                }
+              }
+            },
             "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "DamageAmount",
-              "Operation": "Multiply",
-              "Value": 2,
+              "type": "PlayerDamage",
               "Target": {
-                "type": "Self"
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
               }
             }
           }
         },
+        "attributes": {
+          "DamageAmount": 20
+        },
         "tags": [
-          "DamageReference"
+          "Weapon",
+          "Damage"
         ]
       },
       "Mossy": {
@@ -567,33 +495,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "RegenApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
-                "Target": {
-                  "type": "Self"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "RegenApplyAmount": 0
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

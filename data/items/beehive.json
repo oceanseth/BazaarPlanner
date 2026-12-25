@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "When an enemy uses a Weapon, Charge your Drones 2 second(s)",
-    "When you buy this and at the start of each day, get a Busy Bee",
+    "When you buy or upgrade this and at the start of each day, get a Busy Bee",
     "When you buy a Property, your Small Drones permanently gain (20 » 30) Damage"
   ],
   "enchants": {
@@ -26,7 +26,7 @@
     "Toxic": "When your Drones deal Damage, Poison equal to 10% of its damage",
     "Fiery": "When your Drones deal Damage, Burn equal to 10% of its damage",
     "Shiny": "Your Busy Bees have +1 Multicast",
-    "Deadly": "Your Busy Bees have +50% Crit Chance",
+    "Deadly": "Your Busy Bees have +40% Crit Chance",
     "Radiant": "Adjacent Busy Bees are affected by Freeze and Slow for half as long",
     "Obsidian": "Your Busy Bees have double Damage",
     "Mossy": "When your Drones deal Damage, Regen equal to 10% of its damage"
@@ -464,7 +464,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHandAndStash",

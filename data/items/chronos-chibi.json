@@ -14,22 +14,22 @@
   "ammo": null,
   "text": [
     "Haste (1 » 2 » 3) item(s) 1 second(s)",
-    "When you use an adjacent Toy, gain 1 Tempo"
+    "When you use an adjacent Toy or Haste item, gain 1 Tempo"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 20",
-    "Restorative": "Heal 20",
-    "Toxic": "Poison 2",
-    "Fiery": "Burn 2",
+    "Shielded": "Shield 30",
+    "Restorative": "Heal 30",
+    "Toxic": "Poison 3",
+    "Fiery": "Burn 3",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Friends have +25% Crit Chance",
+    "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 20 Damage",
-    "Mossy": "Regen 2"
+    "Obsidian": "Deal 30 Damage",
+    "Mossy": "Regen 3"
   },
   "rules": {
     "tiers": {
@@ -80,11 +80,23 @@
             "Origin": "Self",
             "TargetMode": "Neighbor",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Toy"
-              ],
-              "Operator": "Any"
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Toy"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Haste"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
             }
           }
         },
@@ -201,7 +213,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 30
         },
         "tags": [
           "Shield"
@@ -223,7 +235,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 30
         },
         "tags": [
           "Heal"
@@ -245,7 +257,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 2
+          "PoisonApplyAmount": 3
         },
         "tags": [
           "Poison"
@@ -267,7 +279,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 2
+          "BurnApplyAmount": 3
         },
         "tags": [
           "Burn"
@@ -296,7 +308,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 20,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -305,13 +317,6 @@
                   "Conditions": [
                     {
                       "type": "CanCrit"
-                    },
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Friend"
-                      ],
-                      "Operator": "Any"
                     }
                   ]
                 }
@@ -346,7 +351,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 30
         },
         "tags": [
           "Weapon",
@@ -373,7 +378,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 2
+          "RegenApplyAmount": 3
         },
         "tags": [
           "Regen"

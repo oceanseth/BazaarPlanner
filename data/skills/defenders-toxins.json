@@ -1,50 +1,38 @@
 {
   "name": "Defender's Toxins",
   "cardId": "a9b441e1-5824-4855-9359-2ab4643d9ff5",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Dooley",
     "Karnok",
+    "Vanessa",
     "Skill",
     "PoisonReference",
     "ShieldReference"
   ],
   "text": [
-    "When you use a Shield item, your items gain (1 » 2 » 3) Poison"
+    "When you Shield, your items gain +(1 » 2) Poison"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
           "Custom_0": 1
         }
       },
-      "Gold": {
-        "attributes": {
-          "Custom_0": 2
-        }
-      },
       "Diamond": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 2
         }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "ItemUsed",
+          "type": "CardPerformedShield",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "ExcludeSelf": true,
-            "Conditions": {
-              "type": "HiddenTag",
-              "Tags": [
-                "Shield"
-              ],
-              "Operator": "Any"
-            }
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {
@@ -69,14 +57,7 @@
           },
           "Target": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "HiddenTag",
-              "Tags": [
-                "Poison"
-              ],
-              "Operator": "Any"
-            }
+            "TargetSection": "SelfHand"
           }
         },
         "Priority": "Low"

@@ -15,22 +15,22 @@
   "ammo": null,
   "text": [
     "Adjacent items start Flying",
-    "Haste adjacent items (1 » 2 » 3) second(s), they gain (15 » 30 » 45) Damage and (3 » 6 » 9) Burn"
+    "Haste adjacent items (1 » 2 » 3) second(s), they gain (10 » 20 » 30) Damage and (2 » 4 » 6) Burn"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze 1 items 1 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Adjacent Shield items gain (15 » 30 » 45) Shield",
-    "Restorative": "Adjacent items gain (15 » 30 » 45) Heal",
-    "Toxic": "Adjacent items gain (3 » 6 » 9) Poison",
+    "Shielded": "Adjacent Shield items gain (10 » 20 » 30) Shield",
+    "Restorative": "Adjacent items gain (10 » 20 » 30) Heal",
+    "Toxic": "Adjacent items gain (2 » 4 » 6) Poison",
     "Fiery": "This has double Burn bonus",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Adjacent items gain 25% Crit Chance",
+    "Deadly": "Adjacent items have +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage bonus",
-    "Mossy": "Adjacent items gain (3 » 6 » 9) Regen"
+    "Mossy": "Adjacent items gain (2 » 4 » 6) Regen"
   },
   "rules": {
     "tiers": {
@@ -38,23 +38,23 @@
         "attributes": {
           "CooldownMax": 3000,
           "Multicast": 1,
-          "Custom_0": 15,
-          "Custom_1": 3,
+          "Custom_0": 10,
+          "Custom_1": 2,
           "HasteAmount": 1000,
           "HasteTargets": 2
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 30,
-          "Custom_1": 6,
+          "Custom_0": 20,
+          "Custom_1": 4,
           "HasteAmount": 2000
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 45,
-          "Custom_1": 9,
+          "Custom_0": 30,
+          "Custom_1": 6,
           "HasteAmount": 3000
         }
       }
@@ -425,20 +425,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 25,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 50,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

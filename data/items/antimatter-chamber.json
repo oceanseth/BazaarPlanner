@@ -25,7 +25,7 @@
     "Toxic": "When this is Destroyed, Poison 100",
     "Fiery": "When this is Destroyed, Burn 100",
     "Shiny": "This item's Cooldown is halved",
-    "Deadly": "When this is Destroyed, your items gain 100% Crit Chance",
+    "Deadly": "When this is Destroyed, your items gain 50% Crit Chance",
     "Radiant": "This is immune to Freeze and Slow",
     "Obsidian": "When this is Destroyed, deal 1000 Damage",
     "Mossy": "When this is Destroyed, Regen 100"
@@ -369,7 +369,7 @@
             },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 100,
+              "Value": 50,
               "AttributeType": "CritChance",
               "Operation": "Add",
               "Duration": {

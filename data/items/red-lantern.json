@@ -26,7 +26,7 @@
     "Fiery": "When you use an adjacent item, Burn 1",
     "Shiny": "This has double Crit Chance bonus",
     "Deadly": "This has double Crit Chance bonus",
-    "Radiant": "The item to the left is affected by Freeze and Slow for half as long",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you use an adjacent item, deal 10 Damage",
     "Mossy": "When you use an adjacent item, Regen 1"
   },
@@ -363,7 +363,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard"
+                "TargetMode": "Neighbor"
               }
             }
           },
@@ -376,7 +376,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard"
+                "TargetMode": "Neighbor"
               }
             }
           }

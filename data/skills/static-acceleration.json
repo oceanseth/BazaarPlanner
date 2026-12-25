@@ -1,7 +1,7 @@
 {
   "name": "Static Acceleration",
   "cardId": "32e45628-c864-4f99-a2e8-94efe6f37cdc",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Dooley",
     "Stelle",
@@ -15,15 +15,10 @@
     "Crit"
   ],
   "text": [
-    "When you Haste, your items gain (1 » 2 » 3)% Crit Chance"
+    "When you Haste, your items gain (2 » 4)% Crit Chance"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 1
-        }
-      },
       "Gold": {
         "attributes": {
           "Custom_0": 2
@@ -31,7 +26,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 4
         }
       }
     },

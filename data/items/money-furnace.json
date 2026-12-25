@@ -34,8 +34,8 @@
     "Mossy": "Regen equal to this item's value"
   },
   "quests": {
-    "Attend an Economic Seminar (1)": "When you sell a Spare Change, gain 1 Gold",
-    "Visit Valpak (1)": "When you sell a Spare Change, gain 1 Gold"
+    "Visit an Economic Seminar or BazaarCON (1)": "When you sell a Spare Change, gain 1 Gold",
+    "Visit 5 Merchants": "When you sell a Spare Change, gain 1 Gold"
   },
   "rules": {
     "tiers": {

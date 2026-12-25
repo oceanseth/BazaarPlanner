@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "Shield (5 » 10 » 20 » 40)",
-    "Enchant this"
+    "When you use this, Enchant it"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -61,6 +61,70 @@
         },
         "Action": {
           "type": "PlayerShieldApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerHeal",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerPoisonApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "4": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerBurnApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "6": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
           "Target": {
             "type": "PlayerRelative",
             "TargetMode": "Self"
@@ -248,20 +312,6 @@
         ]
       },
       "Restorative": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerHeal",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
         "auras": {
           "e2": {
             "ActiveIn": "HandAndStash",
@@ -295,20 +345,6 @@
         ]
       },
       "Toxic": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerPoisonApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
         "auras": {
           "e2": {
             "ActiveIn": "HandAndStash",
@@ -342,20 +378,6 @@
         ]
       },
       "Fiery": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerBurnApply",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
         "auras": {
           "e2": {
             "ActiveIn": "HandAndStash",
@@ -389,32 +411,6 @@
         ]
       },
       "Shiny": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerDamage",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          },
-          "e3": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerHeal",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
         "auras": {
           "e2": {
             "ActiveIn": "HandAndStash",
@@ -497,20 +493,6 @@
         }
       },
       "Obsidian": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerDamage",
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
-              }
-            }
-          }
-        },
         "auras": {
           "e2": {
             "ActiveIn": "HandAndStash",
@@ -545,24 +527,6 @@
         ]
       },
       "Mossy": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerRegenApply",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            }
-          }
-        },
         "auras": {
           "e2": {
             "ActiveIn": "HandAndStash",

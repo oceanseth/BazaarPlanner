@@ -8,7 +8,7 @@
     "Tool",
     "Tech"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Transform into 3 copies of the Small item to the left"
@@ -32,8 +32,16 @@
     "tiers": {
       "Diamond": {
         "attributes": {
-          "CooldownMax": 4000
-        }
+          "CooldownMax": 5000,
+          "Custom_0": 3,
+          "Custom_1": 0
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "8"
+        ]
       }
     },
     "abilities": {
@@ -42,7 +50,7 @@
           "type": "CardFired"
         },
         "Action": {
-          "type": "Transform",
+          "type": "MirrorTransform",
           "SpawnContext": {
             "type": "SpawnContextQuery",
             "Groups": [
@@ -74,7 +82,13 @@
               }
             ],
             "SelectionMethod": "Sequential",
-            "Limit": 3,
+            "Limit": {
+              "type": "CardAttribute",
+              "AttributeType": "Custom_0",
+              "Target": {
+                "type": "Self"
+              }
+            },
             "Behaviors": [
               {
                 "type": "SpawnBehaviorIgnoreTierTable",
@@ -112,6 +126,52 @@
             "Amount": 1
           }
         ]
+      }
+    },
+    "auras": {
+      "8": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

@@ -10,13 +10,15 @@
   "text": [
     "When you use a Small item, gain 4 Rage",
     "When you use a Medium item, gain 8 Rage",
-    "When you use a Large item, gain 12 Rage"
+    "When you use a Large item, gain 12 Rage",
+    "While you are Enraged, your items' Cooldowns are reduced by 10%"
   ],
   "rules": {
     "tiers": {
       "Diamond": {
         "attributes": {
-          "RageApplyAmount": 4
+          "RageApplyAmount": 4,
+          "Custom_0": 10
         }
       }
     },
@@ -110,6 +112,47 @@
             "TargetMode": "Self"
           }
         }
+      }
+    },
+    "auras": {
+      "3": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Enraged",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
       }
     }
   }

@@ -583,24 +583,29 @@
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "Or",
+                  "type": "And",
                   "Conditions": [
                     {
-                      "type": "HiddenTag",
-                      "Tags": [
-                        "Burn"
-                      ],
-                      "Operator": "Any"
-                    },
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Friend"
-                      ],
-                      "Operator": "Any"
-                    },
-                    {
                       "type": "CanCrit"
+                    },
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HiddenTag",
+                          "Tags": [
+                            "Burn"
+                          ],
+                          "Operator": "Any"
+                        },
+                        {
+                          "type": "Tag",
+                          "Tags": [
+                            "Friend"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
                     }
                   ]
                 }

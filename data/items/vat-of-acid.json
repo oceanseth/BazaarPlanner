@@ -10,7 +10,7 @@
     "BurnReference",
     "PoisonReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Poison (5 » 10) Poison for each type this has",
@@ -18,9 +18,9 @@
     "When you sell an item, this gains that item's types"
   ],
   "enchants": {
-    "Heavy": "Slow 3 items 2 second(s)",
+    "Heavy": "Slow 3 items 1 second(s)",
     "Icy": "Freeze 2 item(s) 1 second(s)",
-    "Turbo": "Haste 3 items 2 second(s)",
+    "Turbo": "Haste 3 items 1 second(s)",
     "Shielded": "Shield equal to 5 times this item's Burn",
     "Restorative": "Heal equal to 5 times this item's Burn",
     "Toxic": "This has double Poison",
@@ -29,13 +29,14 @@
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal Damage equal to 5 times this item's Burn",
-    "Mossy": "Regen equal to this item's Burn"
+    "Mossy": "Regen equal to this item's Burn",
+    "Golden": "This has double value"
   },
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "PoisonApplyAmount": 0,
           "BurnApplyAmount": 0,
@@ -158,7 +159,7 @@
         },
         "attributes": {
           "SlowTargets": 3,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -210,7 +211,7 @@
         },
         "attributes": {
           "HasteTargets": 3,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"
@@ -485,6 +486,22 @@
         "tags": [
           "Regen"
         ]
+      },
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
       }
     }
   }

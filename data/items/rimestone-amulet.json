@@ -26,7 +26,7 @@
     "Toxic": "When you Freeze with an adjacent item, Poison 2",
     "Fiery": "When you Freeze with an adjacent item, Burn 2",
     "Shiny": "This has double Charge",
-    "Deadly": "Adjacent items have +25% Crit Chance",
+    "Deadly": "Adjacent items have +30% Crit Chance",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you Freeze with an adjacent item, deal 20 Damage",
     "Mossy": "When you Freeze with an adjacent item, Regen 2"
@@ -38,6 +38,9 @@
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
+      },
+      "Legendary": {
+        "attributes": {}
       }
     },
     "abilities": {
@@ -56,11 +59,22 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Weapon"
-              ],
-              "Operator": "Any"
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },
@@ -304,7 +318,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

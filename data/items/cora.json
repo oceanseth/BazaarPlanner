@@ -15,7 +15,7 @@
   "cooldown": 6,
   "ammo": null,
   "text": [
-    "Deal Damage equal to (4 » 5) times your Enemy's Poison",
+    "Deal Damage equal to (4 » 5) times an enemy's Poison",
     "When you use any item to the right, Poison (6 » 12)",
     "When you use any item to the left, Charge this 1 second(s)"
   ],

@@ -17,18 +17,18 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When you use an adjacent item, Slow an item 1 second(s)",
-    "Icy": "When you use an adjacent item, Freeze an item 0.5 second(s)",
-    "Turbo": "When you use an adjacent item, Haste it 1 second(s)",
-    "Shielded": "When you use an adjacent item, Shield 20",
-    "Restorative": "When you use an adjacent item, Heal 20",
-    "Toxic": "When you use an adjacent item, Poison 2",
-    "Fiery": "When you use an adjacent item, Burn 2",
-    "Shiny": "This has double Charge",
-    "Deadly": "Adjacent items have +40% Crit Chance",
-    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you use an adjacent item, deal 20 Damage",
-    "Mossy": "When you use an adjacent item, Regen 2"
+    "Heavy": "Slow an item 2 second(s)",
+    "Icy": "Freeze an item 0.5 second(s)",
+    "Turbo": "Haste adjacent items 2 second(s)",
+    "Shielded": "Shield 30",
+    "Restorative": "Heal 30",
+    "Toxic": "Poison 3",
+    "Fiery": "Burn 3",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "Adjacent items have +30% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "Deal 30 Damage",
+    "Mossy": "Regen 3"
   },
   "rules": {
     "tiers": {
@@ -120,12 +120,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Slow",
@@ -144,7 +139,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 1000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -154,12 +149,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Freeze",
@@ -182,17 +172,14 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Haste",
               "Target": {
-                "type": "TriggerSource",
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
                 "Conditions": {
                   "type": "Attribute",
                   "Attribute": "CooldownMax",
@@ -205,7 +192,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 1000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"
@@ -215,12 +202,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -232,7 +214,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 30
         },
         "tags": [
           "Shield"
@@ -242,12 +224,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerHeal",
@@ -259,7 +236,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 30
         },
         "tags": [
           "Heal"
@@ -269,12 +246,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -286,7 +258,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 2
+          "PoisonApplyAmount": 3
         },
         "tags": [
           "Poison"
@@ -296,12 +268,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -313,7 +280,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 2
+          "BurnApplyAmount": 3
         },
         "tags": [
           "Burn"
@@ -325,9 +292,9 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "ChargeAmount",
-              "Operation": "Multiply",
-              "Value": 2,
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
               "Target": {
                 "type": "Self"
               }
@@ -338,12 +305,11 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 40,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
@@ -359,48 +325,23 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
-        "auras": {
-          "e1": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentFreezeReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          },
-          "e2": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentSlowReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          }
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerDamage",
@@ -412,7 +353,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 30
         },
         "tags": [
           "Weapon",
@@ -423,12 +364,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerRegenApply",
@@ -444,7 +380,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 2
+          "RegenApplyAmount": 3
         },
         "tags": [
           "Regen"

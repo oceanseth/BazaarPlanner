@@ -8,6 +8,7 @@
     "Relic",
     "Weapon",
     "Damage",
+    "Lifesteal",
     "DamageReference"
   ],
   "cooldown": 8,
@@ -15,7 +16,8 @@
   "text": [
     "Deal 50 Damage for each Weapon you have",
     "This item's Cooldown is reduced by 1 second for each other Relic you have",
-    "When you sell this, Enchant your leftmost item with Obsidian"
+    "When you sell this, Enchant your leftmost item with Obsidian",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",

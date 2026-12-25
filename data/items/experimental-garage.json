@@ -12,8 +12,8 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "At the start of each fight, enchant all enemy items and your non-Enchanted items",
-    "Your items have their cooldowns reduced by (10 » 20)%"
+    "At the start of each fight, enchant enemy Enchanted items and your non-Enchanted items",
+    "Your items have their cooldowns reduced by (10 » 15)%"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -48,8 +48,8 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 20,
-          "Custom_1": 20
+          "Custom_0": 15,
+          "Custom_1": 15
         },
         "abilities": [
           "0",
@@ -123,7 +123,11 @@
           },
           "Target": {
             "type": "Section",
-            "TargetSection": "OpponentHand"
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "HasEnchantment",
+              "IsNot": true
+            }
           }
         },
         "Priority": "Immediate"

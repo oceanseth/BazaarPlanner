@@ -14,7 +14,7 @@
   "cooldown": "(6/5/4)",
   "ammo": null,
   "text": [
-    "Heal equal to (10 » 15 » 20)% of your Max Health",
+    "Heal equal to 20% of your Max Health",
     "When you Heal, gain (50 » 100 » 150) Max Health"
   ],
   "enchants": {
@@ -40,8 +40,8 @@
           "Multicast": 1,
           "HealAmount": 0,
           "Custom_0": 50,
-          "Custom_1": 10,
-          "Custom_2": 10,
+          "Custom_1": 20,
+          "Custom_2": 20,
           "Custom_3": 0
         },
         "abilities": [
@@ -55,9 +55,7 @@
       "Gold": {
         "attributes": {
           "CooldownMax": 5000,
-          "Custom_0": 100,
-          "Custom_1": 15,
-          "Custom_2": 15
+          "Custom_0": 100
         },
         "abilities": [
           "0",
@@ -70,9 +68,7 @@
       "Diamond": {
         "attributes": {
           "CooldownMax": 4000,
-          "Custom_0": 150,
-          "Custom_1": 20,
-          "Custom_2": 20
+          "Custom_0": 150
         },
         "abilities": [
           "0",
@@ -164,7 +160,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",

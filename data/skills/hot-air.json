@@ -1,7 +1,7 @@
 {
   "name": "Hot Air",
   "cardId": "7518cb66-252b-4b9c-9d4d-269aaad8daf3",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Stelle",
     "Skill",
@@ -9,24 +9,29 @@
     "Flying"
   ],
   "text": [
-    "The first time you Burn each fight, (1 » 2 » 3) of your items starts Flying"
+    "The first time you Burn each fight, (1 » 2 » 3 » 4) of your items starts Flying"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
           "Custom_0": 0,
           "FlyingTargets": 1
         }
       },
-      "Gold": {
+      "Silver": {
         "attributes": {
           "FlyingTargets": 2
         }
       },
-      "Diamond": {
+      "Gold": {
         "attributes": {
           "FlyingTargets": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FlyingTargets": 4
         }
       }
     },

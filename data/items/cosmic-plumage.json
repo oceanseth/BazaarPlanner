@@ -42,38 +42,17 @@
           "ChargeTargets": 1,
           "Custom_0": 5,
           "FlyingTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "Custom_0": 10
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 15
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

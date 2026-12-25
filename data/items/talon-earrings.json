@@ -25,7 +25,7 @@
     "Toxic": "Poison 3",
     "Fiery": "Burn 3",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "The item to the left has +50% Crit Chance",
+    "Deadly": "The item to the left has +30% Crit Chance",
     "Radiant": "The item to the left is affected by Freeze and Slow for half as long",
     "Obsidian": "Deal 30 Damage",
     "Mossy": "Regen 3"
@@ -309,7 +309,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

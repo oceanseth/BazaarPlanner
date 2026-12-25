@@ -19,7 +19,7 @@
     "Shield (25 » 50 » 100)",
     "Heated: Burn (8 » 16 » 24)",
     "If this is your only Food, it has double Shield and Burn",
-    "When you use an adjacent Food, Charge this 1 second"
+    "When you use an adjacent Food or Toy, Charge this 1 second"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -110,7 +110,8 @@
             "Conditions": {
               "type": "Tag",
               "Tags": [
-                "Food"
+                "Food",
+                "Toy"
               ],
               "Operator": "Any"
             }

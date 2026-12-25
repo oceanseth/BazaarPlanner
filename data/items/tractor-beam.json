@@ -6,13 +6,15 @@
     "Common",
     "Small",
     "Weapon",
+    "Tech",
     "Damage",
     "FlyingReference"
   ],
   "cooldown": 6,
   "ammo": null,
   "text": [
-    "Destroy the next item to the right to deal (150 » 300 » 600) Damage",
+    "Destroy the next item to the right",
+    "When this destroys an item, deal (150 » 300 » 600) Damage",
     "If the Destroyed item is Flying or Large, deal (150 » 300 » 600) Damage again"
   ],
   "enchants": {
@@ -25,7 +27,7 @@
     "Toxic": "Poison equal to 10% of this item's Damage",
     "Fiery": "Burn equal to 10% of this item's Damage",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "This has +50% Crit Chance",
+    "Deadly": "Your other items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "Regen equal to 10% of this item's Damage"
@@ -36,7 +38,8 @@
         "attributes": {
           "CooldownMax": 6000,
           "DamageAmount": 150,
-          "DisableTargets": 1
+          "DisableTargets": 1,
+          "Custom_0": 0
         }
       },
       "Gold": {
@@ -119,6 +122,62 @@
             "TargetMode": "Opponent"
           }
         }
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Highest"
+      },
+      "4": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
       }
     },
     "enchants": {
@@ -426,18 +485,30 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 20,
               "Target": {
-                "type": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
         "attributes": {

@@ -8,12 +8,13 @@
     "Tool",
     "Dragon",
     "Burn",
-    "Shield"
+    "Shield",
+    "ShieldReference"
   ],
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Burn (3 » 6 » 9)",
+    "Burn equal to 5% of your Shield",
     "When you Burn, Shield (15 » 30 » 60)"
   ],
   "enchants": {
@@ -37,39 +38,19 @@
         "attributes": {
           "CooldownMax": 4000,
           "Multicast": 1,
-          "BurnApplyAmount": 3,
+          "BurnApplyAmount": 0,
           "ShieldApplyAmount": 15
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
-          "BurnApplyAmount": 6,
           "ShieldApplyAmount": 30
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
-          "BurnApplyAmount": 9,
           "ShieldApplyAmount": 60
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {
@@ -101,6 +82,31 @@
           }
         },
         "Priority": "Low"
+      }
+    },
+    "auras": {
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "Shield",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.05,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

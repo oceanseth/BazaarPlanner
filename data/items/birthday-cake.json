@@ -27,7 +27,7 @@
     "Fiery": "Burn equal to 10% of this item's Shield",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "This has +50% Crit Chance",
+    "Deadly": "This has double Crit Chance bonus",
     "Obsidian": "Deal Damage equal to this item's Shield",
     "Mossy": "Regen equal to 10% of this item's Shield"
   },
@@ -943,15 +943,18 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "CritChance",
-              "Operation": "Add",
-              "Value": 50,
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Obsidian": {
         "abilities": {

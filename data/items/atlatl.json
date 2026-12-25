@@ -38,15 +38,7 @@
           "CooldownMax": 12000,
           "Multicast": 1,
           "DamageAmount": 1
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1",
-          "2",
-          "3"
-        ]
+        }
       }
     },
     "abilities": {

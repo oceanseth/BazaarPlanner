@@ -11,8 +11,9 @@
   ],
   "items": [
     {
-      "name": "Eagle Sigil",
-      "tier": 2
+      "name": "Fang",
+      "tier": 2,
+      "enchant": "Deadly"
     },
     {
       "name": "Claws",

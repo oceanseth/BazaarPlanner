@@ -19,12 +19,12 @@
     "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
     "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
     "Shielded": "This has double Shield bonus",
-    "Restorative": "When you sell this, your leftmost Heal item gains 10 Heal",
+    "Restorative": "When you sell this, your leftmost Heal item gains 5 Heal",
     "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
     "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
     "Shiny": "This has double Shield gain",
     "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
-    "Obsidian": "When you sell this, your leftmost Weapon gains 10 Damage",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 5 Damage",
     "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
   },
   "rules": {

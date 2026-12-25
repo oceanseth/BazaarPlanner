@@ -1,0 +1,232 @@
+{
+  "name": "Assembly Line",
+  "cardId": "85a8c6f1-b74e-49f3-817b-680112b69ac0",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Large",
+    "Tech",
+    "Tool",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the end of each fight, transform the item to the left into Friend(s) from any Hero and get a related Loot item",
+    "At the start of each day, upgrade an item of a lower tier"
+  ],
+  "enchants": {
+    "Golden": "At the start of each day, an item permanently gains 3 value",
+    "Heavy": "At the start of each day, an item permanently gains 0.3 Slow duration",
+    "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
+    "Turbo": "At the start of each day, an item permanently gains 0.3 Haste duration",
+    "Shielded": "At the start of each day, an item permanently gains 30 Shield",
+    "Restorative": "At the start of each day, an item permanently gains 30 Heal",
+    "Toxic": "At the start of each day, an item permanently gains 3 Poison",
+    "Fiery": "At the start of each day, an item permanently gains 3 Burn",
+    "Shiny": "... and enchant the transformed Friend",
+    "Deadly": "Your items have +25% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "At the start of each day, an item permanently gains 30 Damage",
+    "Mossy": "At the start of each day, an item permanently gains 3 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "UpgradeTargets": 1,
+          "Custom_0": 0
+        },
+        "abilities": [
+          "7",
+          "8",
+          "0",
+          "1",
+          "9",
+          "2",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "3",
+          "4"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {},
+        "abilities": [
+          "7",
+          "8",
+          "0",
+          "1",
+          "9",
+          "2",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "3",
+          "5"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {},
+        "abilities": [
+          "7",
+          "8",
+          "0",
+          "1",
+          "9",
+          "2",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "3",
+          "6"
+        ],
+        "auras": []
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      },
+      "Heavy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {},
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 25,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "CanCrit"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

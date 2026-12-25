@@ -1,99 +1,41 @@
 {
   "name": "Buddy System",
   "cardId": "fa2dfc79-67be-4307-95d9-b4279ab58900",
-  "tier": 1,
+  "tier": 3,
   "tags": [
     "Dooley",
     "Skill",
     "Core",
-    "Friend",
-    "Cooldown"
+    "Friend"
   ],
   "text": [
-    "If you have exactly one Friend, its Cooldown and Your Core's Cooldown are reduced by (5 » 10 » 15)%"
+    "Your Cores are Friends"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 5
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1"
-        ]
-      },
-      "Gold": {
-        "attributes": {
-          "Custom_0": 10
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1"
-        ]
-      },
       "Diamond": {
-        "attributes": {
-          "Custom_0": 15
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1"
-        ]
+        "attributes": {}
       }
     },
     "auras": {
       "0": {
         "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "PercentCooldownReduction",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
+          "type": "AddTagsList",
+          "Tags": [
+            "Friend"
+          ],
           "Target": {
             "type": "Section",
             "TargetSection": "SelfHand",
             "Conditions": {
               "type": "Tag",
               "Tags": [
-                "Friend",
                 "Core"
               ],
               "Operator": "Any"
             }
           }
-        },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Section",
-              "TargetSection": "SelfHand",
-              "Conditions": {
-                "type": "Tag",
-                "Tags": [
-                  "Friend"
-                ],
-                "Operator": "Any"
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ]
+        }
       }
     }
   }

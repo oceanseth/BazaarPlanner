@@ -13,21 +13,21 @@
   "cooldown": 3,
   "ammo": null,
   "text": [
-    "Your items gain (3 » 4 » 5) value"
+    "Your items gain (4 » 5 » 6) value"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Your items gain (3 » 4 » 5) Shield",
-    "Restorative": "Your items gain (3 » 4 » 5) Heal",
+    "Shielded": "Your items gain (4 » 5 » 6) Shield",
+    "Restorative": "Your items gain (4 » 5 » 6) Heal",
     "Toxic": "Your items gain 1 Poison",
     "Fiery": "Your items gain 1 Burn",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items with value over 10 have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Your items gain (3 » 4 » 5) Damage",
+    "Obsidian": "Your items gain (4 » 5 » 6) Damage",
     "Mossy": "Your items gain 1 Regen"
   },
   "rules": {
@@ -36,17 +36,17 @@
         "attributes": {
           "CooldownMax": 3000,
           "Multicast": 1,
-          "Custom_0": 3
+          "Custom_0": 4
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 4
+          "Custom_0": 5
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 5
+          "Custom_0": 6
         }
       }
     },

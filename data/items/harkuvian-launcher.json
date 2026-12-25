@@ -8,8 +8,7 @@
     "Weapon",
     "Damage",
     "Ammo",
-    "HasteReference",
-    "CritReference"
+    "HasteReference"
   ],
   "cooldown": 3,
   "ammo": 1,

@@ -1,0 +1,72 @@
+{
+  "name": "Piping Hot",
+  "cardId": "0c96cb03-b9d7-458b-a752-3adcfa02bc08",
+  "tier": 0,
+  "tags": [
+    "Jules",
+    "Skill",
+    "HeatedReference",
+    "Crit"
+  ],
+  "text": [
+    "Your Heated items have +(10 » 15 » 20 » 25)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 25
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "Heated",
+                  "ComparisonOperator": "NotEqual",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

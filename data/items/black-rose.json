@@ -1,7 +1,7 @@
 {
   "name": "Black Rose",
   "cardId": "1afb5eef-e964-4767-b9a6-8d1a76cef645",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Mak",
     "Small",
@@ -9,17 +9,17 @@
     "PoisonReference",
     "RegenReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Regen 2",
-    "When you Poison, this gains +(1 » 2 » 3 » 4) Regen"
+    "When you Poison, this gains +(2 » 4 » 6) Regen"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 3 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste an item 3 second(s)",
+    "Heavy": "Slow an item 2 second(s)",
+    "Icy": "Freeze an item 0.5 second(s)",
+    "Turbo": "Haste an item 2 second(s)",
     "Shielded": "Shield equal to 5 times this item's Regen",
     "Restorative": "Heal equal to 5 times this item's Regen",
     "Toxic": "Poison equal to this item's Regen",
@@ -32,27 +32,22 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
-        "attributes": {
-          "CooldownMax": 6000,
-          "Multicast": 1,
-          "RegenApplyAmount": 2,
-          "Custom_0": 1
-        }
-      },
       "Silver": {
         "attributes": {
-          "Custom_0": 2
+          "Custom_0": 2,
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "RegenApplyAmount": 2
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 4
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 4
+          "Custom_0": 6
         }
       }
     },
@@ -143,7 +138,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 3000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -166,7 +161,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -195,7 +190,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 3000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

@@ -24,7 +24,7 @@
     "Toxic": "Poison 15",
     "Fiery": "Burn 15",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Non-Tools have +50% Crit Chance",
+    "Deadly": "Your Non-Tools have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal 150 Damage",
     "Mossy": "Regen 15"
@@ -316,7 +316,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -324,14 +324,14 @@
                   "type": "And",
                   "Conditions": [
                     {
+                      "type": "CanCrit"
+                    },
+                    {
                       "type": "Tag",
                       "Tags": [
                         "Tool"
                       ],
                       "Operator": "None"
-                    },
-                    {
-                      "type": "CanCrit"
                     }
                   ]
                 }

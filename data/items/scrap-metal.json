@@ -5,7 +5,8 @@
   "tags": [
     "Dooley",
     "Medium",
-    "Cooldown"
+    "Cooldown",
+    "Quest"
   ],
   "cooldown": null,
   "ammo": null,
@@ -21,7 +22,7 @@
     "Toxic": "When you sell this, your leftmost Poison item gains 5 Poison",
     "Fiery": "When you sell this, your leftmost Burn item gains 5 Burn",
     "Shiny": "This has double Cooldown reduction",
-    "Deadly": "When you sell this, your leftmost item gains 5% Crit Chance",
+    "Deadly": "When you sell this, your leftmost item gains 10% Crit Chance",
     "Obsidian": "When you sell this, your leftmost Weapon gains 25 Damage",
     "Mossy": "When you sell this, your leftmost Regen item gains 5 Regen"
   },

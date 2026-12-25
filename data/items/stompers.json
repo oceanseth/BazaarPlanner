@@ -1,7 +1,7 @@
 {
   "name": "Stompers",
   "cardId": "a8eb0939-0b32-4888-9a93-fa062aff99d4",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "TheDragons",
     "Medium",
@@ -13,9 +13,9 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Deal (10 » 20 » 40 » 80) Damage",
+    "Deal (25 » 50 » 100) Damage",
     "Shield equal to this item's Damage",
-    "This has +1 Multicast for each adjacent Apparel"
+    "This has +1 Multicast for each adjacent Dragon or Apparel"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -34,27 +34,22 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
+      "Silver": {
         "attributes": {
           "CooldownMax": 5000,
           "Multicast": 1,
-          "DamageAmount": 10,
+          "DamageAmount": 25,
           "ShieldApplyAmount": 0
-        }
-      },
-      "Silver": {
-        "attributes": {
-          "DamageAmount": 20
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 50
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 80
+          "DamageAmount": 100
         }
       }
     },
@@ -100,7 +95,8 @@
               "Conditions": {
                 "type": "Tag",
                 "Tags": [
-                  "Apparel"
+                  "Apparel",
+                  "Dragon"
                 ],
                 "Operator": "Any"
               }

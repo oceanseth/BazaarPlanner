@@ -9,6 +9,7 @@
     "Stelle",
     "Dooley",
     "Karnok",
+    "Pygmalien",
     "TheDragons",
     "Skill",
     "Crit"
@@ -35,7 +36,10 @@
           "type": "ItemUsed",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand"
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
           }
         },
         "Action": {

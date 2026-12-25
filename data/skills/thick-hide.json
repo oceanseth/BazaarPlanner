@@ -6,10 +6,11 @@
     "Common",
     "Skill",
     "SlowReference",
-    "Charge"
+    "Charge",
+    "PoisonReference"
   ],
   "text": [
-    "When you Slow, Charge an item 1 second"
+    "When you Slow, Charge a Poison item 1 second"
   ],
   "rules": {
     "tiers": {
@@ -35,10 +36,22 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Attribute",
-              "Attribute": "CooldownMax",
-              "ComparisonOperator": "GreaterThan",
-              "ComparisonValue": 0
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Poison"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },

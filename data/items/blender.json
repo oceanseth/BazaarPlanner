@@ -27,7 +27,7 @@
     "Toxic": "Poison 7",
     "Fiery": "Burn 7",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Slushees have +50% Crit Chance",
+    "Deadly": "Your Slushees have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal 75 Damage",
     "Mossy": "Regen 7"
@@ -471,7 +471,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",

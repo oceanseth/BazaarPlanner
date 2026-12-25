@@ -11,7 +11,7 @@
     "DamageReference",
     "FreezeReference"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Deal 200 Damage",
@@ -37,7 +37,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "DamageAmount": 200,
           "FreezeAmount": 1000,

@@ -4,8 +4,7 @@
   "tier": 3,
   "tags": [
     "Common",
-    "Skill",
-    "Charge"
+    "Skill"
   ],
   "text": [
     "All Charge effects are reduced by half"
@@ -72,7 +71,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_0",

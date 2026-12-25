@@ -96,7 +96,14 @@
           "Target": {
             "type": "Positional",
             "Origin": "Self",
-            "TargetMode": "Neighbor"
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
           }
         }
       },
@@ -120,7 +127,14 @@
           "Target": {
             "type": "Positional",
             "Origin": "Self",
-            "TargetMode": "Neighbor"
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Heal"
+              ],
+              "Operator": "Any"
+            }
           }
         }
       }

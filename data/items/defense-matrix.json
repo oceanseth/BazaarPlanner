@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "Haste adjacent items (1 » 2 » 3) second(s)",
-    "When you use an adjacent item, Shield (10 » 20 » 40)"
+    "When you use an adjacent item, Shield (25 » 50 » 100)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -36,7 +36,7 @@
         "attributes": {
           "CooldownMax": 4000,
           "Multicast": 1,
-          "ShieldApplyAmount": 10,
+          "ShieldApplyAmount": 25,
           "HasteAmount": 1000,
           "HasteTargets": 2
         }
@@ -44,13 +44,13 @@
       "Gold": {
         "attributes": {
           "HasteAmount": 2000,
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 50
         }
       },
       "Diamond": {
         "attributes": {
           "HasteAmount": 3000,
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 100
         }
       }
     },

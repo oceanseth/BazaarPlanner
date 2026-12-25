@@ -12,7 +12,7 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Shield (20 » 40 » 80 » 160)",
+    "Shield (30 » 60 » 120 » 240)",
     "When you use another item, Charge this 1 second"
   ],
   "enchants": {
@@ -36,24 +36,24 @@
         "attributes": {
           "CooldownMax": 5000,
           "Multicast": 1,
-          "ShieldApplyAmount": 20,
+          "ShieldApplyAmount": 30,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
       },
       "Silver": {
         "attributes": {
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 60
         }
       },
       "Gold": {
         "attributes": {
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 120
         }
       },
       "Diamond": {
         "attributes": {
-          "ShieldApplyAmount": 160
+          "ShieldApplyAmount": 240
         }
       }
     },

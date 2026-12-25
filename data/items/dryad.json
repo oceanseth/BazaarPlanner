@@ -18,16 +18,16 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 1 second(s)",
-    "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 1 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to this item's Heal",
     "Restorative": "This has double Heal",
     "Toxic": "Poison equal to 10% of this item's Heal",
     "Fiery": "Burn equal to 10% of this item's Heal",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
-    "Radiant": "This item is immune to Freeze, Slow and Destroy",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal Damage equal to this item's Heal",
     "Mossy": "Regen equal to 10% of this item's Heal"
   },
@@ -150,7 +150,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 1,
+          "SlowTargets": 2,
           "SlowAmount": 1000
         },
         "tags": [
@@ -174,7 +174,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 500
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"
@@ -202,7 +202,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 1,
+          "HasteTargets": 2,
           "HasteAmount": 1000
         },
         "tags": [

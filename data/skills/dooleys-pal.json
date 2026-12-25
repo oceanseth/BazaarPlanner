@@ -1,0 +1,29 @@
+{
+  "name": "Dooley's Pal",
+  "cardId": "2f43270c-1f5b-456c-aa86-5c186e6d3fea",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from Dooley",
+    "Items from Dooley cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

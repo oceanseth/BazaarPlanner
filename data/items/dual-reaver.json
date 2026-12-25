@@ -8,6 +8,7 @@
     "Weapon",
     "Damage",
     "HasteReference",
+    "SlowReference",
     "Crit",
     "CritReference",
     "DamageReference"
@@ -15,8 +16,8 @@
   "cooldown": "(7/5/3)",
   "ammo": null,
   "text": [
-    "Deal 25 Damage",
-    "When you Haste, this gains (5 » 10 » 15)% Crit Chance",
+    "Deal 50 Damage",
+    "When you Haste or Slow this, it gains (10 » 15 » 20)% Crit Chance",
     "This has +Damage equal to its Crit Chance"
   ],
   "enchants": {
@@ -41,20 +42,20 @@
         "attributes": {
           "CooldownMax": 7000,
           "Multicast": 2,
-          "DamageAmount": 25,
-          "Custom_0": 5
+          "DamageAmount": 50,
+          "Custom_0": 10
         }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 5000,
-          "Custom_0": 10
+          "Custom_0": 15
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 3000,
-          "Custom_0": 15
+          "Custom_0": 20
         }
       }
     },
@@ -77,6 +78,44 @@
           "Subject": {
             "type": "Section",
             "TargetSection": "SelfBoard"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          },
+          "Target": {
+            "type": "Self"
           }
         },
         "Action": {

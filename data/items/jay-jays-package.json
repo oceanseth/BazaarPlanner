@@ -1,7 +1,7 @@
 {
   "name": "Jay Jay's Package",
-  "cardId": "4ddb3806-a5ee-4cfd-985f-19f184580ade",
-  "tier": 0,
+  "cardId": "7b748cbf-1191-4672-8abc-cc55c7d1721b",
+  "tier": 1,
   "tags": [
     "Vanessa",
     "Pygmalien",
@@ -11,13 +11,13 @@
     "Stelle",
     "Jules",
     "TheDragons",
-    "Small",
+    "Large",
     "Package"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you sell this to Jay Jay, get an Enchanted small item and 1 XP"
+    "When you sell this to Jay Jay, get an Enchanted large item and 1 XP"
   ],
   "enchants": {
     "Deadly": "... and the item is guaranteed to be Deadly",
@@ -35,9 +35,6 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
-        "attributes": {}
-      },
       "Silver": {
         "attributes": {}
       },

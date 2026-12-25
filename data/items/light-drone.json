@@ -481,7 +481,10 @@
               "Value": 20,
               "Target": {
                 "type": "Section",
-                "TargetSection": "SelfHand"
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "CanCrit"
+                }
               }
             }
           }

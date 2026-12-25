@@ -1,110 +1,69 @@
 {
   "name": "Scramble Fighters",
   "cardId": "de35c728-b2e6-4cf8-82a2-2a1a41d782fe",
-  "tier": 1,
+  "tier": 3,
   "tags": [
     "Common",
     "Skill",
-    "Weapon",
+    "Vehicle",
+    "Drone",
     "Flying",
-    "DamageReference"
+    "Crit"
   ],
   "text": [
-    "The first time you use an item, (1 » 2 » 3) item(s) start Flying",
-    "Your Flying items have +(20 » 30 » 40) Damage"
+    "At the start of each fight, your Vehicles and Drones start Flying",
+    "Your Vehicles and Drones have +50% Crit Chance"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "FlyingTargets": 1,
-          "Custom_0": 20,
-          "Custom_1": 0
-        }
-      },
-      "Gold": {
-        "attributes": {
-          "FlyingTargets": 2,
-          "Custom_0": 30
-        }
-      },
       "Diamond": {
         "attributes": {
-          "FlyingTargets": 3,
-          "Custom_0": 40
+          "FlyingTargets": 10,
+          "Custom_0": 50
         }
+      },
+      "Legendary": {
+        "attributes": {}
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "ItemUsed",
-          "Subject": {
-            "type": "Section",
-            "TargetSection": "SelfHand",
-            "ExcludeSelf": true
-          }
+          "type": "FightStarted"
         },
         "Action": {
           "type": "FlyingStart",
           "Target": {
-            "type": "Random",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "Attribute",
-              "Attribute": "Flying",
-              "ComparisonOperator": "Equal",
-              "ComparisonValue": 0
-            }
-          }
-        },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Self",
-              "Conditions": {
-                "type": "Attribute",
-                "Attribute": "Custom_1",
-                "ComparisonOperator": "Equal",
-                "ComparisonValue": 0
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ]
-      },
-      "1": {
-        "Trigger": {
-          "type": "ItemUsed",
-          "Subject": {
             "type": "Section",
             "TargetSection": "SelfHand",
-            "ExcludeSelf": true
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Vehicle",
+                    "Drone"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
           }
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": 1,
-          "AttributeType": "Custom_1",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
-          },
-          "Target": {
-            "type": "Self"
-          }
-        },
-        "Priority": "Immediate"
+        }
       }
     },
     "auras": {
       "2": {
         "Action": {
           "type": "ModifyAttribute",
-          "AttributeType": "DamageAmount",
+          "AttributeType": "CritChance",
           "Operation": "Add",
           "Value": {
             "type": "CardAttribute",
@@ -122,15 +81,13 @@
                 {
                   "type": "Tag",
                   "Tags": [
-                    "Weapon"
+                    "Vehicle",
+                    "Drone"
                   ],
                   "Operator": "Any"
                 },
                 {
-                  "type": "Attribute",
-                  "Attribute": "Flying",
-                  "ComparisonOperator": "Equal",
-                  "ComparisonValue": 1
+                  "type": "CanCrit"
                 }
               ]
             }

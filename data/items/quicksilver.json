@@ -10,7 +10,7 @@
   "ammo": null,
   "text": [
     "Transform into a copy of another Small, non-Legendary item you have",
-    "When you buy this, get a Catalyst"
+    "When you buy or upgrade this, get a Catalyst"
   ],
   "enchants": {
     "Golden": "...and Enchant it with Golden if able",
@@ -48,7 +48,7 @@
           "type": "CardFired"
         },
         "Action": {
-          "type": "Transform",
+          "type": "MirrorTransform",
           "SpawnContext": {
             "type": "SpawnContextQuery",
             "Groups": [

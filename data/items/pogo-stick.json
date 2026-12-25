@@ -1,22 +1,21 @@
 {
   "name": "Pogo Stick",
   "cardId": "f206ba7b-5496-46fd-abe8-bca5cfebbf2d",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Stelle",
     "Medium",
-    "Vehicle",
     "Toy",
     "Flying",
     "FlyingReference",
     "Shield",
     "Charge"
   ],
-  "cooldown": "(4/3/2)",
+  "cooldown": "(3/2)",
   "ammo": null,
   "text": [
     "This starts or stops Flying",
-    "When this starts Flying, Shield (75 » 125 » 175)",
+    "When this starts Flying, Shield (100 » 150)",
     "When this stops Flying, Charge adjacent items 1 second"
   ],
   "enchants": {
@@ -36,25 +35,19 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "CooldownMax": 4000,
-          "Multicast": 1,
-          "ShieldApplyAmount": 75,
-          "ChargeAmount": 1000,
-          "ChargeTargets": 2
-        }
-      },
       "Gold": {
         "attributes": {
           "CooldownMax": 3000,
-          "ShieldApplyAmount": 125
+          "Multicast": 1,
+          "ShieldApplyAmount": 100,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 2
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 2000,
-          "ShieldApplyAmount": 175
+          "ShieldApplyAmount": 150
         }
       }
     },

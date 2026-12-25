@@ -8,6 +8,7 @@
     "Weapon",
     "Relic",
     "Damage",
+    "Lifesteal",
     "Quest"
   ],
   "cooldown": 7,
@@ -15,7 +16,8 @@
   "text": [
     "Deal 100 Damage",
     "At the start of each fight, Enchant a non-Enchanted item with Obsidian",
-    "This has +1 Multicast for each Obsidian-Enchanted item you have"
+    "This has +1 Multicast for each Obsidian-Enchanted item you have",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",

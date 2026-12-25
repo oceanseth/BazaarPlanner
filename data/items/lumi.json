@@ -6,12 +6,15 @@
     "TheDragons",
     "Small",
     "Friend",
-    "Charge"
+    "Charge",
+    "SpawnMusicNote",
+    "Quest"
   ],
   "cooldown": "(5/4/3)",
   "ammo": null,
   "text": [
-    "Charge adjacent Enchanted items 1 second"
+    "Charge adjacent Enchanted items 1 second",
+    "When you buy or upgrade this, get a random Note"
   ],
   "enchants": {
     "Golden": "This has double value",

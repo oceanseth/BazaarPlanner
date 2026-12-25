@@ -27,7 +27,7 @@
     "Toxic": "When you Freeze, Poison equal to this item's Regen",
     "Fiery": "When you Freeze, Burn equal to this item's Regen",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "When you Freeze, your items gain 10% Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When you Freeze, deal Damage equal to 5 times this item's Regen",
     "Mossy": "This has double Regen"
@@ -440,38 +440,21 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
+                  "type": "CanCrit"
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [

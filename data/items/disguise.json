@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "When you use an item from another Hero, Charge (1 » 2 » 3) item(s) from your Hero 1 second",
-    "When you buy this, get a Small or Medium item from another Hero"
+    "When you buy or upgrade this, get a Small or Medium item from another Hero"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -67,8 +67,19 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "PlayerHero",
-              "IsSameAsPlayerHero": true
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "PlayerHero",
+                  "IsSameAsPlayerHero": true
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         }

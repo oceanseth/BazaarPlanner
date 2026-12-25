@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "Charge adjacent items (1 » 1.5 » 2) second(s)",
-    "For each adjacent Flying item, this item's Cooldown is reduced by 2 seconds"
+    "This item's Cooldown is reduced by 2 seconds for each adjacent Flying item"
   ],
   "enchants": {
     "Golden": "This has double value",

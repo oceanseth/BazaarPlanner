@@ -24,15 +24,15 @@
     "Heavy": "Slow 3 items 3 second(s)",
     "Icy": "Freeze 3 items 1 second(s)",
     "Turbo": "Haste 3 items 3 second(s)",
-    "Shielded": "Shield equal to this item's Damage",
-    "Restorative": "Heal equal to this item's Damage",
-    "Toxic": "Poison equal to this item's Damage",
+    "Shielded": "Shield equal to 5 times this item's Burn",
+    "Restorative": "Heal equal to 5 times this item's Burn",
+    "Toxic": "Poison equal to this item's Burn",
     "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
-    "Mossy": "Regen equal to this item's Damage"
+    "Mossy": "Regen equal to this item's Burn"
   },
   "rules": {
     "tiers": {
@@ -250,13 +250,13 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "BurnApplyAmount",
                 "Target": {
                   "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 1,
+                  "Value": 5,
                   "ShouldRound": true
                 }
               },
@@ -297,13 +297,13 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "BurnApplyAmount",
                 "Target": {
                   "type": "Self"
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 1,
+                  "Value": 5,
                   "ShouldRound": true
                 }
               },
@@ -344,7 +344,7 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "BurnApplyAmount",
                 "Target": {
                   "type": "Self"
                 },
@@ -472,7 +472,7 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "DamageAmount",
+                "AttributeType": "BurnApplyAmount",
                 "Target": {
                   "type": "Self"
                 },

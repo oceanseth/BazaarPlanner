@@ -1,7 +1,7 @@
 {
   "name": "Jetbike",
   "cardId": "16b9413f-c28b-4c45-84a9-4c214cc681fd",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Large",
@@ -11,10 +11,10 @@
     "Flying",
     "FlyingReference"
   ],
-  "cooldown": "(7/6/5)",
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Deal (200 » 400 » 800) Damage",
+    "Deal (600 » 900) Damage",
     "When you use an adjacent item, it and this start Flying",
     "When you use another Flying item, Charge this 1 second"
   ],
@@ -35,26 +35,19 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
+          "DamageAmount": 600,
+          "CooldownMax": 5000,
           "Multicast": 1,
-          "DamageAmount": 200,
           "FlyingTargets": 2,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
       },
-      "Gold": {
-        "attributes": {
-          "DamageAmount": 400,
-          "CooldownMax": 6000
-        }
-      },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 800,
-          "CooldownMax": 5000
+          "DamageAmount": 900
         }
       }
     },

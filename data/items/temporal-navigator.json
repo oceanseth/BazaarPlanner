@@ -27,7 +27,7 @@
     "Toxic": "Poison 1 Poison for each Relic you have",
     "Fiery": "Burn 1 Burn for each Relic you have",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Relics gain 10% Crit Chance",
+    "Deadly": "Your Relics have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal 10 Damage for each Relic you have",
     "Mossy": "Regen 1 Regen for each Relic you have"
@@ -439,20 +439,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -472,8 +465,7 @@
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [

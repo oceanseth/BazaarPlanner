@@ -18,7 +18,7 @@
   "text": [
     "Heated: Burn equal to 10% of your Shield",
     "At the start of each day, get a Gingerbread Man",
-    "When you use a Food or Tool, Shield (40 » 80 » 120)"
+    "When you use a Food or Tool, Shield (30 » 60 » 120)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -41,13 +41,13 @@
         "attributes": {
           "CooldownMax": 6000,
           "Multicast": 1,
-          "ShieldApplyAmount": 40,
+          "ShieldApplyAmount": 30,
           "BurnApplyAmount": 0
         }
       },
       "Gold": {
         "attributes": {
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 60
         }
       },
       "Diamond": {

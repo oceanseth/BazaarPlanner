@@ -18,9 +18,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
+    "Heavy": "When your items start Flying, Slow an item 1 second(s)",
+    "Icy": "When your items start Flying, Freeze an item 0.5 second(s)",
+    "Turbo": "When your items start Flying, Haste an item 1 second(s)",
     "Shielded": "When your items start Flying, Shield equal to 5 times this item's Burn",
     "Restorative": "When your items start Flying, Heal equal to 5 times this item's Burn",
     "Toxic": "When your items start Flying, Poison equal to this item's Burn",
@@ -115,7 +115,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Slow",
@@ -133,7 +137,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -144,7 +148,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Freeze",
@@ -157,7 +165,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -167,7 +175,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "Haste",
@@ -185,7 +197,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 1,
           "HasteAmount": 1000
         },
         "tags": [

@@ -16,7 +16,7 @@
   "text": [
     "Heal (80 » 160)",
     "Poison (8 » 12)",
-    "For each adjacent Aquatic, Friend or Relic item, this item's cooldown is reduced by 1 second"
+    "This item's cooldown is reduced by 1 second for each adjacent Aquatic, Friend or Relic item"
   ],
   "enchants": {
     "Golden": "This has double value",

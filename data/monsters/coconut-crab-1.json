@@ -1,0 +1,35 @@
+{
+  "id": "d88148bb-9875-4561-851c-25f01b1053ac",
+  "name": "Coconut Crab 1",
+  "day": 2,
+  "health": 200,
+  "skills": [
+    {
+      "name": "Hard Shell",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Citrus",
+      "tier": 2
+    },
+    {
+      "name": "Coconut",
+      "tier": 2
+    },
+    {
+      "name": "Crusher Claw",
+      "tier": 1
+    },
+    {
+      "name": "Sea Shell",
+      "tier": 1
+    },
+    {
+      "name": "Coconut",
+      "tier": 2
+    }
+  ],
+  "dayEstimated": true
+}

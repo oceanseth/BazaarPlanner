@@ -10,7 +10,7 @@
     "RageReference"
   ],
   "text": [
-    "When you become Enraged, your items gain (10 » 20 » 40 » 80) Damage for the fight"
+    "When you become Enraged, your items gain (10 » 20 » 40 » 80) Damage"
   ],
   "rules": {
     "tiers": {

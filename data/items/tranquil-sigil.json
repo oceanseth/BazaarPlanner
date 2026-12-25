@@ -20,15 +20,15 @@
     "Heavy": "When you Enrage, Slow 2 items 4 second(s)",
     "Icy": "When you Enrage, Freeze 2 items 2 second(s)",
     "Turbo": "When you Enrage, Haste 2 items 4 second(s)",
-    "Shielded": "When you Enrage, your items gain Shield equal to this item's Heal",
+    "Shielded": "When you Enrage, your items gain (50 » 100 » 150) Shield",
     "Restorative": "This has double Heal gain",
-    "Toxic": "When you Enrage, your items gain Poison equal to 20% of this item's Heal",
-    "Fiery": "When you Enrage, your items gain Burn equal to 20% of this item's Heal",
+    "Toxic": "When you Enrage, your items gain (10 » 20 » 30) Poison",
+    "Fiery": "When you Enrage, your items gain (10 » 20 » 30) Burn",
     "Deadly": "Your Heal items have +40% Crit Chance",
     "Shiny": "This has double Rage gain",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you Enrage, your items gain Damage equal to this item's Heal",
-    "Mossy": "When you Enrage, your items gain Regen equal to 20% of this item's Heal"
+    "Obsidian": "When you Enrage, your items gain (50 » 100 » 150) Damage",
+    "Mossy": "When you Enrage, your items gain (10 » 20 » 30) Regen"
   },
   "rules": {
     "tiers": {
@@ -234,7 +234,7 @@
               "type": "ModifyAttribute",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "HealAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
                 },
@@ -294,7 +294,7 @@
               "type": "ModifyAttribute",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "HealAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
                 },
@@ -335,7 +335,7 @@
               "type": "ModifyAttribute",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "HealAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
                 },
@@ -468,7 +468,7 @@
               "type": "ModifyAttribute",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "HealAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
                 },
@@ -492,7 +492,6 @@
           }
         },
         "tags": [
-          "Weapon",
           "DamageReference"
         ]
       },
@@ -510,7 +509,7 @@
               "type": "ModifyAttribute",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "HealAmount",
+                "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
                 },

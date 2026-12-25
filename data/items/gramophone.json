@@ -22,7 +22,7 @@
     "Toxic": "When you use the item to the left, Poison 2",
     "Fiery": "When you use the item to the left, Burn 2",
     "Shiny": "This has double Cooldown reduction",
-    "Deadly": "The item to the left has +50% Crit Chance",
+    "Deadly": "The item to the left has +40% Crit Chance",
     "Radiant": "The item to the left is affected by Freeze and Slow for half as long",
     "Obsidian": "When you use the item to the left, deal 20 Damage",
     "Mossy": "When you use the item to the left, Regen 2"
@@ -311,7 +311,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 40,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

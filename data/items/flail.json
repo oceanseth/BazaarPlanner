@@ -8,7 +8,7 @@
     "Weapon",
     "Damage"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Deal (15 » 30 » 60 » 120) Damage"
@@ -33,7 +33,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 3,
           "DamageAmount": 15
         }

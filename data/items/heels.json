@@ -15,14 +15,14 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "Adjacent items have +(10 » 20)% Crit Chance",
+    "Adjacent items have +(20 » 40)% Crit Chance",
     "Adjacent items have +Damage, Heal, and Shield equal to half their Crit Chance"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When you Crit with an adjacent item, Slow 2 item(s) 1 second(s)",
-    "Icy": "When you Crit with an adjacent item, Freeze 2 item(s) 0.5 second(s)",
-    "Turbo": "When you Crit with an adjacent item, Haste 2 item(s) 1 second(s)",
+    "Heavy": "When you Crit with an adjacent item, Slow an item 1 second(s)",
+    "Icy": "When you Crit with an adjacent item, Freeze an item 0.5 second(s)",
+    "Turbo": "When you Crit with an adjacent item, Haste an item 1 second(s)",
     "Shielded": "When you Crit with an adjacent item, Shield 40",
     "Restorative": "When you Crit with an adjacent item, Heal 40",
     "Toxic": "When you Crit with an adjacent item, Poison 4",
@@ -37,12 +37,12 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "Custom_0": 10
+          "Custom_0": 20
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 20
+          "Custom_0": 40
         }
       }
     },
@@ -425,7 +425,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -453,7 +453,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 500
         },
         "tags": [
@@ -487,7 +487,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 1,
           "HasteAmount": 1000
         },
         "tags": [

@@ -11,7 +11,7 @@
     "DamageReference",
     "TempoReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Deal 20 Damage",
@@ -19,9 +19,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 2 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -36,7 +36,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "DamageAmount": 20,
           "Custom_0": 10
@@ -206,7 +206,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -258,7 +258,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

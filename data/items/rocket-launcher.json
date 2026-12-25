@@ -6,14 +6,16 @@
     "Dooley",
     "Medium",
     "Weapon",
+    "Tech",
     "Burn",
-    "Damage"
+    "Damage",
+    "DamageReference"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Deal (8 » 16 » 32 » 64) Damage",
-    "Burn (2 » 4 » 6 » 8)"
+    "Burn equal to 10% of this item's Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -35,28 +37,25 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 3,
           "DamageAmount": 8,
-          "BurnApplyAmount": 2
+          "BurnApplyAmount": 0
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 16,
-          "BurnApplyAmount": 4
+          "DamageAmount": 16
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 32,
-          "BurnApplyAmount": 6
+          "DamageAmount": 32
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 64,
-          "BurnApplyAmount": 8
+          "DamageAmount": 64
         }
       }
     },
@@ -82,6 +81,31 @@
           "Target": {
             "type": "PlayerRelative",
             "TargetMode": "Opponent"
+          }
+        }
+      }
+    },
+    "auras": {
+      "2": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "DamageAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
           }
         }
       }

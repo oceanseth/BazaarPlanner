@@ -17,7 +17,7 @@
   "ammo": null,
   "text": [
     "An item starts Flying",
-    "Deal 15 Damage",
+    "Deal (15 » 30 » 45 » 60) Damage",
     "When you use a Flying item, this gains (20 » 30 » 40 » 50)% Crit Chance"
   ],
   "enchants": {
@@ -44,50 +44,25 @@
           "DamageAmount": 15,
           "Custom_0": 20,
           "FlyingTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Silver": {
         "attributes": {
+          "DamageAmount": 30,
           "Custom_0": 30
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
+          "DamageAmount": 45,
           "Custom_0": 40
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
+          "DamageAmount": 60,
           "Custom_0": 50
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

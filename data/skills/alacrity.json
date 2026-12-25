@@ -15,7 +15,7 @@
     "CritReference"
   ],
   "text": [
-    "The first (5 » 10) times you Crit each fight, Charge an item 1 second(s)"
+    "Every (4 » 3) times you Crit, Charge an item 1 second"
   ],
   "rules": {
     "tiers": {
@@ -24,24 +24,26 @@
           "ChargeAmount": 1000,
           "ChargeTargets": 1,
           "Custom_0": 0,
-          "Custom_1": 5,
-          "Custom_2": 5,
+          "Custom_1": 4,
+          "Custom_2": 4,
           "Custom_3": 0
         },
         "abilities": [
+          "1",
           "0",
-          "1"
+          "2"
         ],
         "auras": []
       },
       "Diamond": {
         "attributes": {
-          "Custom_1": 10,
-          "Custom_2": 10
+          "Custom_1": 3,
+          "Custom_2": 3
         },
         "abilities": [
+          "1",
           "0",
-          "1"
+          "2"
         ],
         "auras": []
       }
@@ -76,7 +78,7 @@
               "Conditions": {
                 "type": "Attribute",
                 "Attribute": "Custom_0",
-                "ComparisonOperator": "LessThan",
+                "ComparisonOperator": "GreaterThanOrEqual",
                 "ComparisonValue": {
                   "type": "CardAttribute",
                   "AttributeType": "Custom_1",
@@ -112,6 +114,62 @@
             "type": "Self"
           }
         },
+        "Priority": "Immediate"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardCritted",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
         "Priority": "Immediate"
       }
     },

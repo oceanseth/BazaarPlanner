@@ -11,7 +11,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you use the Weapon to the left, deal (10 » 20 » 40 » 80) Damage"
+    "When you use the Weapon to the left, deal (15 » 30 » 60 » 120) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -24,7 +24,7 @@
     "Fiery": "When you use the Weapon to the left, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Damage",
     "Obsidian": "This has double Damage",
-    "Deadly": "The Weapon to the left has +50% Crit Chance",
+    "Deadly": "The Weapon to the left has +30% Crit Chance",
     "Radiant": "The Weapon to the left is affected by Freeze and Slow for half as long",
     "Mossy": "When you use the Weapon to the left, Regen equal to 10% of this item's Damage"
   },
@@ -32,22 +32,22 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "DamageAmount": 10
+          "DamageAmount": 15
         }
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 30
         }
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 60
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 80
+          "DamageAmount": 120
         }
       }
     },
@@ -487,7 +487,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

@@ -19,20 +19,32 @@
   ],
   "items": [
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     },
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     },
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     },
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     },
     {
       "name": "Octopus",
@@ -42,20 +54,32 @@
       }
     },
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     },
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     },
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     },
     {
-      "name": "Tiny Cutlass",
-      "tier": 2
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
     }
   ]
 }

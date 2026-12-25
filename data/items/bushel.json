@@ -13,7 +13,7 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Heal (20 » 40 » 80 » 160)",
+    "Heal (30 » 60 » 120 » 240)",
     "When you use an adjacent item, gain (10 » 20 » 40 » 80) Max Health",
     "When you Shield, Charge this 1 second"
   ],
@@ -40,59 +40,27 @@
           "Multicast": 1,
           "ChargeAmount": 1000,
           "ChargeTargets": 1,
-          "HealAmount": 20,
+          "HealAmount": 30,
           "Custom_0": 10
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       },
       "Silver": {
         "attributes": {
-          "HealAmount": 40,
+          "HealAmount": 60,
           "Custom_0": 20
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       },
       "Gold": {
         "attributes": {
-          "HealAmount": 80,
+          "HealAmount": 120,
           "Custom_0": 40
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
-          "HealAmount": 160,
+          "HealAmount": 240,
           "Custom_0": 80
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       }
     },
     "abilities": {

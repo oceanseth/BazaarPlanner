@@ -14,7 +14,7 @@
   "text": [
     "Regen 3",
     "This has +(1 » 2 » 3 » 4) Regen for each Reagent you have transformed this run",
-    "When you buy this, get a Catalyst"
+    "When you buy or upgrade this, get a Catalyst"
   ],
   "enchants": {
     "Golden": "This has double value",

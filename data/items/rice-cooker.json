@@ -12,7 +12,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Haste your Heated items (1 » 2 » 3 » 4) second(s)"
+    "Haste your other Heated items (1 » 2 » 3 » 4) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -24,9 +24,9 @@
     "Toxic": "Poison 7",
     "Fiery": "Burn 7",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Heated items have +30% Crit Chance",
+    "Deadly": "Your Heated items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 16 Damage",
+    "Obsidian": "Deal 75 Damage",
     "Mossy": "Regen 7"
   },
   "rules": {
@@ -65,6 +65,7 @@
           "Target": {
             "type": "Section",
             "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
             "Conditions": {
               "type": "And",
               "Conditions": [
@@ -285,7 +286,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 30,
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -334,7 +335,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 16
+          "DamageAmount": 75
         },
         "tags": [
           "Weapon",

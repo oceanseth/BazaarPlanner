@@ -8,10 +8,10 @@
     "Toy",
     "Charge"
   ],
-  "cooldown": 8,
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Charge adjacent Small items (1 » 2 » 3 » 4) second(s)",
+    "Charge adjacent Small items (1.5 » 2 » 2.5 » 3) second(s)",
     "When you win a fight, get a Piggle",
     "At the start of each day, upgrade a Piggle"
   ],
@@ -34,9 +34,9 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 8000,
+          "CooldownMax": 6000,
           "Multicast": 1,
-          "ChargeAmount": 1000,
+          "ChargeAmount": 1500,
           "ChargeTargets": 2,
           "UpgradeTargets": 1
         }
@@ -48,12 +48,12 @@
       },
       "Gold": {
         "attributes": {
-          "ChargeAmount": 3000
+          "ChargeAmount": 2500
         }
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 4000
+          "ChargeAmount": 3000
         }
       }
     },

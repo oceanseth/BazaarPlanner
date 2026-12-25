@@ -422,7 +422,23 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Type",
+                      "CardType": "Item"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
               }
             }
           }
@@ -436,7 +452,14 @@
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
               }
             },
             "Action": {

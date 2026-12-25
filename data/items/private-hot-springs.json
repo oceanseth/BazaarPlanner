@@ -15,13 +15,13 @@
     "HealthReference",
     "RegenReference"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Burn (6 » 12 » 24)",
     "Regen equal to this item's Burn",
-    "The first time you fall below half Health, Freeze ALL other items 3 seconds",
-    "When you Freeze, Charge this (1 » 2 » 3) second(s)"
+    "The first time you fall below half Health, Freeze ALL other items 2 seconds",
+    "When you Freeze, Charge this 2 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -42,14 +42,14 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 5000,
           "BurnApplyAmount": 6,
           "RegenApplyAmount": 0,
-          "FreezeAmount": 3000,
+          "FreezeAmount": 2000,
           "FreezeTargets": 20,
           "Custom_0": 20,
           "Custom_1": 0,
-          "ChargeAmount": 1000,
+          "ChargeAmount": 2000,
           "ChargeTargets": 1
         },
         "abilities": [
@@ -65,7 +65,6 @@
       },
       "Gold": {
         "attributes": {
-          "ChargeAmount": 2000,
           "BurnApplyAmount": 12,
           "Custom_0": 40
         },
@@ -82,7 +81,6 @@
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 3000,
           "BurnApplyAmount": 24,
           "Custom_0": 60
         },

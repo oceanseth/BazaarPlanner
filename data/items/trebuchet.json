@@ -8,13 +8,14 @@
     "Weapon",
     "Burn",
     "Damage",
-    "HasteReference"
+    "HasteReference",
+    "DamageReference"
   ],
   "cooldown": 10,
   "ammo": null,
   "text": [
     "Deal (75 » 150 » 300) Damage",
-    "Burn (8 » 16 » 24)",
+    "Burn equal to 10% of this item's Damage",
     "When you use another Weapon or Haste, Charge this 2 second(s)"
   ],
   "enchants": {
@@ -38,7 +39,7 @@
         "attributes": {
           "CooldownMax": 10000,
           "Multicast": 1,
-          "BurnApplyAmount": 8,
+          "BurnApplyAmount": 0,
           "DamageAmount": 75,
           "ChargeAmount": 2000,
           "ChargeTargets": 1
@@ -46,13 +47,11 @@
       },
       "Gold": {
         "attributes": {
-          "BurnApplyAmount": 16,
           "DamageAmount": 150
         }
       },
       "Diamond": {
         "attributes": {
-          "BurnApplyAmount": 24,
           "DamageAmount": 300
         }
       }
@@ -117,6 +116,31 @@
           }
         },
         "Priority": "Low"
+      }
+    },
+    "auras": {
+      "3": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "DamageAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

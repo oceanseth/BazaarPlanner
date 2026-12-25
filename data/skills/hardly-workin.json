@@ -5,39 +5,47 @@
   "tags": [
     "Mak",
     "Jules",
+    "Pygmalien",
+    "TheDragons",
+    "Karnok",
+    "Dooley",
+    "Vanessa",
+    "Stelle",
     "Skill",
+    "Tool",
     "SlowReference",
-    "RegenReference",
     "Charge"
   ],
   "text": [
-    "The first (4 » 8) times you Slow each fight, Charge a Regen item 1 second(s)"
+    "Every (5 » 4) times you Slow, Charge a Tool 1 second(s)"
   ],
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
           "Custom_0": 0,
-          "Custom_1": 4,
-          "Custom_2": 4,
+          "Custom_1": 5,
+          "Custom_2": 5,
           "Custom_3": 0,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         },
         "abilities": [
+          "1",
           "0",
-          "1"
+          "2"
         ],
         "auras": []
       },
       "Diamond": {
         "attributes": {
-          "Custom_1": 8,
-          "Custom_2": 8
+          "Custom_1": 4,
+          "Custom_2": 4
         },
         "abilities": [
+          "1",
           "0",
-          "1"
+          "2"
         ],
         "auras": []
       }
@@ -60,9 +68,9 @@
               "type": "And",
               "Conditions": [
                 {
-                  "type": "HiddenTag",
+                  "type": "Tag",
                   "Tags": [
-                    "Regen"
+                    "Tool"
                   ],
                   "Operator": "Any"
                 },
@@ -84,7 +92,7 @@
               "Conditions": {
                 "type": "Attribute",
                 "Attribute": "Custom_0",
-                "ComparisonOperator": "LessThan",
+                "ComparisonOperator": "GreaterThanOrEqual",
                 "ComparisonValue": {
                   "type": "CardAttribute",
                   "AttributeType": "Custom_1",
@@ -120,7 +128,64 @@
           "Target": {
             "type": "Self"
           }
-        }
+        },
+        "Priority": "Immediate"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
       }
     },
     "auras": {

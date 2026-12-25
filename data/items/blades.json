@@ -12,11 +12,11 @@
     "HasteReference",
     "TempoReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "1 Tempo : Haste 2 item(s) (1 » 2) second(s)",
-    "When you Haste, deal (25 » 50) Damage"
+    "When you Haste, deal (30 » 60) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -28,7 +28,7 @@
     "Toxic": "When you Haste, Poison equal to 10% of this item's Damage",
     "Fiery": "When you Haste, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Haste targets",
-    "Deadly": "When you Haste, your items gain 5% Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "When you Haste, Regen equal to 10% of this item's Damage"
@@ -37,17 +37,17 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "HasteAmount": 1000,
           "HasteTargets": 2,
           "TempoCost": 1,
-          "DamageAmount": 25
+          "DamageAmount": 30
         }
       },
       "Diamond": {
         "attributes": {
           "HasteAmount": 2000,
-          "DamageAmount": 50
+          "DamageAmount": 60
         }
       }
     },
@@ -417,24 +417,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardPerformedHaste",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 5,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -447,8 +436,7 @@
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [

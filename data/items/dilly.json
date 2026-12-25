@@ -18,7 +18,7 @@
   "text": [
     "Deal (20 » 40 » 80) Damage",
     "Poison equal to half of this item's Damage",
-    "The first time your enemy reaches 60 Poison, destroy a small item"
+    "The first time an enemy reaches 60 Poison, destroy a small item"
   ],
   "enchants": {
     "Golden": "This has double value",

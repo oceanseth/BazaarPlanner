@@ -14,11 +14,11 @@
     "PoisonReference",
     "Damage"
   ],
-  "cooldown": "(10/8/6)",
+  "cooldown": "(9/8/7)",
   "ammo": null,
   "text": [
     "Deal 70 Damage",
-    "When you Haste, Slow, Freeze, Poison, or Burn, Charge this 2 second(s)"
+    "When you Haste, Slow, Freeze, Poison, or Burn, Charge this 1 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -39,10 +39,10 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 10000,
+          "CooldownMax": 9000,
           "Multicast": 1,
           "DamageAmount": 70,
-          "ChargeAmount": 2000,
+          "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
       },
@@ -53,7 +53,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000
+          "CooldownMax": 7000
         }
       }
     },
@@ -72,44 +72,75 @@
       },
       "1": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedHaste",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedBurn",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedPoison",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            }
-          ]
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "4": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "Charge",

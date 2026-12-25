@@ -15,7 +15,7 @@
   "cooldown": 6,
   "ammo": null,
   "text": [
-    "Deal 10 Damage",
+    "Deal (80 » 160) Damage",
     "When you use another Friend, this gains (40 » 80) Damage",
     "Your other Friends' Cooldowns are reduced by (15 » 25)%"
   ],
@@ -40,7 +40,7 @@
         "attributes": {
           "CooldownMax": 6000,
           "Multicast": 1,
-          "DamageAmount": 10,
+          "DamageAmount": 80,
           "Custom_0": 40,
           "Custom_1": 15
         },
@@ -54,6 +54,7 @@
       },
       "Diamond": {
         "attributes": {
+          "DamageAmount": 160,
           "Custom_0": 80,
           "Custom_1": 25
         },

@@ -13,22 +13,22 @@
   "ammo": 3,
   "text": [
     "Slow (1 » 2 » 3) item(s) 2 second(s)",
-    "This has +1 Multicast if your enemy has a Friend"
+    "This has +1 Multicast if an enemy has a Friend"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "This Slows for twice as long",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 60",
-    "Restorative": "Heal 60",
-    "Toxic": "Poison 6",
-    "Fiery": "Burn 6",
+    "Shielded": "Shield 10",
+    "Restorative": "Heal 10",
+    "Toxic": "Poison 1",
+    "Fiery": "Burn 1",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 60 Damage",
-    "Mossy": "Regen 6"
+    "Obsidian": "Deal 10 Damage",
+    "Mossy": "Regen 1"
   },
   "rules": {
     "tiers": {
@@ -208,7 +208,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 60
+          "ShieldApplyAmount": 10
         },
         "tags": [
           "Shield"
@@ -230,7 +230,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 60
+          "HealAmount": 10
         },
         "tags": [
           "Heal"
@@ -252,7 +252,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 6
+          "PoisonApplyAmount": 1
         },
         "tags": [
           "Poison"
@@ -274,7 +274,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 6
+          "BurnApplyAmount": 1
         },
         "tags": [
           "Burn"
@@ -346,7 +346,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 60
+          "DamageAmount": 10
         },
         "tags": [
           "Weapon",
@@ -373,7 +373,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 6
+          "RegenApplyAmount": 1
         },
         "tags": [
           "Regen"

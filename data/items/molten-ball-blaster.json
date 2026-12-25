@@ -19,9 +19,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
+    "Heavy": "Slow an item 1 second(s)",
+    "Icy": "Freeze an item 0.5 second(s)",
+    "Turbo": "Haste an item 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to this item's Burn",
@@ -163,7 +163,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -187,7 +187,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -215,7 +215,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 1,
           "HasteAmount": 1000
         },
         "tags": [

@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "Shield (10 » 20 » 40 » 80)",
-    "The first time you would be defeated, Heal (200 » 400 » 800 » 1600)"
+    "The first time you would be defeated, Heal (250 » 500 » 1000 » 2000)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -37,7 +37,7 @@
           "CooldownMax": 7000,
           "Multicast": 1,
           "ShieldApplyAmount": 10,
-          "HealAmount": 200,
+          "HealAmount": 250,
           "Custom_0": 0
         },
         "abilities": [
@@ -50,7 +50,7 @@
       "Silver": {
         "attributes": {
           "ShieldApplyAmount": 20,
-          "HealAmount": 400
+          "HealAmount": 500
         },
         "abilities": [
           "0",
@@ -62,7 +62,7 @@
       "Gold": {
         "attributes": {
           "ShieldApplyAmount": 40,
-          "HealAmount": 800
+          "HealAmount": 1000
         },
         "abilities": [
           "0",
@@ -74,7 +74,7 @@
       "Diamond": {
         "attributes": {
           "ShieldApplyAmount": 80,
-          "HealAmount": 1600
+          "HealAmount": 2000
         },
         "abilities": [
           "0",

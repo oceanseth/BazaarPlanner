@@ -46,43 +46,19 @@
           "ChargeTargets": 1,
           "SlowAmount": 2000,
           "SlowTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "BurnApplyAmount": 20,
           "ShieldApplyAmount": 100
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "BurnApplyAmount": 30,
           "ShieldApplyAmount": 200
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

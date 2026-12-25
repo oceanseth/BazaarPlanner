@@ -25,7 +25,7 @@
     "Restorative": "When you Enrage, Heal 100",
     "Toxic": "When you Enrage, Poison 10",
     "Fiery": "When you Enrage, Burn 10",
-    "Deadly": "When you Enrage, your items gain 20% Crit Chance",
+    "Deadly": "Adjacent Weapons have +30% Crit Chance",
     "Shiny": "This has double damage gain",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "This has double damage gain",
@@ -338,38 +338,34 @@
         ]
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "PlayerEnraged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 20,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 30,
               "Target": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
                 "Conditions": {
                   "type": "And",
                   "Conditions": [
                     {
                       "type": "CanCrit"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
                     }
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [

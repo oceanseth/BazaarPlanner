@@ -12,7 +12,8 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "The item to the left is Hasted for (1 » 2 » 3 » 4) second(s) and starts Flying"
+    "Haste the item to the left (1 » 2 » 3 » 4) second(s)",
+    "The item to the left starts Flying"
   ],
   "enchants": {
     "Golden": "This has double value",

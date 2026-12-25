@@ -14,8 +14,8 @@
   "cooldown": 3,
   "ammo": null,
   "text": [
-    "Shield equal to (2 » 4 » 6 » 8) times your Income",
-    "When you buy this, gain (1 » 2 » 3 » 4) Income"
+    "Shield (20 » 40 » 80 » 160)",
+    "When you buy or upgrade this, gain (1 » 2 » 3 » 4) Income"
   ],
   "enchants": {
     "Heavy": "Slow 2 items 1 second(s)",
@@ -38,57 +38,27 @@
         "attributes": {
           "CooldownMax": 3000,
           "Multicast": 1,
-          "ShieldApplyAmount": 0,
-          "Custom_0": 1,
-          "Custom_1": 2,
-          "Custom_2": 0
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "2"
-        ]
+          "ShieldApplyAmount": 20,
+          "Custom_0": 1
+        }
       },
       "Silver": {
         "attributes": {
           "Custom_0": 2,
-          "Custom_1": 4
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "3"
-        ]
+          "ShieldApplyAmount": 40
+        }
       },
       "Gold": {
         "attributes": {
           "Custom_0": 3,
-          "Custom_1": 6
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "4"
-        ]
+          "ShieldApplyAmount": 80
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 4,
-          "Custom_1": 8
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "5"
-        ]
+          "ShieldApplyAmount": 160
+        }
       }
     },
     "abilities": {
@@ -101,121 +71,6 @@
           "Target": {
             "type": "PlayerRelative",
             "TargetMode": "Self"
-          }
-        }
-      }
-    },
-    "auras": {
-      "2": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "ShieldApplyAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Income",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 2,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "3": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "ShieldApplyAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Income",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 4,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "4": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "ShieldApplyAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Income",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 6,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "5": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "ShieldApplyAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Income",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 8,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "9": {
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "Custom_2",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_1",
-            "Target": {
-              "type": "Self"
-            }
-          },
-          "Target": {
-            "type": "Self"
           }
         }
       }

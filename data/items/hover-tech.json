@@ -27,7 +27,7 @@
     "Restorative": "When you Crit with a Flying item, Heal 40",
     "Toxic": "When you Crit with a Flying item, Poison 4",
     "Fiery": "When you Crit with a Flying item, Burn 4",
-    "Deadly": "This has double Crit Chance bonus",
+    "Deadly": "Your Flying items have +40% Crit Chance",
     "Shiny": "All your items start Flying instead",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you Crit with a Flying item, deal 40 Damage",
@@ -419,18 +419,35 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Custom_0",
-              "Operation": "Multiply",
-              "Value": 2,
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 40,
               "Target": {
-                "type": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  ]
+                }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Shiny": {
         "abilities": {

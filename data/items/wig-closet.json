@@ -11,7 +11,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "When you buy this, this gains 3 random Types",
+    "When you buy or upgrade this, this gains 3 random Types",
     "Charge your other Enchanted items or items from other heroes (1 » 2) second(s)"
   ],
   "enchants": {

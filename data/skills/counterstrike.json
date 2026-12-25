@@ -9,7 +9,7 @@
     "Charge"
   ],
   "text": [
-    "The first time an enemy uses a Weapon, Charge your items (1 » 2) second(s)"
+    "The first time an enemy uses a Weapon, Charge your Weapons (1 » 2) second(s)"
   ],
   "rules": {
     "tiers": {
@@ -48,10 +48,22 @@
             "type": "Section",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Attribute",
-              "Attribute": "CooldownMax",
-              "ComparisonOperator": "GreaterThan",
-              "ComparisonValue": 0
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },

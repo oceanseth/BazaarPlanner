@@ -14,7 +14,7 @@
   "ammo": 1,
   "text": [
     "Deal (100 » 200 » 400) Damage",
-    "When you Burn, Reload this and it gains (20 » 40 » 80) Damage"
+    "When you Burn, Reload this and it gains (25 » 50 » 100) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -41,19 +41,19 @@
           "DamageAmount": 100,
           "ReloadAmount": 1,
           "ReloadTargets": 1,
-          "Custom_0": 20
+          "Custom_0": 25
         }
       },
       "Gold": {
         "attributes": {
           "DamageAmount": 200,
-          "Custom_0": 40
+          "Custom_0": 50
         }
       },
       "Diamond": {
         "attributes": {
           "DamageAmount": 400,
-          "Custom_0": 80
+          "Custom_0": 100
         }
       }
     },
@@ -75,7 +75,7 @@
           "type": "CardPerformedBurn",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand"
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {
@@ -91,7 +91,7 @@
           "type": "CardPerformedBurn",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand"
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {

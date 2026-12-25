@@ -42,29 +42,13 @@
           "DamageAmount": 30,
           "Custom_0": 10,
           "DisableTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "DamageAmount": 45,
           "Custom_0": 20
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       }
     },
     "abilities": {

@@ -16,7 +16,7 @@
   "ammo": null,
   "text": [
     "Deal (40 » 80 » 160) Damage",
-    "This and items to the right have +(30 » 45 » 60)% Crit Chance",
+    "This and items to the right have +(30 » 40 » 50)% Crit Chance",
     "When you Crit or use any item to the left, Charge this 1 second(s)"
   ],
   "enchants": {
@@ -50,14 +50,14 @@
         "attributes": {
           "CooldownMax": 6000,
           "DamageAmount": 80,
-          "Custom_0": 45
+          "Custom_0": 40
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 5000,
           "DamageAmount": 160,
-          "Custom_0": 60
+          "Custom_0": 50
         }
       }
     },

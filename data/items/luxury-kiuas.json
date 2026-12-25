@@ -1,7 +1,7 @@
 {
   "name": "Luxury Kiuas",
   "cardId": "25035a36-1105-4ef9-81b0-c5bb6926415b",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Pygmalien",
     "Medium",
@@ -14,7 +14,7 @@
   "ammo": null,
   "text": [
     "Burn equal to this item's value",
-    "When you sell a Property, this item permanently gains (3 » 6 » 9 » 12) value"
+    "When you sell a Property or Diamond item, this item permanently gains (6 » 9 » 12) value"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -33,16 +33,11 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
+      "Silver": {
         "attributes": {
           "CooldownMax": 8000,
           "Multicast": 1,
           "BurnApplyAmount": 0,
-          "Custom_0": 3
-        }
-      },
-      "Silver": {
-        "attributes": {
           "Custom_0": 6
         }
       },

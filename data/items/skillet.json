@@ -13,7 +13,7 @@
   "ammo": null,
   "text": [
     "Burn (3 » 6 » 9 » 12)",
-    "For each adjacent Food, this has +1 Multicast"
+    "This has +1 Multicast for each adjacent Food"
   ],
   "enchants": {
     "Golden": "This has double value",

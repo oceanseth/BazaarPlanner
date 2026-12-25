@@ -1,7 +1,7 @@
 {
   "name": "Schematics",
   "cardId": "f4827638-60ff-4101-a52f-037c04791ee5",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Dooley",
     "Medium",
@@ -30,6 +30,9 @@
   },
   "rules": {
     "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
       "Silver": {
         "attributes": {}
       },

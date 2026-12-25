@@ -20,15 +20,15 @@
     "Heavy": "Slow an item 3 second(s)",
     "Icy": "This Freezes for twice as long",
     "Turbo": "Haste an item 3 second(s)",
-    "Shielded": "Shield 110",
-    "Restorative": "Heal 110",
-    "Toxic": "Poison 11",
-    "Fiery": "Burn 11",
+    "Shielded": "Shield 80",
+    "Restorative": "Heal 80",
+    "Toxic": "Poison 8",
+    "Fiery": "Burn 8",
     "Deadly": "Your items have +20% Crit Chance",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 110 Damage",
-    "Mossy": "Regen 11"
+    "Obsidian": "Deal 80 Damage",
+    "Mossy": "Regen 8"
   },
   "rules": {
     "tiers": {
@@ -197,7 +197,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 110
+          "ShieldApplyAmount": 80
         },
         "tags": [
           "Shield"
@@ -219,7 +219,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 110
+          "HealAmount": 80
         },
         "tags": [
           "Heal"
@@ -241,7 +241,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 11
+          "PoisonApplyAmount": 8
         },
         "tags": [
           "Poison"
@@ -263,7 +263,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 11
+          "BurnApplyAmount": 8
         },
         "tags": [
           "Burn"
@@ -335,7 +335,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 110
+          "DamageAmount": 80
         },
         "tags": [
           "Weapon",
@@ -362,7 +362,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 11
+          "RegenApplyAmount": 8
         },
         "tags": [
           "Regen"

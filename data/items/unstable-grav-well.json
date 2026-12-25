@@ -24,7 +24,7 @@
     "Toxic": "Poison 15",
     "Fiery": "Burn 15",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "When this is Destroyed, your items gain 50% Crit Chance",
+    "Deadly": "When this is Destroyed, your items gain 40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal 150 Damage",
     "Mossy": "Regen 15"
@@ -339,7 +339,7 @@
             },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 50,
+              "Value": 40,
               "AttributeType": "CritChance",
               "Operation": "Add",
               "Duration": {
@@ -359,8 +359,7 @@
                 }
               }
             },
-            "Priority": "Low",
-            "WorksIn": "CombatOnly"
+            "Priority": "Low"
           }
         },
         "tags": [

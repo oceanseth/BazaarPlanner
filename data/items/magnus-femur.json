@@ -9,19 +9,20 @@
     "Relic",
     "Damage",
     "SlowReference",
+    "RegenReference",
     "DamageReference"
   ],
-  "cooldown": 16,
+  "cooldown": 20,
   "ammo": null,
   "text": [
     "Deal 300 Damage",
-    "When you Slow, Charge this 2 second(s) and this gains (35 » 70) Damage"
+    "When you Regen or Slow, Charge this 2 second(s) and this gains (35 » 70) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 3 items 1 second(s)",
-    "Icy": "Freeze 2 items 1 second(s)",
-    "Turbo": "Haste 3 items 1 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -36,7 +37,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 16000,
+          "CooldownMax": 20000,
           "Multicast": 1,
           "DamageAmount": 300,
           "Custom_0": 35,
@@ -65,7 +66,7 @@
       },
       "1": {
         "Trigger": {
-          "type": "CardPerformedSlow",
+          "type": "CardPerformedRegen",
           "Subject": {
             "type": "Section",
             "TargetSection": "SelfBoard"
@@ -80,6 +81,50 @@
         "Priority": "Low"
       },
       "2": {
+        "Trigger": {
+          "type": "CardPerformedRegen",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "4": {
         "Trigger": {
           "type": "CardPerformedSlow",
           "Subject": {
@@ -147,7 +192,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 3,
+          "SlowTargets": 2,
           "SlowAmount": 1000
         },
         "tags": [
@@ -170,7 +215,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -199,7 +244,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 3,
+          "HasteTargets": 2,
           "HasteAmount": 1000
         },
         "tags": [

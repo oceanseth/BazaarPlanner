@@ -40,55 +40,22 @@
           "Multicast": 1,
           "BurnApplyAmount": 10,
           "Custom_0": 2
-        },
-        "abilities": [
-          "0",
-          "2",
-          "3"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       },
       "Silver": {
         "attributes": {
           "Custom_0": 4
-        },
-        "abilities": [
-          "0",
-          "2",
-          "3"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       },
       "Gold": {
         "attributes": {
           "Custom_0": 6
-        },
-        "abilities": [
-          "0",
-          "2",
-          "3"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 8
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       }
     },
     "abilities": {

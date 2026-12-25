@@ -32,7 +32,7 @@
   "quests": {
     "Buy 8 Regen items": "When you Regen, this gains (2 » 4 » 6 » 8) Regen",
     "Have 75+ Regen on this item": "This has +1 Multicast",
-    "Visit Pearl's Dig Site (1)": "This item's Cooldown is reduced by 1 second"
+    "Visit Zosima (1)": "This item's Cooldown is reduced by 1 second"
   },
   "rules": {
     "tiers": {

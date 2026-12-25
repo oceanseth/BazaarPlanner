@@ -7,8 +7,7 @@
     "Skill",
     "Relic",
     "Slow",
-    "SlowReference",
-    "Charge"
+    "SlowReference"
   ],
   "text": [
     "When you use your rightmost Relic, Slow an item 1 second"
@@ -19,12 +18,7 @@
         "attributes": {
           "SlowAmount": 1000,
           "SlowTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

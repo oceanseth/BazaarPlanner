@@ -15,7 +15,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Deal damage equal to double your Regen",
+    "Deal damage equal to your Regen",
     "Haste the Food to the left (1 » 2 » 3) second(s)"
   ],
   "enchants": {
@@ -117,7 +117,7 @@
             },
             "Modifier": {
               "ModifyMode": "Multiply",
-              "Value": 2,
+              "Value": 1,
               "ShouldRound": true
             }
           },

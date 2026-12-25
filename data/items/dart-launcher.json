@@ -422,6 +422,7 @@
           "DamageAmount": 0
         },
         "tags": [
+          "Weapon",
           "Damage"
         ]
       },

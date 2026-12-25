@@ -11,17 +11,17 @@
     "HasteReference",
     "DamageReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Deal 30 Damage",
-    "When you Haste this, it and the Weapon to the left gains (12 » 24 » 36 » 48) Damage"
+    "When you Haste this, it and the Weapon to the left gain (10 » 20 » 40 » 80) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 2 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -36,25 +36,25 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "DamageAmount": 30,
-          "Custom_0": 12
+          "Custom_0": 10
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 24
+          "Custom_0": 20
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 36
+          "Custom_0": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 48
+          "Custom_0": 80
         }
       }
     },
@@ -185,7 +185,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -237,7 +237,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

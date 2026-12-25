@@ -40,6 +40,9 @@
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
+      },
+      "Legendary": {
+        "attributes": {}
       }
     },
     "abilities": {
@@ -110,6 +113,12 @@
                     "Property"
                   ],
                   "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
                 }
               ]
             }

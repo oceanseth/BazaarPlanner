@@ -10,7 +10,7 @@
     "EconomyReference",
     "Value"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Burn (8 » 16 » 24)",
@@ -35,7 +35,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "BurnApplyAmount": 8
         }

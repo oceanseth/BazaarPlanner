@@ -10,7 +10,7 @@
     "Ammo"
   ],
   "cooldown": 3,
-  "ammo": 4,
+  "ammo": 3,
   "text": [
     "Burn (4 » 8 » 12 » 16)"
   ],
@@ -35,7 +35,7 @@
         "attributes": {
           "CooldownMax": 3000,
           "Multicast": 1,
-          "AmmoMax": 4,
+          "AmmoMax": 3,
           "BurnApplyAmount": 4
         }
       },

@@ -1,7 +1,7 @@
 {
   "name": "Slushee",
   "cardId": "8307efa3-97b6-4645-a3cb-de4930880ef4",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Jules",
     "Small",
@@ -10,10 +10,10 @@
     "Shield",
     "ChilledReference"
   ],
-  "cooldown": "(6/5/4)",
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Shield 20",
+    "Shield (10 » 20 » 40 » 80)",
     "Freeze an item 0.5 second(s)",
     "Chilled: This has +1 Multicast"
   ],
@@ -34,23 +34,28 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
-          "ShieldApplyAmount": 20,
+          "ShieldApplyAmount": 10,
           "FreezeAmount": 500,
           "FreezeTargets": 1
         }
       },
+      "Silver": {
+        "attributes": {
+          "ShieldApplyAmount": 20
+        }
+      },
       "Gold": {
         "attributes": {
-          "CooldownMax": 5000
+          "ShieldApplyAmount": 40
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 4000
+          "ShieldApplyAmount": 80
         }
       }
     },

@@ -16,7 +16,7 @@
   "ammo": null,
   "text": [
     "When your Vehicles or Drones start Flying, this starts Flying",
-    "When this stops Flying, destroy this and deal Damage equal to (20 » 25)% of your enemy's Max Health. The first time this occurs, also destroy an enemy item."
+    "When this stops Flying, destroy this and deal Damage equal to (20 » 25)% of an enemy's Max Health. The first time this occurs, also destroy an enemy item."
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -28,7 +28,7 @@
     "Toxic": "When this stops Flying, Poison equal to 10% of this item's Damage",
     "Fiery": "When this stops Flying, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Damage",
-    "Deadly": "Your Vehicles and Drones have +40% Crit Chance",
+    "Deadly": "When this is Destroyed, your items gain 40% Crit Chance",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage",
     "Mossy": "When this stops Flying, Regen equal to 10% of this item's Damage"
@@ -232,7 +232,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",
@@ -610,13 +609,23 @@
         ]
       },
       "Deadly": {
-        "auras": {
+        "abilities": {
           "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
             "Action": {
               "type": "ModifyAttribute",
+              "Value": 40,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 40,
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -624,22 +633,18 @@
                   "type": "And",
                   "Conditions": [
                     {
-                      "type": "Tag",
-                      "Tags": [
-                        "Vehicle",
-                        "Drone"
-                      ],
-                      "Operator": "Any"
-                    },
-                    {
                       "type": "CanCrit"
                     }
                   ]
                 }
               }
-            }
+            },
+            "Priority": "Low"
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
         "auras": {

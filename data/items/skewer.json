@@ -31,7 +31,7 @@
     "Toxic": "Poison equal to this item's Regen",
     "Fiery": "Burn equal to this item's Regen",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "This has +50% Crit Chance",
+    "Deadly": "This has double Crit Damage",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "This has double Regen"
@@ -432,18 +432,15 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "CritChance",
+              "AttributeType": "DamageCrit",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 100,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        },
-        "tags": [
-          "Crit"
-        ]
+        }
       },
       "Radiant": {
         "attributes": {

@@ -28,15 +28,15 @@
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield equal to this item's Damage",
-    "Restorative": "Heal equal to this item's Damage",
+    "Shielded": "When you Crit, Shield equal to this item's Damage",
+    "Restorative": "When you Crit, Heal equal to this item's Damage",
     "Toxic": "This has double Poison",
-    "Fiery": "Burn equal to 10% of this item's Damage",
+    "Fiery": "When you Crit, Burn equal to 25% of this item's Damage",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
-    "Mossy": "Regen equal to 10% of this item's Damage"
+    "Mossy": "When you Crit, Regen equal to 25% of this item's Damage"
   },
   "rules": {
     "tiers": {
@@ -258,7 +258,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -305,7 +309,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -371,7 +379,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -397,7 +409,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": 0.25,
                   "ShouldRound": true
                 }
               },
@@ -476,7 +488,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",
@@ -506,7 +522,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": 0.25,
                   "ShouldRound": true
                 }
               },

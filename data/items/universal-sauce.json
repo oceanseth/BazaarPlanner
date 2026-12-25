@@ -7,12 +7,15 @@
     "Small",
     "Food",
     "Crit",
-    "CritReference"
+    "CritReference",
+    "HeatedReference",
+    "ChilledReference"
   ],
   "cooldown": 3,
   "ammo": null,
   "text": [
-    "Your Food gains +(4 » 7 » 10)% Crit Chance"
+    "Your Food gains +(4 » 7 » 10)% Crit Chance",
+    "At the start of each fight, this becomes Heated and Chilled"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -92,6 +95,46 @@
                 }
               ]
             }
+          }
+        },
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Chilled",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "TargetCount": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "High"
+      },
+      "2": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Heated",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "TargetCount": 1,
+          "Target": {
+            "type": "Self"
           }
         },
         "Priority": "High"

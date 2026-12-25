@@ -1,24 +1,24 @@
 {
   "name": "Dragon's Breath",
   "cardId": "5a94a820-1b13-4164-bae9-f6abbd59eb2d",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Mak",
     "Medium",
     "Dragon",
-    "Potion",
     "Relic",
+    "Reagent",
     "Burn",
-    "Ammo",
-    "FlyingReference",
-    "BurnReference"
+    "BurnReference",
+    "HealReference",
+    "RegenReference"
   ],
-  "cooldown": "(8/7/6)",
-  "ammo": 1,
+  "cooldown": 6,
+  "ammo": null,
   "text": [
-    "Burn 10",
-    "When you use an adjacent item or Flying item, this gains (5 » 10 » 15) Burn",
-    "When you buy this, get a Small Burn item from any Hero"
+    "Burn 6",
+    "When you Heal or Regen, this gains (2 » 4 » 6 » 8) Burn",
+    "When this is transformed, Enchant it with Fiery if able"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -37,25 +37,27 @@
   },
   "rules": {
     "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 6000,
+          "Multicast": 1,
+          "BurnApplyAmount": 6,
+          "Custom_0": 2
+        }
+      },
       "Silver": {
         "attributes": {
-          "CooldownMax": 8000,
-          "Multicast": 1,
-          "BurnApplyAmount": 10,
-          "Custom_0": 5,
-          "AmmoMax": 1
+          "Custom_0": 4
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
-          "Custom_0": 10
+          "Custom_0": 6
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000,
-          "Custom_0": 15
+          "Custom_0": 8
         }
       }
     },
@@ -74,17 +76,10 @@
       },
       "1": {
         "Trigger": {
-          "type": "ItemUsed",
+          "type": "CardPerformedHeal",
           "Subject": {
-            "type": "Positional",
-            "Origin": "Self",
-            "TargetMode": "Neighbor",
-            "Conditions": {
-              "type": "Attribute",
-              "Attribute": "Flying",
-              "ComparisonOperator": "Equal",
-              "ComparisonValue": 0
-            }
+            "type": "Section",
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {
@@ -109,16 +104,10 @@
       },
       "2": {
         "Trigger": {
-          "type": "ItemUsed",
+          "type": "CardPerformedRegen",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "Attribute",
-              "Attribute": "Flying",
-              "ComparisonOperator": "Equal",
-              "ComparisonValue": 1
-            }
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {

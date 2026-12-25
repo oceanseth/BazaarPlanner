@@ -1,7 +1,7 @@
 {
   "name": "Meat Grinder",
   "cardId": "437852e0-10cc-4334-95e6-2966190baa1c",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Jules",
     "Medium",
@@ -10,11 +10,11 @@
     "Charge",
     "Damage"
   ],
-  "cooldown": "(7/6/5/4)",
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Charge adjacent Food 2 seconds",
-    "When you use an adjacent Food, deal (20 » 40 » 80 » 160) Damage"
+    "Charge adjacent Food 2 second(s)",
+    "When you use an adjacent Food, deal (40 » 80 » 160) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -26,38 +26,30 @@
     "Toxic": "When you use an adjacent Food, Poison equal to 10% of this item's Damage",
     "Fiery": "When you use an adjacent Food, Burn equal to 10% of this item's Damage",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Adjacent items have +30% Crit Chance",
+    "Deadly": "Adjacent items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "When you use an adjacent Food, Regen equal to 10% of this item's Damage"
   },
   "rules": {
     "tiers": {
-      "Bronze": {
+      "Silver": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
+          "DamageAmount": 40,
           "Multicast": 1,
-          "DamageAmount": 20,
           "ChargeAmount": 2000,
           "ChargeTargets": 2
         }
       },
-      "Silver": {
-        "attributes": {
-          "CooldownMax": 6000,
-          "DamageAmount": 40
-        }
-      },
       "Gold": {
         "attributes": {
-          "DamageAmount": 80,
-          "CooldownMax": 5000
+          "DamageAmount": 80
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 160,
-          "CooldownMax": 4000
+          "DamageAmount": 160
         }
       }
     },
@@ -511,7 +503,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 30,
+              "Value": 40,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

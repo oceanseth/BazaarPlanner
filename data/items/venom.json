@@ -23,7 +23,7 @@
     "Fiery": "When you use the item to the left, Burn equal to this item's Poison",
     "Shiny": "When you use the item to the left, Poison (2 » 3 » 4 » 5)",
     "Deadly": "The item to the left has +30% Crit Chance",
-    "Radiant": "the item to the left is affected by Freeze and Slow for half as long",
+    "Radiant": "The item to the left is affected by Freeze and Slow for half as long",
     "Obsidian": "When you use the item to the left, deal Damage equal to 5 times this item's Poison",
     "Mossy": "When you use the item to the left, Regen equal to this item's Poison"
   },
@@ -413,14 +413,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
+                "TargetMode": "LeftCard"
               }
             }
           },
@@ -433,14 +426,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
+                "TargetMode": "LeftCard"
               }
             }
           }

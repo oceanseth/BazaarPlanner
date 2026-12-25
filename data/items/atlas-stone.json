@@ -1,7 +1,7 @@
 {
   "name": "Atlas Stone",
   "cardId": "c39eed44-0e6a-4720-9d70-817b737449ec",
-  "tier": 0,
+  "tier": 1,
   "tags": [
     "Pygmalien",
     "Medium",
@@ -10,11 +10,11 @@
     "Damage",
     "DamageReference"
   ],
-  "cooldown": "(8/7/6/5)",
+  "cooldown": "(7/6/5)",
   "ammo": null,
   "text": [
     "Double this item's Damage",
-    "Deal 20 Damage"
+    "Deal 40 Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -33,16 +33,11 @@
   },
   "rules": {
     "tiers": {
-      "Bronze": {
-        "attributes": {
-          "CooldownMax": 8000,
-          "Multicast": 1,
-          "DamageAmount": 20
-        }
-      },
       "Silver": {
         "attributes": {
-          "CooldownMax": 7000
+          "CooldownMax": 7000,
+          "Multicast": 1,
+          "DamageAmount": 40
         }
       },
       "Gold": {

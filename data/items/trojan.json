@@ -38,24 +38,12 @@
           "ChargeAmount": 1000,
           "ChargeTargets": 20,
           "PoisonApplyAmount": 8
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "PoisonApplyAmount": 16
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

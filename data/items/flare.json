@@ -10,7 +10,7 @@
     "Charge",
     "Ammo"
   ],
-  "cooldown": "(6/5/4)",
+  "cooldown": "(7/6/5)",
   "ammo": 2,
   "text": [
     "Burn 10",
@@ -18,9 +18,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 2 second(s)",
-    "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 2 second(s)",
+    "Heavy": "Slow an item 3 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste an item 3 second(s)",
     "Shielded": "Shield equal to 5 times this item's Burn",
     "Restorative": "Heal equal to 5 times this item's Burn",
     "Toxic": "Poison equal to this item's Burn",
@@ -35,7 +35,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 7000,
           "Multicast": 1,
           "AmmoMax": 2,
           "BurnApplyAmount": 10,
@@ -45,12 +45,12 @@
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 5000
+          "CooldownMax": 6000
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 4000
+          "CooldownMax": 5000
         }
       }
     },
@@ -128,7 +128,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 2000
+          "SlowAmount": 3000
         },
         "tags": [
           "Slow"
@@ -151,7 +151,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 500
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"
@@ -180,7 +180,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 2000
+          "HasteAmount": 3000
         },
         "tags": [
           "Haste"

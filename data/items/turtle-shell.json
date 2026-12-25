@@ -6,7 +6,8 @@
     "Vanessa",
     "Medium",
     "Aquatic",
-    "Shield"
+    "Shield",
+    "ShieldReference"
   ],
   "cooldown": 8,
   "ammo": null,

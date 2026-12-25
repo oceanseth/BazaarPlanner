@@ -1,7 +1,7 @@
 {
   "name": "Caracal",
   "cardId": "d5dd534c-68be-46df-9101-28be7ab3cb81",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Karnok",
     "Small",
@@ -14,9 +14,9 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Deal (10 » 20 » 40) Damage for each Type this has",
-    "Haste a small item 1 second(s)",
-    "At the start of each day, this gains a random Type"
+    "Deal 6 Damage for each Type this has",
+    "Haste a small item 2 second(s)",
+    "When you buy or upgrade this, this gains 2 random Types"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -35,26 +35,29 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
           "CooldownMax": 5000,
           "Multicast": 1,
           "DamageAmount": 0,
           "HasteTargets": 1,
-          "HasteAmount": 1000,
-          "Custom_0": 10,
+          "HasteAmount": 2000,
+          "Custom_0": 6,
+          "Custom_1": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
           "Custom_1": 2
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 20,
           "Custom_1": 3
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 40,
           "Custom_1": 4
         }
       }

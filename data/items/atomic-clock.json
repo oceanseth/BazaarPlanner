@@ -38,35 +38,17 @@
           "Multicast": 1,
           "AmmoMax": 2,
           "Custom_0": 1000
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       },
       "Gold": {
         "attributes": {
           "AmmoMax": 3
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "AmmoMax": 4
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       }
     },
     "abilities": {

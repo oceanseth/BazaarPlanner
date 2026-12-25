@@ -15,11 +15,11 @@
     "Damage",
     "DamageReference"
   ],
-  "cooldown": 25,
+  "cooldown": 18,
   "ammo": null,
   "text": [
     "Deal (15 » 30) Damage",
-    "When you Poison, Freeze, or Burn, Charge this 2 second(s) and this gains (15 » 30) Damage"
+    "When you Poison, Freeze, or Burn, Charge this 1 second(s) and this gains (15 » 30) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -41,11 +41,11 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 25000,
+          "CooldownMax": 18000,
           "Multicast": 4,
           "DamageAmount": 15,
           "Custom_0": 15,
-          "ChargeAmount": 2000,
+          "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
       },
@@ -158,30 +158,43 @@
       },
       "4": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedPoison",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedBurn",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            }
-          ]
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "6": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "Charge",

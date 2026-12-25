@@ -10,10 +10,10 @@
     "Damage",
     "DamageReference"
   ],
-  "cooldown": "(8/7/6)",
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Deal (50 » 75 » 100) Damage for each item to the left",
+    "Deal (40 » 80 » 160) Damage for each item to the left",
     "For each Tech item to the right, reduce this item's Cooldown by 1 second"
   ],
   "enchants": {
@@ -35,10 +35,10 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 8000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "DamageAmount": 0,
-          "Custom_0": 50,
+          "Custom_0": 40,
           "Custom_2": 0
         },
         "abilities": [
@@ -51,8 +51,7 @@
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
-          "Custom_0": 75
+          "Custom_0": 80
         },
         "abilities": [
           "0"
@@ -64,8 +63,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000,
-          "Custom_0": 100
+          "Custom_0": 160
         },
         "abilities": [
           "0"

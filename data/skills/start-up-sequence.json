@@ -1,21 +1,29 @@
 {
   "name": "Start-Up Sequence",
   "cardId": "7f097b31-c29e-4082-a835-6d6457c2d536",
-  "tier": 3,
+  "tier": 2,
   "tags": [
     "Stelle",
     "Skill",
     "Vehicle",
-    "Flying"
+    "Flying",
+    "Charge"
   ],
   "text": [
-    "At the start of each fight, a Vehicle starts Flying"
+    "At the start of each fight, a Vehicle starts Flying and Charge it (0.5 » 1) second(s)"
   ],
   "rules": {
     "tiers": {
+      "Gold": {
+        "attributes": {
+          "FlyingTargets": 1,
+          "ChargeAmount": 500,
+          "ChargeTargets": 1
+        }
+      },
       "Diamond": {
         "attributes": {
-          "FlyingTargets": 1
+          "ChargeAmount": 1000
         }
       }
     },
@@ -49,6 +57,37 @@
             }
           }
         }
+      },
+      "1": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Vehicle"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 1
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "Low"
       }
     }
   }

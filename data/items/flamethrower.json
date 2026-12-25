@@ -15,7 +15,8 @@
   "ammo": null,
   "text": [
     "Deal (10 » 20) Damage",
-    "Burn equal to (1 » 2) times this item's Damage"
+    "Burn equal to 2 times this item's Damage",
+    "Burn equal to this item's damage"
   ],
   "enchants": {
     "Golden": "This has double value",

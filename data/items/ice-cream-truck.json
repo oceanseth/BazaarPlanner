@@ -14,22 +14,23 @@
   "ammo": null,
   "text": [
     "Freeze 2 item(s) 1 second(s)",
-    "When you use another item, Charge this 1 second"
+    "When you use another item, Charge this 1 second",
+    "When you buy or upgrade this, get a Slushee or a Sorbet"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
+    "Heavy": "Slow 3 items 1 second(s)",
     "Icy": "This Freezes for twice as long",
-    "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield 40",
-    "Restorative": "Heal 40",
-    "Toxic": "Poison 4",
-    "Fiery": "Burn 9",
+    "Turbo": "Haste 3 items 1 second(s)",
+    "Shielded": "Shield 120",
+    "Restorative": "Heal 120",
+    "Toxic": "Poison 12",
+    "Fiery": "Burn 12",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your Non-Weapon items have +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 40 Damage",
-    "Mossy": "Regen 4"
+    "Obsidian": "Deal 120 Damage",
+    "Mossy": "Regen 12"
   },
   "rules": {
     "tiers": {
@@ -123,7 +124,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 3,
           "SlowAmount": 1000
         },
         "tags": [
@@ -171,7 +172,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 3,
           "HasteAmount": 1000
         },
         "tags": [
@@ -194,7 +195,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 120
         },
         "tags": [
           "Shield"
@@ -216,7 +217,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 40
+          "HealAmount": 120
         },
         "tags": [
           "Heal"
@@ -238,7 +239,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 4
+          "PoisonApplyAmount": 12
         },
         "tags": [
           "Poison"
@@ -260,7 +261,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 9
+          "BurnApplyAmount": 12
         },
         "tags": [
           "Burn"
@@ -339,7 +340,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 120
         },
         "tags": [
           "Weapon",
@@ -366,7 +367,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 4
+          "RegenApplyAmount": 12
         },
         "tags": [
           "Regen"

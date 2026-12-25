@@ -1,7 +1,7 @@
 {
   "name": "Slow and Steady",
   "cardId": "61c83a38-2976-45d1-95c7-cafe4f34ed51",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Dooley",
@@ -10,29 +10,25 @@
     "Jules",
     "Karnok",
     "TheDragons",
+    "Pygmalien",
     "Skill",
     "Weapon",
     "DamageReference",
     "SlowReference"
   ],
   "text": [
-    "When you Slow, your items gain (2 » 4 » 6) Damage"
+    "When you Slow, your items gain (5 » 10) Damage"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 2
-        }
-      },
       "Gold": {
         "attributes": {
-          "Custom_0": 4
+          "Custom_0": 5
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 10
         }
       }
     },

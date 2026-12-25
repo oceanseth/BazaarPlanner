@@ -32,7 +32,7 @@
   "quests": {
     "Buy 6 Burn items": "When you Burn, this gains (2 » 4 » 6 » 8) Burn",
     "Have 75+ Burn on this item": "This has +1 Multicast",
-    "Visit Pearl's Dig Site (1)": "This item's Cooldown is reduced by 1 second"
+    "Visit Zosima (1)": "This item's Cooldown is reduced by 1 second"
   },
   "rules": {
     "tiers": {

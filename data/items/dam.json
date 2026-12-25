@@ -8,17 +8,17 @@
     "Aquatic",
     "Property"
   ],
-  "cooldown": 25,
+  "cooldown": "(36/24)",
   "ammo": null,
   "text": [
-    "Destroy this and all Smaller items",
-    "When you use another Aquatic item, Charge this (1 » 2) second(s)"
+    "Destroy this and all small and medium items",
+    "When you use another Aquatic item, Charge this 2 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow all enemy items 3 second(s)",
-    "Icy": "Freeze all enemy items 1 second(s)",
-    "Turbo": "Haste your items 3 second(s)",
+    "Heavy": "When you use an Aquatic item, Slow an enemy item 1 second(s)",
+    "Icy": "When you use an Aquatic item, Freeze an enemy item 0.5 second(s)",
+    "Turbo": "When you use an Aquatic item, Haste an item 1 second(s)",
     "Shielded": "When you use an Aquatic item, Shield 30",
     "Restorative": "When you use an Aquatic item, Heal 30",
     "Toxic": "When you use an Aquatic item, Poison 3",
@@ -33,16 +33,16 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 25000,
+          "CooldownMax": 36000,
           "Multicast": 1,
           "DisableTargets": 99,
-          "ChargeAmount": 1000,
+          "ChargeAmount": 2000,
           "ChargeTargets": 1
         }
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 2000
+          "CooldownMax": 24000
         }
       }
     },
@@ -129,7 +129,19 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Aquatic"
+                  ],
+                  "Operator": "Any"
+                }
+              }
             },
             "Action": {
               "type": "Slow",
@@ -147,8 +159,8 @@
           }
         },
         "attributes": {
-          "SlowTargets": 10,
-          "SlowAmount": 3000
+          "SlowTargets": 1,
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -158,7 +170,19 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Aquatic"
+                  ],
+                  "Operator": "Any"
+                }
+              }
             },
             "Action": {
               "type": "Freeze",
@@ -170,8 +194,8 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 10,
-          "FreezeAmount": 1000
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -181,7 +205,19 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Aquatic"
+                  ],
+                  "Operator": "Any"
+                }
+              }
             },
             "Action": {
               "type": "Haste",
@@ -199,8 +235,8 @@
           }
         },
         "attributes": {
-          "HasteTargets": 10,
-          "HasteAmount": 3000
+          "HasteTargets": 1,
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

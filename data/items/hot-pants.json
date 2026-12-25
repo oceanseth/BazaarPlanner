@@ -24,14 +24,14 @@
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "This has double Shield",
-    "Restorative": "Heal equal to this item's Shield",
-    "Toxic": "Poison equal to this item's Burn",
+    "Restorative": "When you Crit, Heal equal to this item's Shield",
+    "Toxic": "When you Crit, Poison equal to 25% of this item's Shield",
     "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Deadly": "This has +50% Crit Chance",
-    "Obsidian": "Deal Damage equal to this item's Shield",
-    "Mossy": "Regen equal to this item's Burn"
+    "Obsidian": "When you Crit, deal Damage equal to this item's Shield",
+    "Mossy": "When you Crit, Regen equal to 25% of this item's Shield"
   },
   "rules": {
     "tiers": {
@@ -273,7 +273,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -320,7 +324,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -340,9 +348,14 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "BurnApplyAmount",
+                "AttributeType": "ShieldApplyAmount",
                 "Target": {
                   "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.25,
+                  "ShouldRound": true
                 }
               },
               "Target": {
@@ -423,7 +436,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerDamage",
@@ -471,7 +488,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",
@@ -495,9 +516,14 @@
               "Operation": "Add",
               "Value": {
                 "type": "CardAttribute",
-                "AttributeType": "BurnApplyAmount",
+                "AttributeType": "ShieldApplyAmount",
                 "Target": {
                   "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.25,
+                  "ShouldRound": true
                 }
               },
               "Target": {

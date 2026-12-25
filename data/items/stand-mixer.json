@@ -15,22 +15,22 @@
   "ammo": null,
   "text": [
     "Haste a Food 2 seconds",
-    "When you Haste a Food, it gains (5 » 10 » 15)% Crit Chance"
+    "When you Haste a Food, your items gain (4 » 8 » 12)% Crit Chance"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 50",
-    "Restorative": "Heal 50",
-    "Toxic": "Poison 5",
-    "Fiery": "Burn 5",
+    "Shielded": "Shield 25",
+    "Restorative": "Heal 25",
+    "Toxic": "Poison 2",
+    "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has double Crit Chance bonus",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 50 Damage",
-    "Mossy": "Regen 5"
+    "Obsidian": "Deal 25 Damage",
+    "Mossy": "Regen 2"
   },
   "multicast": 2,
   "rules": {
@@ -40,20 +40,20 @@
           "CooldownMax": 6000,
           "HasteAmount": 2000,
           "HasteTargets": 1,
-          "Custom_0": 5,
+          "Custom_0": 4,
           "Multicast": 2
         }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 5000,
-          "Custom_0": 10
+          "Custom_0": 8
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 4000,
-          "Custom_0": 15
+          "Custom_0": 12
         }
       }
     },
@@ -114,9 +114,6 @@
                   "Attribute": "CooldownMax",
                   "ComparisonOperator": "GreaterThan",
                   "ComparisonValue": 0
-                },
-                {
-                  "type": "CanCrit"
                 }
               ]
             }
@@ -143,7 +140,8 @@
             "DurationType": "UntilEndOfCombat"
           },
           "Target": {
-            "type": "TriggerTarget",
+            "type": "Section",
+            "TargetSection": "SelfHand",
             "Conditions": {
               "type": "CanCrit"
             }
@@ -256,7 +254,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 50
+          "ShieldApplyAmount": 25
         },
         "tags": [
           "Shield"
@@ -278,7 +276,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 50
+          "HealAmount": 25
         },
         "tags": [
           "Heal"
@@ -300,7 +298,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 5
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -322,7 +320,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 5
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -383,7 +381,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 50
+          "DamageAmount": 25
         },
         "tags": [
           "Weapon",
@@ -410,7 +408,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 5
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

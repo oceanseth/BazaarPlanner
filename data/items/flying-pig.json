@@ -29,7 +29,7 @@
     "Fiery": "When your items stop Flying, Burn equal to 10% of this item's Heal",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "When your items stop Flying, your items gain 20 Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Obsidian": "When your items stop Flying, deal Damage equal to this item's Heal",
     "Mossy": "When your items stop Flying, Regen equal to 10% of this item's Heal"
   },
@@ -434,24 +434,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardStoppedFlying",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 20,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -461,7 +450,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Obsidian": {
         "abilities": {

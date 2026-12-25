@@ -13,28 +13,13 @@
   "rules": {
     "tiers": {
       "Silver": {
-        "attributes": {},
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        "attributes": {}
       },
       "Gold": {
-        "attributes": {},
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        "attributes": {}
       },
       "Diamond": {
-        "attributes": {},
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        "attributes": {}
       }
     }
   }

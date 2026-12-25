@@ -1,7 +1,7 @@
 {
   "name": "The Best Defense",
   "cardId": "318e27ee-611e-4e8b-bf3b-ae9982494453",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Vanessa",
     "Skill",
@@ -9,23 +9,28 @@
     "DamageReference"
   ],
   "text": [
-    "When you use a Weapon, Weapons adjacent to it gain (3 » 6 » 9) Damage"
+    "When you use a Weapon, Weapons adjacent to it gain (3 » 6 » 12 » 24) Damage"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
+      "Bronze": {
         "attributes": {
           "Custom_0": 3
         }
       },
-      "Gold": {
+      "Silver": {
         "attributes": {
           "Custom_0": 6
         }
       },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 12
+        }
+      },
       "Diamond": {
         "attributes": {
-          "Custom_0": 9
+          "Custom_0": 24
         }
       }
     },

@@ -25,7 +25,7 @@
     "Toxic": "When you use an Ammo item, Poison equal to 10% of this item's Damage",
     "Fiery": "When you use an Ammo item, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Damage",
-    "Deadly": "When you use an Ammo item, your items gain 5% Crit Chance",
+    "Deadly": "Your Ammo items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "When you use an Ammo item, Regen equal to 10% of this item's Damage"
@@ -455,30 +455,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "AmmoMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 5,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -487,6 +470,12 @@
                   "Conditions": [
                     {
                       "type": "CanCrit"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "AmmoMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
                     }
                   ]
                 }

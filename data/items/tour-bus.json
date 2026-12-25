@@ -17,9 +17,9 @@
     "Haste (1 » 2 » 3) item(s) 2 seconds"
   ],
   "enchants": {
-    "Heavy": "Slow 3 items 1 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Golden": "This has double value",
-    "Icy": "Freeze 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
     "Turbo": "This has double Haste",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to this item's Shield",
@@ -418,7 +418,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 3,
+          "SlowTargets": 2,
           "SlowAmount": 1000
         },
         "tags": [
@@ -457,7 +457,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 1000
         },
         "tags": [

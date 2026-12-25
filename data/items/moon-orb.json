@@ -12,7 +12,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When one of your enemy's items is Hasted, Slow it 1 second(s)",
+    "When one of an enemy's items is Hasted, Slow it 1 second(s)",
     "When one of your items is Slowed, Haste it 1 second(s)"
   ],
   "enchants": {

@@ -5,161 +5,65 @@
   "tags": [
     "Common",
     "Skill",
-    "ShieldReference",
-    "RageReference",
-    "Damage"
+    "Rage"
   ],
   "text": [
-    "When you Enrage, deal Damage equal to (50 » 100)% of the Shield of your highest Shield item"
+    "If you have only one Friend, when you use it, gain (20 » 30) Rage"
   ],
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "DamageAmount": 0,
-          "Custom_0": 50
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+          "RageApplyAmount": 20
+        }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 100
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "2"
-        ]
+          "RageApplyAmount": 30
+        }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "PlayerEnraged",
+          "type": "ItemUsed",
           "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Friend"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
             "type": "PlayerRelative",
             "TargetMode": "Self"
           }
         },
-        "Action": {
-          "type": "PlayerDamage",
-          "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Opponent"
-          }
-        },
-        "Priority": "Low"
-      }
-    },
-    "auras": {
-      "1": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "DamageAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "ShieldApplyAmount",
-            "Target": {
-              "type": "Random",
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
               "TargetSection": "SelfHand",
               "Conditions": {
-                "type": "And",
-                "Conditions": [
-                  {
-                    "type": "AttributeHighest",
-                    "AttributeType": "ShieldApplyAmount"
-                  },
-                  {
-                    "type": "HiddenTag",
-                    "Tags": [
-                      "Shield"
-                    ],
-                    "Operator": "Any"
-                  }
-                ]
+                "type": "Tag",
+                "Tags": [
+                  "Friend"
+                ],
+                "Operator": "Any"
               }
             },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 0.5,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
+            "Comparison": "Equal",
+            "Amount": 1
           }
-        }
-      },
-      "2": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "DamageAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "ShieldApplyAmount",
-            "Target": {
-              "type": "Random",
-              "TargetSection": "SelfHand",
-              "Conditions": {
-                "type": "And",
-                "Conditions": [
-                  {
-                    "type": "AttributeHighest",
-                    "AttributeType": "ShieldApplyAmount"
-                  },
-                  {
-                    "type": "HiddenTag",
-                    "Tags": [
-                      "Shield"
-                    ],
-                    "Operator": "Any"
-                  }
-                ]
-              }
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "9": {
-        "ActiveIn": "HandAndStash",
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "Custom_2",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_0",
-            "Target": {
-              "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
+        ]
       }
     }
   }

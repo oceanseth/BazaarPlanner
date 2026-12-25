@@ -8,36 +8,35 @@
     "Tool",
     "Shield",
     "Regen",
-    "ChilledReference",
     "ShieldReference",
     "RegenReference"
   ],
-  "cooldown": "(7/5)",
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Shield +40",
-    "Chilled: Regen equal to 20% of your Shield"
+    "Shield (40 » 80)",
+    "Regen equal to 20% of your Shield"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 2 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "This has double Shield",
-    "Restorative": "Chilled: Heal equal to 5 times this item's Regen",
-    "Toxic": "Chilled: Poison equal to this item's Regen",
-    "Fiery": "Chilled: Burn equal to this item's Regen",
+    "Restorative": "Heal equal to 5 times this item's Regen",
+    "Toxic": "Poison equal to this item's Regen",
+    "Fiery": "Burn equal to this item's Regen",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Deadly": "This has +50% Crit Chance",
-    "Obsidian": "Chilled: Deal Damage equal to 5 times this item's Regen",
+    "Obsidian": "Deal Damage equal to 5 times this item's Regen",
     "Mossy": "This has double Regen"
   },
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "ShieldApplyAmount": 40,
           "RegenApplyAmount": 0
@@ -45,7 +44,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 5000
+          "ShieldApplyAmount": 80
         }
       }
     },
@@ -78,22 +77,6 @@
             "TargetMode": "Self"
           }
         },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Self",
-              "Conditions": {
-                "type": "Attribute",
-                "Attribute": "Chilled",
-                "ComparisonOperator": "NotEqual",
-                "ComparisonValue": 0
-              }
-            },
-            "Comparison": "Equal",
-            "Amount": 1
-          }
-        ],
         "Priority": "Low"
       }
     },
@@ -163,7 +146,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -215,7 +198,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"
@@ -252,23 +235,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {
@@ -315,23 +282,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {
@@ -378,23 +329,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {
@@ -480,23 +415,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {

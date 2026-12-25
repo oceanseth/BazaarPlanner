@@ -17,7 +17,7 @@
   "text": [
     "Burn 10",
     "When you Freeze, this gains (5 » 10 » 20) Burn",
-    "The first time you fall below half Health, Freeze all enemy items (1 » 2 » 2) second(s)"
+    "The first time you fall below half Health, Freeze all enemy items (1 » 1.5 » 2) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -50,12 +50,13 @@
       "Gold": {
         "attributes": {
           "Custom_0": 10,
-          "FreezeAmount": 2000
+          "FreezeAmount": 1500
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 20
+          "Custom_0": 20,
+          "FreezeAmount": 2000
         }
       }
     },

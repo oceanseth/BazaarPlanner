@@ -16,7 +16,7 @@
   "ammo": null,
   "text": [
     "Deal (100 » 200 » 400) Damage",
-    "When your Dinosaurs or Relics deal Damage, Shield equal to its damage"
+    "When your Dinosaurs or Relics deal Damage, Shield equal to the damage"
   ],
   "enchants": {
     "Golden": "This has double value",

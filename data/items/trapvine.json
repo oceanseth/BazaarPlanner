@@ -1,7 +1,7 @@
 {
   "name": "Trapvine",
   "cardId": "0f878177-bec7-4698-b834-0f37ef332488",
-  "tier": 3,
+  "tier": 2,
   "tags": [
     "Karnok",
     "Large",
@@ -9,41 +9,63 @@
     "Trap",
     "Slow",
     "Poison",
-    "SlowReference"
+    "SlowReference",
+    "Charge"
   ],
-  "cooldown": null,
+  "cooldown": 4,
   "ammo": null,
   "text": [
+    "Poison (15 » 30)",
     "When an enemy uses an item, Slow it 1 second(s)",
-    "When you Slow, Poison 16"
+    "When you Slow, Charge this 1 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "This Slows for twice as long",
-    "Icy": "When you Slow, Freeze an item 0.5 second(s)",
-    "Turbo": "When you Slow, Haste an item 1 second(s)",
-    "Shielded": "When you Slow, Shield equal to 5 times this item's Poison",
-    "Restorative": "When you Slow, Heal equal to 5 times this item's Poison",
+    "Heavy": "This has double Slow duration",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
+    "Shielded": "Shield equal to 5 times this item's Poison",
+    "Restorative": "Heal equal to 5 times this item's Poison",
     "Toxic": "This has double Poison",
-    "Fiery": "When you Slow, Burn equal to this item's Poison",
-    "Shiny": "This Slows for twice as long",
-    "Deadly": "When you Slow, your items gain 5% Crit Chance",
-    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you slow, deal Damage equal to 5 times this item's Poison",
-    "Mossy": "When you Slow, Regen equal to this item's Poison"
+    "Fiery": "Burn equal to this item's Poison",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "This has +50% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "Deal Damage equal to 5 times this item's Poison",
+    "Mossy": "Regen equal to this item's Poison"
   },
   "rules": {
     "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "PoisonApplyAmount": 15,
+          "SlowAmount": 1000,
+          "SlowTargets": 1,
+          "ChargeAmount": 1000
+        }
+      },
       "Diamond": {
         "attributes": {
-          "PoisonApplyAmount": 16,
-          "SlowAmount": 1000,
-          "SlowTargets": 1
+          "PoisonApplyAmount": 30
         }
       }
     },
     "abilities": {
       "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerPoisonApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "1": {
         "Trigger": {
           "type": "ItemUsed",
           "Subject": {
@@ -64,7 +86,7 @@
           }
         }
       },
-      "1": {
+      "2": {
         "Trigger": {
           "type": "CardPerformedSlow",
           "Subject": {
@@ -73,10 +95,9 @@
           }
         },
         "Action": {
-          "type": "PlayerPoisonApply",
+          "type": "Charge",
           "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Opponent"
+            "type": "Self"
           }
         }
       }
@@ -121,11 +142,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Freeze",
@@ -137,8 +154,8 @@
           }
         },
         "attributes": {
-          "FreezeAmount": 500,
-          "FreezeTargets": 1
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"
@@ -148,11 +165,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "Haste",
@@ -170,7 +183,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 1,
+          "HasteTargets": 2,
           "HasteAmount": 1000
         },
         "tags": [
@@ -181,11 +194,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -232,11 +241,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerHeal",
@@ -302,11 +307,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -355,96 +356,44 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "SlowAmount",
-              "Operation": "Multiply",
-              "Value": 2,
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        },
-        "tags": [
-          "SlowReference"
-        ]
+        }
       },
       "Deadly": {
-        "abilities": {
-          "e1": {
-            "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            "Action": {
-              "type": "ModifyAttribute",
-              "Value": 5,
-              "AttributeType": "CritChance",
-              "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "Target": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Crit"
-        ]
-      },
-      "Radiant": {
         "auras": {
           "e1": {
+            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "PercentFreezeReduction",
+              "AttributeType": "CritChance",
               "Operation": "Add",
               "Value": 50,
               "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
-              }
-            }
-          },
-          "e2": {
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PercentSlowReduction",
-              "Operation": "Add",
-              "Value": 50,
-              "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Self"
               }
             }
           }
+        }
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
         }
       },
       "Obsidian": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerDamage",
@@ -492,11 +441,7 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
+              "type": "CardFired"
             },
             "Action": {
               "type": "PlayerRegenApply",

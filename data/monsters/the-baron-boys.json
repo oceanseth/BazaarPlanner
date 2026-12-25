@@ -19,16 +19,16 @@
       "tier": 1
     },
     {
-      "name": "Sound Engineer",
-      "tier": 1
+      "name": "Microphone",
+      "tier": 0
     },
     {
       "name": "Disco Drone",
       "tier": 0
     },
     {
-      "name": "Visor",
-      "tier": 1
+      "name": "Skill Voucher",
+      "tier": 0
     }
   ]
 }

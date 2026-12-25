@@ -15,9 +15,10 @@
   "cooldown": 10,
   "ammo": null,
   "text": [
-    "Deal (750 » 1500) Damage",
+    "Deal (800 » 1200) Damage",
     "When you Freeze, Charge this 2 second(s)",
-    "The first time you fall below half Health, Freeze 1 item 99 second(s)"
+    "The first time you fall below half Health, Freeze 1 item 99 second(s)",
+    "This has +1% Damage for each second of Freeze on enemy items"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -40,17 +41,19 @@
         "attributes": {
           "CooldownMax": 10000,
           "Multicast": 1,
-          "DamageAmount": 750,
+          "DamageAmount": 800,
           "FreezeAmount": 99000,
           "FreezeTargets": 1,
           "Custom_0": 0,
           "ChargeAmount": 2000,
-          "ChargeTargets": 1
+          "ChargeTargets": 1,
+          "Custom_1": 800
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 1500
+          "DamageAmount": 1200,
+          "Custom_1": 1200
         }
       }
     },
@@ -193,6 +196,43 @@
           }
         },
         "Priority": "Low"
+      }
+    },
+    "auras": {
+      "4": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttributeAggregate",
+            "AttributeType": "Freeze",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "OpponentHand"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1e-05,
+                  "ShouldRound": false
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

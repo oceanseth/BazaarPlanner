@@ -12,7 +12,7 @@
     "Crit"
   ],
   "text": [
-    "While you have less Health than your enemy, your items have +(20 » 40 » 60)% Crit Chance"
+    "While you have less Health than an enemy, your items have +(20 » 40 » 60)% Crit Chance"
   ],
   "rules": {
     "tiers": {

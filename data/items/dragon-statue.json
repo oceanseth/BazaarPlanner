@@ -26,8 +26,8 @@
     "Toxic": "When you use an adjacent item, Poison equal to 10% of this item's Heal",
     "Fiery": "When you use an adjacent item, Burn equal to 10% of this item's Heal",
     "Shiny": "This has double Heal",
-    "Deadly": "Your items have +20% Crit Chance",
-    "Radiant": "Adjacent Heal items are affected by Freeze and Slow for half as long",
+    "Deadly": "Adjacent items have +30% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
     "Obsidian": "When you use an adjacent item, deal Damage equal to this item's Heal",
     "Mossy": "When you use an adjacent item, Regen equal to 10% of this item's Heal"
   },
@@ -393,12 +393,18 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 20,
+              "Value": 30,
               "Target": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
                 "Conditions": {
-                  "type": "CanCrit"
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
                 }
               }
             }

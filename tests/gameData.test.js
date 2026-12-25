@@ -10,3 +10,8 @@ test('no unresolved {ability.0} style values', () => {
         .filter(r => /\0|\{|,,/.test([...r.text, ...Object.values(r.enchants ?? {}), ...Object.values(r.quests ?? {})].join('\n'))).map(r => r.name);
     expect(bad).toEqual([]);
 });
+test('every monster fits on a board', async () => {
+    const { items, Item } = await import('./helpers/arena.js');
+    const width = m => m.items.reduce((n, i) => n + Item.sizeOf({ ...i, tags: items[i.name].tags }), 0);
+    expect(Object.values(readFolder('monsters')).filter(m => width(m) > 10).map(m => `${m.name} ${width(m)}`)).toEqual([]);
+});

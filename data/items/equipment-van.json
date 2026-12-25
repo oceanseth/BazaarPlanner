@@ -7,20 +7,21 @@
     "Large",
     "Vehicle",
     "Burn",
-    "Shield"
+    "Shield",
+    "EconomyReference"
   ],
-  "cooldown": 6,
+  "cooldown": "(8/6)",
   "ammo": null,
   "text": [
-    "Burn (5 » 10) Burn and Shield (25 » 50) Shield for each type this has",
+    "Burn 10 Burn and Shield 50 Shield for each type this has",
     "This has the Types of items you have in your stash",
-    "At the start of each day, get a random item from any Hero"
+    "Merchants sell items for 1 less Gold"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 3 items 2 second(s)",
-    "Icy": "Freeze 2 items 1 second(s)",
-    "Turbo": "Haste 3 items 2 second(s)",
+    "Heavy": "Slow 3 items 3 second(s)",
+    "Icy": "Freeze 3 items 1 second(s)",
+    "Turbo": "Haste 3 items 3 second(s)",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to 5 times this item's Burn",
     "Toxic": "Poison equal to this item's Burn",
@@ -35,19 +36,40 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 8000,
           "Multicast": 1,
           "BurnApplyAmount": 0,
-          "Custom_0": 5,
+          "Custom_0": 10,
           "ShieldApplyAmount": 0,
-          "Custom_1": 25
-        }
+          "Custom_1": 50,
+          "Custom_2": 1,
+          "Custom_3": 0
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 10,
-          "Custom_1": 50
-        }
+          "CooldownMax": 6000
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
       }
     },
     "abilities": {
@@ -148,6 +170,23 @@
             "type": "Self"
           }
         }
+      },
+      "5": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_3",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {
@@ -190,7 +229,7 @@
         },
         "attributes": {
           "SlowTargets": 3,
-          "SlowAmount": 2000
+          "SlowAmount": 3000
         },
         "tags": [
           "Slow"
@@ -218,7 +257,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 3,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -248,7 +287,7 @@
         },
         "attributes": {
           "HasteTargets": 3,
-          "HasteAmount": 2000
+          "HasteAmount": 3000
         },
         "tags": [
           "Haste"

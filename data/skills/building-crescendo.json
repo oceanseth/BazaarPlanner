@@ -9,6 +9,7 @@
     "Stelle",
     "Mak",
     "Karnok",
+    "Pygmalien",
     "TheDragons",
     "Skill",
     "Crit"
@@ -21,24 +22,12 @@
       "Gold": {
         "attributes": {
           "Custom_0": 1
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 2
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+        }
       }
     },
     "abilities": {

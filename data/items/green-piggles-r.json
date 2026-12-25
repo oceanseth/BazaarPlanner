@@ -23,7 +23,7 @@
     "Fiery": "The item to the right gains (1 » 2 » 3 » 4) Burn",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "The Heal item to the right has +50% Crit Chance",
+    "Deadly": "The Heal item to the right has +30% Crit Chance",
     "Obsidian": "The item to the right gains (5 » 10 » 15 » 20) Damage",
     "Mossy": "The item to the right gains (1 » 2 » 3 » 4) Regen"
   },
@@ -359,7 +359,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

@@ -581,9 +581,6 @@
             }
           }
         },
-        "attributes": {
-          "CritChance": 20
-        },
         "tags": [
           "Crit"
         ]

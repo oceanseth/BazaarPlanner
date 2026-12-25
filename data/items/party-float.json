@@ -15,7 +15,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "An item starts Flying",
+    "2 items start Flying",
     "When you use a Flying item, Shield (50 » 100)",
     "Your Flying items' Cooldowns are reduced by (10 » 20)%"
   ],
@@ -42,7 +42,7 @@
           "Multicast": 1,
           "Custom_0": 10,
           "ShieldApplyAmount": 50,
-          "FlyingTargets": 1
+          "FlyingTargets": 2
         }
       },
       "Diamond": {

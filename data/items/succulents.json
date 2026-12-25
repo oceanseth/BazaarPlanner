@@ -9,7 +9,7 @@
     "Health",
     "HealReference"
   ],
-  "cooldown": 4,
+  "cooldown": 3,
   "ammo": null,
   "text": [
     "Heal (5 » 10 » 20 » 40)",
@@ -34,7 +34,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 3000,
           "Multicast": 1,
           "HealAmount": 5
         }

@@ -43,6 +43,9 @@
           "ReloadTargets": 1,
           "DamageAmount": 50
         }
+      },
+      "Legendary": {
+        "attributes": {}
       }
     },
     "abilities": {

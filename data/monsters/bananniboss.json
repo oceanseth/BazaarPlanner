@@ -1,0 +1,35 @@
+{
+  "id": "1a3f7d6a-3f24-42dc-ba27-9d4bf199d0b8",
+  "name": "Bananniboss",
+  "day": 10,
+  "health": 5500,
+  "skills": [
+    {
+      "name": "Eat You!",
+      "tier": 4
+    }
+  ],
+  "items": [
+    {
+      "name": "Bananniball",
+      "tier": 4
+    },
+    {
+      "name": "Bananniarm L",
+      "tier": 4
+    },
+    {
+      "name": "Banannimaw",
+      "tier": 4
+    },
+    {
+      "name": "Bananniarm R",
+      "tier": 4
+    },
+    {
+      "name": "Maker's Mark",
+      "tier": 4
+    }
+  ],
+  "dayEstimated": true
+}

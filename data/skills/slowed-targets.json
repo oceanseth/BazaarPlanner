@@ -1,28 +1,24 @@
 {
   "name": "Slowed Targets",
   "cardId": "1448f669-4c0f-4f86-a23c-00fb647b1153",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Mak",
     "Jules",
     "Stelle",
     "Karnok",
+    "Pygmalien",
     "TheDragons",
     "Skill",
     "SlowReference",
     "Crit"
   ],
   "text": [
-    "When you Slow, your items gain (1 » 2 » 3)% Crit Chance"
+    "When you Slow, your items gain (2 » 4)% Crit Chance"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 1
-        }
-      },
       "Gold": {
         "attributes": {
           "Custom_0": 2
@@ -30,7 +26,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 4
         }
       }
     },

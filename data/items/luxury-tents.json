@@ -26,7 +26,7 @@
     "Toxic": "The first time you would be defeated, Poison equal to 10% of your Max Health",
     "Fiery": "The first time you would be defeated, Burn equal to 10% of your Max Health",
     "Shiny": "This has double Multicast bonus",
-    "Deadly": "The first time you would be defeated, your items gain 50% Crit Chance",
+    "Deadly": "Your Heal items have +50% Crit Chance",
     "Radiant": "Your Heal items are affected by Freeze and Slow for half as long",
     "Obsidian": "The first time you would be defeated, deal Damage equal to 25% of your Max Health",
     "Mossy": "The first time you would be defeated, Regen equal to 10% of your Max Health"
@@ -763,24 +763,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "PlayerDied",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 50,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 50,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -789,54 +778,19 @@
                   "Conditions": [
                     {
                       "type": "CanCrit"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Heal"
+                      ],
+                      "Operator": "Any"
                     }
                   ]
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Custom_5",
-                    "ComparisonOperator": "Equal",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
-          },
-          "e2": {
-            "Trigger": {
-              "type": "PlayerDied",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            },
-            "Action": {
-              "type": "ModifyAttribute",
-              "Value": 1,
-              "AttributeType": "Custom_5",
-              "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "Target": {
-                "type": "Self"
-              }
-            },
-            "Priority": "Immediate"
+            }
           }
-        },
-        "attributes": {
-          "Custom_5": 0
         },
         "tags": [
           "Crit"

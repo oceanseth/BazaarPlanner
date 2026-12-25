@@ -34,7 +34,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 5001,
           "Custom_0": 1,
           "ShieldApplyAmount": 20
         },

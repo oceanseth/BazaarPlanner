@@ -9,12 +9,8 @@
       "tier": 3
     },
     {
-      "name": "First Responder",
-      "tier": 0
-    },
-    {
-      "name": "Follow-Up Care",
-      "tier": 0
+      "name": "Huge Tank",
+      "tier": 2
     }
   ],
   "items": [
@@ -41,11 +37,12 @@
     },
     {
       "name": "Seaweed",
-      "tier": 1
+      "tier": 1,
+      "enchant": "Mossy"
     },
     {
-      "name": "Seaweed",
-      "tier": 1
+      "name": "River Otter",
+      "tier": 2
     },
     {
       "name": "Clamera",

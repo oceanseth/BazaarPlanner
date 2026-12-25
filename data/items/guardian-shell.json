@@ -7,17 +7,19 @@
     "Medium",
     "Relic",
     "Shield",
-    "PoisonReference"
+    "PoisonReference",
+    "Slow"
   ],
   "cooldown": 7,
   "ammo": null,
   "text": [
     "Shield (75 » 150 » 300)",
-    "When you Poison, Charge this 2 second"
+    "When you Poison, Charge this 2 second",
+    "Slow an item 2 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 1 second(s)",
+    "Heavy": "This Slows for twice as long",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
     "Shielded": "This has double Shield",
@@ -38,7 +40,9 @@
           "Multicast": 1,
           "ShieldApplyAmount": 75,
           "ChargeAmount": 2000,
-          "ChargeTargets": 1
+          "ChargeTargets": 1,
+          "SlowAmount": 2000,
+          "SlowTargets": 1
         }
       },
       "Gold": {
@@ -80,6 +84,29 @@
           }
         },
         "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "enchants": {
@@ -100,32 +127,22 @@
         }
       },
       "Heavy": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
+            "ActiveIn": "HandAndStash",
             "Action": {
-              "type": "Slow",
+              "type": "ModifyAttribute",
+              "AttributeType": "SlowAmount",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
-                "type": "Random",
-                "TargetSection": "OpponentHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
+                "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "SlowTargets": 1,
-          "SlowAmount": 1000
-        },
         "tags": [
-          "Slow"
+          "SlowReference"
         ]
       },
       "Icy": {

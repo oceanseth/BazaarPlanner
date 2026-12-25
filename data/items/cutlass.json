@@ -26,7 +26,7 @@
     "Fiery": "Burn equal to 10% of this item's Damage",
     "Shiny": "This has +1 Multicast",
     "Deadly": "This has +50% Crit Chance",
-    "Radiant": "This item is immune to Freeze, Slow and Destroy",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
     "Mossy": "Regen equal to 10% of this item's Damage"
   },

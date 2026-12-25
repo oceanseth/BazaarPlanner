@@ -6,38 +6,45 @@
     "Karnok",
     "Medium",
     "Apparel",
-    "RageReference"
+    "RageReference",
+    "Haste",
+    "Crit"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "You take (30 » 60)% less damage",
-    "When you Enrage or the Sandstorm starts, Destroy this"
+    "You take (30 » 50)% less damage",
+    "When you Enrage or the Sandstorm starts, Destroy this",
+    "When this is destroyed, Haste your items 3 seconds and they gain +100% Crit Chance"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When you Enrage, Slow 2 items 4 second(s)",
-    "Icy": "When you Enrage, Freeze 2 items 2 second(s)",
-    "Turbo": "When you Enrage, Haste 2 items 4 second(s)",
-    "Shielded": "When you Enrage, Shield equal to 10% of your Max Health",
-    "Restorative": "When you Enrage, Heal equal to 10% of your Max Health",
-    "Toxic": "When you Enrage, Poison equal to 2% of your Max Health",
-    "Fiery": "When you Enrage, Burn equal to 2% of your Max Health",
-    "Deadly": "Your items have +25% Crit Chance",
+    "Heavy": "... and Slow 2 items 4 second(s)",
+    "Icy": "... and Freeze 2 items 2 second(s)",
+    "Turbo": "This has double Haste duration",
+    "Shielded": "... and Shield equal to 10% of your Max Health",
+    "Restorative": "... and Heal equal to 10% of your Max Health",
+    "Toxic": "... and Poison equal to 2% of your Max Health",
+    "Fiery": "... and Burn equal to 2% of your Max Health",
+    "Deadly": "This has double Crit gain",
     "Shiny": "This reduces Damage taken by an addtional 20%",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you Enrage, deal Damage equal to 10% of your Max Health",
-    "Mossy": "When you Enrage, Regen equal to 2% of your Max Health"
+    "Obsidian": "... and deal Damage equal to 10% of your Max Health",
+    "Mossy": "... and Regen equal to 2% of your Max Health"
   },
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "Custom_0": 30
+          "Custom_0": 30,
+          "Custom_1": 100,
+          "HasteAmount": 3000
         },
         "abilities": [
           "0",
-          "2"
+          "2",
+          "3",
+          "4"
         ],
         "auras": [
           "1"
@@ -45,11 +52,13 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 60
+          "Custom_0": 50
         },
         "abilities": [
           "0",
-          "2"
+          "2",
+          "3",
+          "4"
         ],
         "auras": [
           "1"
@@ -70,7 +79,8 @@
           "Target": {
             "type": "Self"
           }
-        }
+        },
+        "Priority": "Highest"
       },
       "2": {
         "Trigger": {
@@ -81,7 +91,63 @@
           "Target": {
             "type": "Self"
           }
-        }
+        },
+        "Priority": "Highest"
+      },
+      "3": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "WorksIn": "CombatOnly"
+      },
+      "4": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Priority": "Immediate",
+        "WorksIn": "CombatOnly"
       }
     },
     "auras": {
@@ -109,7 +175,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_0",
@@ -153,10 +218,9 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -171,7 +235,8 @@
                   "ComparisonValue": 0
                 }
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {
@@ -186,10 +251,9 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -198,7 +262,8 @@
                 "type": "Random",
                 "TargetSection": "OpponentHand"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {
@@ -210,46 +275,31 @@
         ]
       },
       "Turbo": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "PlayerEnraged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            },
+            "ActiveIn": "HandAndStash",
             "Action": {
-              "type": "Haste",
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
-                "type": "Random",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
+                "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "HasteTargets": 2,
-          "HasteAmount": 4000
-        },
         "tags": [
-          "Haste"
+          "HasteReference"
         ]
       },
       "Shielded": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -258,7 +308,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "auras": {
@@ -298,10 +349,9 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -310,7 +360,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "auras": {
@@ -350,10 +401,9 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -362,7 +412,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "auras": {
@@ -402,10 +453,9 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -414,7 +464,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "auras": {
@@ -453,28 +504,20 @@
       "Deadly": {
         "auras": {
           "e1": {
+            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "CritChance",
-              "Operation": "Add",
-              "Value": 25,
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
-                }
+                "type": "Self"
               }
             }
           }
         },
         "tags": [
-          "Crit"
+          "CritReference"
         ]
       },
       "Shiny": {
@@ -527,10 +570,9 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -539,7 +581,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "auras": {
@@ -580,10 +623,9 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "PlayerEnraged",
+              "type": "BeforeCardDestroyed",
               "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Self"
               }
             },
             "Action": {
@@ -596,7 +638,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "auras": {

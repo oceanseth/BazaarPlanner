@@ -37,37 +37,19 @@
         "attributes": {
           "Custom_0": 10,
           "Custom_1": 25
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1",
-          "2"
-        ]
+        }
       },
       "Gold": {
         "attributes": {
           "Custom_0": 15,
           "Custom_1": 50
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1",
-          "2"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 20,
           "Custom_1": 100
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1",
-          "2"
-        ]
+        }
       }
     },
     "auras": {

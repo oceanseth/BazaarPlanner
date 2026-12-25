@@ -30,7 +30,8 @@
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
-    "Mossy": "Regen equal to 10% of this item's Damage"
+    "Mossy": "Regen equal to 10% of this item's Damage",
+    "Golden": "This has double value"
   },
   "rules": {
     "tiers": {
@@ -488,6 +489,22 @@
         "tags": [
           "Regen"
         ]
+      },
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
       }
     }
   }

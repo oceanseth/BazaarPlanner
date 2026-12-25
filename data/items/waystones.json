@@ -9,7 +9,7 @@
     "Quest",
     "Haste"
   ],
-  "cooldown": "(5/4/3/2)",
+  "cooldown": "(6/5/4/3)",
   "ammo": null,
   "text": [
     "Haste another item 1 second"
@@ -35,13 +35,13 @@
     "Visit Kev (1)": "Shield 50",
     "Visit Valpak (1)": "Your Loot items have +1 Value",
     "Visit Curio (1)": "At the start of each day, get a Loot item",
-    "Go on an Expedition (1)": "This has +1 Multicast"
+    "Visit or Fight a Legendary-tier Encounter (1)": "This has +1 Multicast"
   },
   "rules": {
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "HasteAmount": 1000,
           "HasteTargets": 1
@@ -49,17 +49,17 @@
       },
       "Silver": {
         "attributes": {
-          "CooldownMax": 4000
+          "CooldownMax": 5000
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 3000
+          "CooldownMax": 4000
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 2000
+          "CooldownMax": 3000
         }
       }
     },

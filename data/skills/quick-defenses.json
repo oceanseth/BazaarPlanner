@@ -22,22 +22,12 @@
       "Gold": {
         "attributes": {
           "Custom_0": 5
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 10
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1"
-        ]
+        }
       }
     },
     "auras": {

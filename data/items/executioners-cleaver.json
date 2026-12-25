@@ -13,18 +13,18 @@
     "DamageReference",
     "HealthReference"
   ],
-  "cooldown": 6,
+  "cooldown": "(6/5/4)",
   "ammo": null,
   "text": [
-    "Deal (100 » 200 » 400) Damage",
+    "Deal (100 » 200 » 300) Damage",
     "Your items have +Crit Chance equal to the Rage you've gained this fight",
-    "While your enemy is below half Health, this has double Damage"
+    "While an enemy is below half Health, this has double Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 3 items 2 second(s)",
+    "Heavy": "Slow 3 items 1 second(s)",
     "Icy": "Freeze 2 item(s) 1 second(s)",
-    "Turbo": "Haste 3 items 2 second(s)",
+    "Turbo": "Haste 3 items 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -46,12 +46,14 @@
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 200
+          "DamageAmount": 200,
+          "CooldownMax": 5000
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 400
+          "DamageAmount": 300,
+          "CooldownMax": 4000
         }
       }
     },
@@ -102,7 +104,7 @@
             }
           }
         },
-        "Priority": "Low",
+        "Priority": "Immediate",
         "WorksIn": "CombatOnly"
       }
     },
@@ -187,7 +189,7 @@
         },
         "attributes": {
           "SlowTargets": 3,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -239,7 +241,7 @@
         },
         "attributes": {
           "HasteTargets": 3,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

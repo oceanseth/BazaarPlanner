@@ -1,5 +1,5 @@
 {
-  "id": "7f95be65-d032-42d2-9e4b-ca2a579a380d",
+  "id": "e3a8efa1-1dfc-4dd5-a1fe-7daaa8315e18",
   "name": "Infernal",
   "day": 6,
   "health": 1925,
@@ -10,7 +10,7 @@
     },
     {
       "name": "Tracer Fire",
-      "tier": 1
+      "tier": 2
     },
     {
       "name": "Strength",

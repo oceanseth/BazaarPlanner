@@ -8,6 +8,7 @@
     "Weapon",
     "Relic",
     "Damage",
+    "Lifesteal",
     "CritReference",
     "DamageReference"
   ],
@@ -15,7 +16,8 @@
   "ammo": null,
   "text": [
     "Deal 20 Damage",
-    "When you Crit, double this item's Damage"
+    "When you Crit, double this item's Damage",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",

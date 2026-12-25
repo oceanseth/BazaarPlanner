@@ -1,7 +1,7 @@
 {
   "name": "Neophiliac",
   "cardId": "f9170d20-9caa-41ca-82dd-9536f2f75dd6",
-  "tier": 2,
+  "tier": 3,
   "tags": [
     "Common",
     "Skill",
@@ -13,11 +13,11 @@
     "Charge"
   ],
   "text": [
-    "The first time you Freeze, Burn, Slow, Poison, and Haste each fight, Charge an item (1 » 2) second(s)"
+    "The first time you Freeze, Burn, Slow, Poison, and Haste each fight, Charge an item 1 second(s)"
   ],
   "rules": {
     "tiers": {
-      "Gold": {
+      "Diamond": {
         "attributes": {
           "ChargeAmount": 1000,
           "ChargeTargets": 1,
@@ -26,11 +26,6 @@
           "Custom_2": 0,
           "Custom_3": 0,
           "Custom_4": 0
-        }
-      },
-      "Diamond": {
-        "attributes": {
-          "ChargeAmount": 2000
         }
       }
     },

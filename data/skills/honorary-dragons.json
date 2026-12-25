@@ -5,11 +5,10 @@
   "tags": [
     "TheDragons",
     "Skill",
-    "Dragon",
-    "Drone"
+    "Dragon"
   ],
   "text": [
-    "Your Drones are Dragons"
+    "Your items are Dragons"
   ],
   "rules": {
     "tiers": {
@@ -26,14 +25,7 @@
           ],
           "Target": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "Tag",
-              "Tags": [
-                "Drone"
-              ],
-              "Operator": "Any"
-            }
+            "TargetSection": "SelfHand"
           }
         }
       }

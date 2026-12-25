@@ -17,7 +17,7 @@
   "text": [
     "A Vehicle starts Flying",
     "Burn 5",
-    "While your enemy is Burned, the Cooldown of your Vehicles is reduced by 1 second"
+    "While an enemy is Burned, the Cooldown of your Vehicles is reduced by 1 second"
   ],
   "enchants": {
     "Golden": "This has double value",

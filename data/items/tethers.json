@@ -14,7 +14,7 @@
   "text": [
     "(1 » 2 » 3 » 4) of your items stop Flying",
     "When you use a Flying item, Charge this 1 second",
-    "When your items stop Flying, Shield 30"
+    "When your items stop Flying, Shield (25 » 50 » 75 » 100)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -26,7 +26,7 @@
     "Toxic": "When your items stop Flying, Poison equal to 10% of this item's Shield",
     "Fiery": "When your items stop Flying, Burn equal to 10% of this item's Shield",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "When your items stop Flying, your items gain 10% Crit Chance",
+    "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "When your items stop Flying, deal Damage equal to this item's Shield",
     "Mossy": "When your items stop Flying, Regen equal to 10% of this item's Shield"
@@ -38,24 +38,27 @@
           "CooldownMax": 8002,
           "Multicast": 1,
           "FlyingTargets": 1,
-          "ShieldApplyAmount": 30,
+          "ShieldApplyAmount": 25,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
         }
       },
       "Silver": {
         "attributes": {
-          "FlyingTargets": 2
+          "FlyingTargets": 2,
+          "ShieldApplyAmount": 50
         }
       },
       "Gold": {
         "attributes": {
-          "FlyingTargets": 3
+          "FlyingTargets": 3,
+          "ShieldApplyAmount": 75
         }
       },
       "Diamond": {
         "attributes": {
-          "FlyingTargets": 4
+          "FlyingTargets": 4,
+          "ShieldApplyAmount": 100
         }
       }
     },
@@ -404,24 +407,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardStoppedFlying",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 25,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -434,8 +426,7 @@
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [

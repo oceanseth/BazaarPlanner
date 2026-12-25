@@ -424,14 +424,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
+                "TargetMode": "LeftCard"
               }
             }
           },
@@ -444,14 +437,7 @@
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "LeftCard",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
+                "TargetMode": "LeftCard"
               }
             }
           }

@@ -7,12 +7,15 @@
     "Small",
     "Tool",
     "Tech",
-    "BurnReference"
+    "BurnReference",
+    "Crit",
+    "HasteReference"
   ],
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Your items gain (2 » 4 » 6) Burn"
+    "Your items gain (2 » 4 » 6) Burn",
+    "When you Haste, your items gain (1 » 2 » 3)% Crit Chance"
   ],
   "enchants": {
     "Heavy": "Slow an item 2 second(s)",
@@ -34,17 +37,20 @@
         "attributes": {
           "CooldownMax": 5000,
           "Multicast": 1,
-          "Custom_0": 2
+          "Custom_0": 2,
+          "Custom_1": 1
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 4
+          "Custom_0": 4,
+          "Custom_1": 2
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 6,
+          "Custom_1": 3
         }
       }
     },
@@ -79,6 +85,39 @@
           }
         },
         "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Priority": "Low"
       }
     },
     "enchants": {

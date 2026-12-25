@@ -21,15 +21,15 @@
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 80",
-    "Restorative": "Heal 80",
-    "Toxic": "Poison 8",
-    "Fiery": "Burn 8",
+    "Shielded": "Shield 25",
+    "Restorative": "Heal 25",
+    "Toxic": "Poison 2",
+    "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "Your Friends gain 10% Crit Chance",
+    "Deadly": "Your Friends have +40% Crit Chance",
     "Obsidian": "Your Friends gain 20 Damage",
-    "Mossy": "Regen 8"
+    "Mossy": "Regen 2"
   },
   "rules": {
     "tiers": {
@@ -204,7 +204,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 25
         },
         "tags": [
           "Shield"
@@ -226,7 +226,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 80
+          "HealAmount": 25
         },
         "tags": [
           "Heal"
@@ -248,7 +248,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 8
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -270,7 +270,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 8
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -300,20 +300,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 40,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -321,25 +314,19 @@
                   "type": "And",
                   "Conditions": [
                     {
-                      "type": "And",
-                      "Conditions": [
-                        {
-                          "type": "Tag",
-                          "Tags": [
-                            "Friend"
-                          ],
-                          "Operator": "Any"
-                        },
-                        {
-                          "type": "CanCrit"
-                        }
-                      ]
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Friend"
+                      ],
+                      "Operator": "Any"
                     }
                   ]
                 }
               }
-            },
-            "Priority": "Low"
+            }
           }
         },
         "tags": [
@@ -411,7 +398,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 8
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

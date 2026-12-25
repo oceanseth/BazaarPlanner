@@ -1,7 +1,7 @@
 {
   "name": "Machete",
   "cardId": "05a83727-cfd8-4f9b-a109-e720714de70b",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Karnok",
     "Small",
@@ -10,10 +10,10 @@
     "Damage",
     "Rage"
   ],
-  "cooldown": "(4/3/2)",
+  "cooldown": "(3/2)",
   "ammo": null,
   "text": [
-    "Deal (10 » 20 » 30) Damage",
+    "Deal (20 » 30) Damage",
     "If this is your only item with a Cooldown, gain 50 Rage"
   ],
   "enchants": {
@@ -33,18 +33,12 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "CooldownMax": 4000,
-          "Multicast": 1,
-          "DamageAmount": 10,
-          "RageApplyAmount": 50
-        }
-      },
       "Gold": {
         "attributes": {
           "CooldownMax": 3000,
-          "DamageAmount": 20
+          "DamageAmount": 20,
+          "Multicast": 1,
+          "RageApplyAmount": 50
         }
       },
       "Diamond": {

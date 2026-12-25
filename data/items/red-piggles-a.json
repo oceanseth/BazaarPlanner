@@ -23,7 +23,7 @@
     "Fiery": "Adjacent items gain (1 » 1 » 2 » 2) Burn",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Deadly": "Adjacent Weapons have +25% Crit Chance",
+    "Deadly": "Adjacent Weapons have +30% Crit Chance",
     "Obsidian": "Adjacent items gain (3 » 6 » 9 » 12) Damage",
     "Mossy": "Adjacent items gain (1 » 1 » 2 » 2) Regen"
   },
@@ -387,7 +387,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",

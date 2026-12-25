@@ -16,7 +16,7 @@
   "cooldown": 8,
   "ammo": 1,
   "text": [
-    "Heal equal to (25 » 50)% of your Max Health",
+    "Heal equal to (30 » 60)% of your Max Health",
     "When you Enrage, Reload this"
   ],
   "enchants": {
@@ -42,7 +42,7 @@
           "Multicast": 1,
           "AmmoMax": 1,
           "HealAmount": 0,
-          "Custom_0": 25,
+          "Custom_0": 30,
           "Custom_1": 0,
           "ReloadAmount": 99,
           "ReloadTargets": 1
@@ -57,7 +57,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 50
+          "Custom_0": 60
         },
         "abilities": [
           "0",
@@ -133,7 +133,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_1",

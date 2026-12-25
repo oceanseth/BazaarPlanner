@@ -10,7 +10,7 @@
     "FlyingReference",
     "Charge"
   ],
-  "cooldown": 4,
+  "cooldown": 3,
   "ammo": null,
   "text": [
     "(2 » 3 » 4) small items start Flying",
@@ -18,24 +18,24 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield 100",
-    "Restorative": "Heal 100",
-    "Toxic": "Poison 10",
-    "Fiery": "Burn 10",
+    "Heavy": "When you use a Small item, Slow an item 1 second(s)",
+    "Icy": "When you use a Small item, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use a Small item, Haste an item 1 second(s)",
+    "Shielded": "When you use a Small item, Shield 20",
+    "Restorative": "When you use a Small item, Heal 20",
+    "Toxic": "When you use a Small item, Poison 2",
+    "Fiery": "When you use a Small item, Burn 2",
     "Shiny": "This has double Charge",
     "Deadly": "Your Flying items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 100 Damage",
-    "Mossy": "Regen 10"
+    "Obsidian": "When you use a Small item, deal 20 Damage",
+    "Mossy": "When you use a Small item, Regen 2"
   },
   "rules": {
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 3000,
           "Multicast": 1,
           "FlyingTargets": 2,
           "ChargeTargets": 1,
@@ -135,7 +135,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "Slow",
@@ -153,7 +163,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -164,7 +174,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "Freeze",
@@ -177,7 +197,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -187,7 +207,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "Haste",
@@ -205,7 +235,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 1,
           "HasteAmount": 1000
         },
         "tags": [
@@ -216,7 +246,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -228,7 +268,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 100
+          "ShieldApplyAmount": 20
         },
         "tags": [
           "Shield"
@@ -238,7 +278,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -250,7 +300,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 100
+          "HealAmount": 20
         },
         "tags": [
           "Heal"
@@ -260,7 +310,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -272,7 +332,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 10
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -282,7 +342,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -294,7 +364,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 10
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -360,7 +430,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "PlayerDamage",
@@ -372,7 +452,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 100
+          "DamageAmount": 20
         },
         "tags": [
           "Weapon",
@@ -383,7 +463,17 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",
@@ -399,7 +489,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 10
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

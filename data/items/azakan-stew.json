@@ -47,53 +47,17 @@
           "ShieldApplyAmount": 30,
           "RegenApplyAmount": 3,
           "BurnApplyAmount": 3
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7"
-        ]
+        }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 7000
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 6000
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7"
-        ]
+        }
       }
     },
     "abilities": {

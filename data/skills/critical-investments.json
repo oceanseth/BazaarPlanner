@@ -1,7 +1,7 @@
 {
   "name": "Critical Investments",
   "cardId": "ae41f574-fc9f-492a-8ae0-45853ab607a6",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Pygmalien",
     "Skill",
@@ -10,10 +10,15 @@
     "Crit"
   ],
   "text": [
-    "Your Properties and Toys have +(10 » 15 » 20)% Crit Chance"
+    "Your Properties and Toys have +(5 » 10 » 15 » 20)% Crit Chance"
   ],
   "rules": {
     "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
       "Silver": {
         "attributes": {
           "Custom_0": 10

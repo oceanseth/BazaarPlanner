@@ -11,7 +11,7 @@
     "BurnReference",
     "CritReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Burn (6 » 9 » 12)",
@@ -19,9 +19,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 2 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to 5 times this item's Burn",
     "Restorative": "Heal equal to 5 times this item's Burn",
     "Toxic": "Poison equal to this item's Burn",
@@ -36,7 +36,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "BurnApplyAmount": 6,
           "Custom_0": 4,
@@ -147,7 +147,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -199,7 +199,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

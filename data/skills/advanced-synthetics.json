@@ -56,6 +56,13 @@
               "Subject": {
                 "type": "Self"
               }
+            },
+            {
+              "type": "CardUpgraded",
+              "Subject": {
+                "type": "Self"
+              },
+              "ExcludeFusion": true
             }
           ]
         },
@@ -93,6 +100,13 @@
               "Subject": {
                 "type": "Self"
               }
+            },
+            {
+              "type": "CardUpgraded",
+              "Subject": {
+                "type": "Self"
+              },
+              "ExcludeFusion": true
             }
           ]
         },
@@ -131,6 +145,13 @@
               "Subject": {
                 "type": "Self"
               }
+            },
+            {
+              "type": "CardUpgraded",
+              "Subject": {
+                "type": "Self"
+              },
+              "ExcludeFusion": true
             }
           ]
         },

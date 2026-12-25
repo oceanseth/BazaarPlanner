@@ -20,14 +20,14 @@
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 20",
-    "Restorative": "Heal 20",
+    "Shielded": "Shield 25",
+    "Restorative": "Heal 25",
     "Toxic": "Poison 2",
     "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your items have +25% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 20 Damage",
+    "Obsidian": "Deal 25 Damage",
     "Mossy": "Regen 2"
   },
   "rules": {
@@ -208,7 +208,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 25
         },
         "tags": [
           "Shield"
@@ -230,7 +230,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 25
         },
         "tags": [
           "Heal"
@@ -346,7 +346,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 25
         },
         "tags": [
           "Weapon",

@@ -1,7 +1,7 @@
 {
   "name": "Hands of Time",
   "cardId": "84a27aa9-5606-4418-a2dd-d6e4065e81c9",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Common",
     "Medium",
@@ -9,7 +9,7 @@
     "Tool",
     "Cooldown"
   ],
-  "cooldown": "(6/5/4)",
+  "cooldown": "(4/3)",
   "ammo": null,
   "text": [
     "Reduce another Tool's Cooldown by 1 second"
@@ -19,51 +19,28 @@
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield 100",
-    "Restorative": "Heal 100",
-    "Toxic": "Poison 10",
-    "Fiery": "Burn 10",
+    "Shielded": "Shield 75",
+    "Restorative": "Heal 75",
+    "Toxic": "Poison 7",
+    "Fiery": "Burn 7",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your Tools have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 100 Damage",
-    "Mossy": "Regen 10"
+    "Obsidian": "Deal 75 Damage",
+    "Mossy": "Regen 7"
   },
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "CooldownMax": 6000,
-          "Multicast": 1
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
-      },
       "Gold": {
         "attributes": {
-          "CooldownMax": 5000
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+          "CooldownMax": 4000,
+          "Multicast": 1
+        }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 4000
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
+          "CooldownMax": 3000
+        }
       }
     },
     "abilities": {
@@ -222,7 +199,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 100
+          "ShieldApplyAmount": 75
         },
         "tags": [
           "Shield"
@@ -244,7 +221,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 100
+          "HealAmount": 75
         },
         "tags": [
           "Heal"
@@ -266,7 +243,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 10
+          "PoisonApplyAmount": 7
         },
         "tags": [
           "Poison"
@@ -288,7 +265,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 10
+          "BurnApplyAmount": 7
         },
         "tags": [
           "Burn"
@@ -367,7 +344,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 100
+          "DamageAmount": 75
         },
         "tags": [
           "Weapon",
@@ -394,7 +371,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 10
+          "RegenApplyAmount": 7
         },
         "tags": [
           "Regen"

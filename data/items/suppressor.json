@@ -1,7 +1,7 @@
 {
   "name": "Suppressor",
   "cardId": "02fa39ce-6cc0-4ad2-bd35-5c70a47354d6",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Vanessa",
     "Small",
@@ -12,8 +12,8 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "The item to the left has +(25 » 50 » 75) Damage",
-    "If you have exactly one Weapon, its Cooldown is reduced by (5 » 10 » 15)%"
+    "The item to the left has +(50 » 100) Damage",
+    "If you have exactly one Weapon, its Cooldown is reduced by (10 » 15)%"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -32,12 +32,6 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 25,
-          "Custom_1": 5
-        }
-      },
       "Gold": {
         "attributes": {
           "Custom_0": 50,
@@ -46,7 +40,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 75,
+          "Custom_0": 100,
           "Custom_1": 15
         }
       }

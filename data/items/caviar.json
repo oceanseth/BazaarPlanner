@@ -20,18 +20,18 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When you Crit with an adjacent item, Slow 2 item(s) 1 second(s)",
-    "Icy": "When you Crit with an adjacent item, Freeze 2 item(s) 0.5 second(s)",
-    "Turbo": "When you Crit with an adjacent item, Haste 2 item(s) 1 second(s)",
-    "Shielded": "When you Crit with an adjacent item, Shield 40",
-    "Restorative": "When you Crit with an adjacent item, Heal 40",
-    "Toxic": "When you Crit with an adjacent item, Poison 4",
-    "Fiery": "When you Crit with an adjacent item, Burn 4",
+    "Heavy": "When you Crit, Slow an item 1 second(s)",
+    "Icy": "When you Crit, Freeze an item 0.5 second(s)",
+    "Turbo": "When you Crit, Haste an item 1 second(s)",
+    "Shielded": "When you Crit, Shield 20",
+    "Restorative": "When you Crit, Heal 20",
+    "Toxic": "When you Crit, Poison 2",
+    "Fiery": "When you Crit, Burn 2",
     "Shiny": "This has double Crit Chance bonus and double value gain",
     "Deadly": "This has double Crit Chance bonus",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "When you Crit with an adjacent item, deal 40 Damage",
-    "Mossy": "When you Crit with an adjacent item, Regen 4"
+    "Obsidian": "When you Crit, deal 20 Damage",
+    "Mossy": "When you Crit, Regen 2"
   },
   "rules": {
     "tiers": {
@@ -108,9 +108,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -129,7 +128,7 @@
           }
         },
         "attributes": {
-          "SlowTargets": 2,
+          "SlowTargets": 1,
           "SlowAmount": 1000
         },
         "tags": [
@@ -142,9 +141,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -157,7 +155,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 500
         },
         "tags": [
@@ -170,9 +168,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -191,7 +188,7 @@
           }
         },
         "attributes": {
-          "HasteTargets": 2,
+          "HasteTargets": 1,
           "HasteAmount": 1000
         },
         "tags": [
@@ -204,9 +201,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -219,7 +215,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 40
+          "ShieldApplyAmount": 20
         },
         "tags": [
           "Shield"
@@ -231,9 +227,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -246,7 +241,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 40
+          "HealAmount": 20
         },
         "tags": [
           "Heal"
@@ -258,9 +253,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -273,7 +267,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 4
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -285,9 +279,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -300,7 +293,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 4
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -430,9 +423,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -445,7 +437,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 40
+          "DamageAmount": 20
         },
         "tags": [
           "Weapon",
@@ -458,9 +450,8 @@
             "Trigger": {
               "type": "CardCritted",
               "Subject": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor"
+                "type": "Section",
+                "TargetSection": "SelfHand"
               }
             },
             "Action": {
@@ -477,7 +468,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 4
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

@@ -16,22 +16,23 @@
   "ammo": null,
   "text": [
     "When you use an adjacent Food, Freeze an item 0.5 second(s)",
-    "Chilled: When you Freeze, deal (100 » 200) Damage"
+    "When you Freeze, deal (50 » 100) Damage",
+    "Chilled: This has +100 Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Chilled: When you Freeze, Slow 1 items 1 second(s)",
+    "Heavy": "When you Freeze, Slow 1 items 1 second(s)",
     "Icy": "This Freezes for twice as long",
-    "Turbo": "Chilled: When you Freeze, Haste an item 1 second(s)",
-    "Shielded": "Chilled: When you Freeze, Shield equal to this item's Damage",
-    "Restorative": "Chilled: When you Freeze, Heal equal to this item's Damage",
-    "Toxic": "Chilled: When you Freeze, Poison equal to 10% of this item's Damage",
-    "Fiery": "Chilled: When you Freeze, Burn equal to 10% of this item's Damage",
+    "Turbo": "When you Freeze, Haste an item 1 second(s)",
+    "Shielded": "When you Freeze, Shield equal to this item's Damage",
+    "Restorative": "When you Freeze, Heal equal to this item's Damage",
+    "Toxic": "When you Freeze, Poison equal to 10% of this item's Damage",
+    "Fiery": "When you Freeze, Burn equal to 10% of this item's Damage",
     "Shiny": "This has double Damage",
-    "Deadly": "Your Food have +40% Crit Chance",
+    "Deadly": "Your Food have +50% Crit Chance",
     "Radiant": "Your Food are affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage",
-    "Mossy": "Chilled: When you Freeze, Regen equal to 10% of this item's Damage"
+    "Mossy": "When you Freeze, Regen equal to 10% of this item's Damage"
   },
   "rules": {
     "tiers": {
@@ -39,12 +40,12 @@
         "attributes": {
           "FreezeAmount": 500,
           "FreezeTargets": 1,
-          "DamageAmount": 100
+          "DamageAmount": 50
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 200
+          "DamageAmount": 100
         }
       }
     },
@@ -88,6 +89,20 @@
             "TargetMode": "Opponent"
           }
         },
+        "Priority": "Low"
+      }
+    },
+    "auras": {
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": 100,
+          "Target": {
+            "type": "Self"
+          }
+        },
         "Prerequisites": [
           {
             "type": "CardCount",
@@ -103,8 +118,7 @@
             "Comparison": "Equal",
             "Amount": 1
           }
-        ],
-        "Priority": "Low"
+        ]
       }
     },
     "enchants": {
@@ -146,23 +160,7 @@
                   "ComparisonValue": 0
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "attributes": {
@@ -214,23 +212,7 @@
                   "ComparisonValue": 0
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "attributes": {
@@ -257,23 +239,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {
@@ -324,23 +290,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {
@@ -391,23 +341,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {
@@ -458,23 +392,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {
@@ -532,7 +450,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 40,
+              "Value": 50,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -640,23 +558,7 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "CardCount",
-                "Subject": {
-                  "type": "Self",
-                  "Conditions": {
-                    "type": "Attribute",
-                    "Attribute": "Chilled",
-                    "ComparisonOperator": "NotEqual",
-                    "ComparisonValue": 0
-                  }
-                },
-                "Comparison": "Equal",
-                "Amount": 1
-              }
-            ]
+            }
           }
         },
         "auras": {

@@ -17,15 +17,15 @@
   "ammo": null,
   "text": [
     "Deal 10 Damage",
-    "At the start of each fight with Dragon Tooth, spend 3 Gold and your items permanently gain (4 » 8 » 12) Damage"
+    "At the start of each fight with Dragon Tooth, spend 3 Gold and your items permanently gain (3 » 6 » 9) Damage"
   ],
   "enchants": {
     "Golden": "The buff is now free!",
     "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 2 second(s)",
-    "Shielded": "Shield 20",
-    "Restorative": "Heal 20",
+    "Shielded": "Shield 40",
+    "Restorative": "Heal 40",
     "Toxic": "Poison equal to 10% of this item's Damage",
     "Fiery": "Burn equal to 10% of this item's Damage",
     "Shiny": "This has +1 Multicast",
@@ -41,19 +41,19 @@
           "CooldownMax": 5000,
           "Multicast": 1,
           "DamageAmount": 10,
-          "Custom_0": 4,
+          "Custom_0": 3,
           "Custom_1": 3,
           "Custom_2": 0
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 8
+          "Custom_0": 6
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 12
+          "Custom_0": 9
         }
       }
     },
@@ -388,7 +388,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 40
         },
         "tags": [
           "Shield"
@@ -410,7 +410,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 40
         },
         "tags": [
           "Heal"

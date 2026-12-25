@@ -45,9 +45,7 @@
         "attributes": {
           "Custom_0": 2
         },
-        "abilities": [
-          "0"
-        ],
+        "abilities": [],
         "auras": [
           "0",
           "1"
@@ -102,7 +100,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_1",

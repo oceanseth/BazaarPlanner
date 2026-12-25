@@ -10,23 +10,23 @@
   "cooldown": 6,
   "ammo": null,
   "text": [
-    "Slow all enemy items (1 » 2 » 3) second(s)",
+    "When this is destroyed, Slow all enemy items (1 » 2 » 3) second(s)",
     "Destroy this"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "This Slows for twice as long",
-    "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste an item 4 second(s)",
-    "Shielded": "Shield 150",
-    "Restorative": "Heal 150",
-    "Toxic": "Poison 15",
-    "Fiery": "Burn 15",
+    "Icy": "When this is destroyed, Freeze all enemy items 0.5 second(s)",
+    "Turbo": "When this is destroyed, Haste your items 1 second(s)",
+    "Shielded": "When this is destroyed, Shield 150",
+    "Restorative": "When this is destroyed, Heal 150",
+    "Toxic": "When this is destroyed, Poison 15",
+    "Fiery": "When this is destroyed, Burn 15",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your items gain 10% Crit Chance",
-    "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 150 Damage",
-    "Mossy": "Regen 15"
+    "Deadly": "When this is Destroyed, your items gain 25% Crit Chance",
+    "Radiant": "This is immune to Freeze and Slow",
+    "Obsidian": "When this is destroyed, deal 150 Damage",
+    "Mossy": "When this is destroyed, Regen 15"
   },
   "rules": {
     "tiers": {
@@ -52,7 +52,10 @@
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "CardFired"
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
         },
         "Action": {
           "type": "Slow",
@@ -66,7 +69,8 @@
               "ComparisonValue": 0
             }
           }
-        }
+        },
+        "Priority": "Immediate"
       },
       "1": {
         "Trigger": {
@@ -140,7 +144,10 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "Freeze",
@@ -152,8 +159,8 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 1,
-          "FreezeAmount": 1000
+          "FreezeTargets": 10,
+          "FreezeAmount": 500
         },
         "tags": [
           "Freeze"
@@ -163,7 +170,10 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "Haste",
@@ -181,8 +191,8 @@
           }
         },
         "attributes": {
-          "HasteTargets": 1,
-          "HasteAmount": 4000
+          "HasteTargets": 10,
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"
@@ -192,7 +202,10 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -200,7 +213,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {
@@ -214,7 +228,10 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -222,7 +239,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {
@@ -236,7 +254,10 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -244,7 +265,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {
@@ -258,7 +280,10 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "PlayerBurnApply",
@@ -266,7 +291,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {
@@ -296,11 +322,14 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
+              "Value": 25,
               "AttributeType": "CritChance",
               "Operation": "Add",
               "Duration": {
@@ -330,15 +359,17 @@
       "Radiant": {
         "attributes": {
           "PercentSlowReduction": 100,
-          "PercentFreezeReduction": 100,
-          "DestroyImmunity": 1
+          "PercentFreezeReduction": 100
         }
       },
       "Obsidian": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "PlayerDamage",
@@ -346,7 +377,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Opponent"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {
@@ -361,7 +393,10 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",
@@ -373,7 +408,8 @@
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
               }
-            }
+            },
+            "Priority": "Immediate"
           }
         },
         "attributes": {

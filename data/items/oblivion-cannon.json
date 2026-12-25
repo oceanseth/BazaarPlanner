@@ -10,7 +10,7 @@
     "Damage",
     "DamageReference"
   ],
-  "cooldown": 8,
+  "cooldown": 7,
   "ammo": null,
   "text": [
     "Destroy the smallest enemy item",
@@ -36,7 +36,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 8000,
+          "CooldownMax": 7000,
           "Multicast": 1,
           "DamageAmount": 200,
           "DisableTargets": 1,

@@ -5,9 +5,10 @@
   "tags": [
     "Stelle",
     "Medium",
+    "Tool",
     "Burn"
   ],
-  "cooldown": 4,
+  "cooldown": 2,
   "ammo": null,
   "text": [
     "Destroy this",
@@ -32,20 +33,49 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 2000,
           "Multicast": 1,
-          "BurnApplyAmount": 12
-        }
+          "BurnApplyAmount": 12,
+          "Custom_0": 2,
+          "Custom_1": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4"
+        ]
       },
       "Gold": {
         "attributes": {
           "BurnApplyAmount": 24
-        }
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4"
+        ]
       },
       "Diamond": {
         "attributes": {
           "BurnApplyAmount": 36
-        }
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4"
+        ]
       }
     },
     "abilities": {
@@ -132,7 +162,142 @@
             "type": "Self"
           }
         },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
         "Priority": "Highest"
+      },
+      "3": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "TransformDestroyed",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterIdList",
+                    "Ids": [
+                      "aadb8722-9ff1-46cc-95e1-893f7180e191"
+                    ]
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": 1,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorInheritEnchantment",
+                "Inherits": false
+              },
+              {
+                "type": "SpawnBehaviorInheritTier",
+                "Inherits": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      }
+    },
+    "auras": {
+      "4": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {

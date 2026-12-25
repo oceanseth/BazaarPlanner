@@ -14,7 +14,7 @@
   "cooldown": 3,
   "ammo": 2,
   "text": [
-    "(2 » 3 » 4) Vehicles start Flying",
+    "(2 » 3 » 4) items start Flying",
     "When one of your Vehicles starts Flying, Charge it 1 second",
     "When this is destroyed, Slow (2 » 3 » 4) items 2 seconds"
   ],
@@ -23,15 +23,15 @@
     "Heavy": "This Slows for twice as long",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 20",
-    "Restorative": "Heal 20",
-    "Toxic": "Poison 2",
-    "Fiery": "Burn 2",
+    "Shielded": "Shield 50",
+    "Restorative": "Heal 50",
+    "Toxic": "Poison 5",
+    "Fiery": "Burn 5",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your Vehicles have +40% Crit Chance",
     "Radiant": "This is immune to Freeze and Slow",
-    "Obsidian": "Deal 20 Damage",
-    "Mossy": "Regen 2"
+    "Obsidian": "Deal 50 Damage",
+    "Mossy": "Regen 5"
   },
   "rules": {
     "tiers": {
@@ -71,22 +71,10 @@
             "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "And",
-              "Conditions": [
-                {
-                  "type": "Tag",
-                  "Tags": [
-                    "Vehicle"
-                  ],
-                  "Operator": "Any"
-                },
-                {
-                  "type": "Attribute",
-                  "Attribute": "Flying",
-                  "ComparisonOperator": "Equal",
-                  "ComparisonValue": 0
-                }
-              ]
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
             }
           }
         }
@@ -249,7 +237,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 50
         },
         "tags": [
           "Shield"
@@ -271,7 +259,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 50
         },
         "tags": [
           "Heal"
@@ -293,7 +281,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 2
+          "PoisonApplyAmount": 5
         },
         "tags": [
           "Poison"
@@ -315,7 +303,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 2
+          "BurnApplyAmount": 5
         },
         "tags": [
           "Burn"
@@ -393,7 +381,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 50
         },
         "tags": [
           "Weapon",
@@ -420,7 +408,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 2
+          "RegenApplyAmount": 5
         },
         "tags": [
           "Regen"

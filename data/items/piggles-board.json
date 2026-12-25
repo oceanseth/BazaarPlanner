@@ -11,7 +11,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you use a Toy, Charge another Toy (1 » 2) second(s)"
+    "When you use a Toy, Charge another Toy (1 » 1.5) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -38,7 +38,7 @@
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 2000
+          "ChargeAmount": 1500
         }
       }
     },
@@ -76,6 +76,12 @@
                 {
                   "type": "TriggerSource",
                   "IsNot": true
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
                 }
               ]
             }

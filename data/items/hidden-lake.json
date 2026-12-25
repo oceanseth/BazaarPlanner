@@ -1,7 +1,7 @@
 {
   "name": "Hidden Lake",
   "cardId": "84edf515-c3bc-43f4-becb-b53b59e4abcc",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Karnok",
     "Large",
@@ -14,7 +14,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "You have +(20 » 30 » 40)% Max Health",
+    "You have +(25 » 50)% Max Health",
     "While you are below 50% Max Health, adjacent items have their Cooldown reduced by half"
   ],
   "enchants": {
@@ -34,10 +34,10 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
-          "Custom_0": 20,
-          "Custom_1": 20,
+          "Custom_0": 25,
+          "Custom_1": 25,
           "Custom_2": 0,
           "Custom_3": 50
         },
@@ -47,21 +47,10 @@
           "1"
         ]
       },
-      "Gold": {
-        "attributes": {
-          "Custom_0": 30,
-          "Custom_1": 30
-        },
-        "abilities": [],
-        "auras": [
-          "0",
-          "1"
-        ]
-      },
       "Diamond": {
         "attributes": {
-          "Custom_0": 40,
-          "Custom_1": 40
+          "Custom_0": 50,
+          "Custom_1": 50
         },
         "abilities": [],
         "auras": [
@@ -147,7 +136,6 @@
         ]
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_2",

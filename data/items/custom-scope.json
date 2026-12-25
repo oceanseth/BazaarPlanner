@@ -81,6 +81,12 @@
                     "Weapon"
                   ],
                   "Operator": "None"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
                 }
               ]
             }

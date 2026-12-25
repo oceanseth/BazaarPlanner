@@ -1,81 +1,88 @@
 {
   "name": "Geyser",
   "cardId": "77df36bf-a1d0-4815-9f07-5c330542e76a",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Karnok",
     "Medium",
     "Property",
     "Burn",
+    "BurnReference",
+    "HealReference",
     "RageReference",
-    "BurnReference"
+    "HealthReference"
   ],
-  "cooldown": "(9/8/7)",
+  "cooldown": null,
   "ammo": null,
   "text": [
-    "Burn equal to the Rage you have gained this fight"
+    "When you Heal, this gains +(15 » 30) Burn",
+    "When you Enrage, Burn equal to (3 » 6)% of your Max Health"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 3 seconds",
-    "Icy": "Freeze 2 items 1 second(s)",
-    "Turbo": "Haste 2 items 3 seconds",
-    "Shielded": "Shield equal to 5 times this item's Burn",
-    "Restorative": "Heal equal to 5 times this item's Burn",
-    "Toxic": "Poison equal to this item's Burn",
+    "Heavy": "When you Enrage, Slow 2 items 4 second(s)",
+    "Icy": "When you Enrage, Freeze 2 items 2 second(s)",
+    "Turbo": "When you Enrage, Haste 2 items 4 second(s)",
+    "Shielded": "When you Enrage, Shield equal to 5 times this item's Burn",
+    "Restorative": "When you Enrage, Heal equal to 5 times this item's Burn",
+    "Toxic": "When you Enrage, Poison equal to this item's Burn",
     "Fiery": "This has double Burn",
-    "Shiny": "This has +1 Multicast",
-    "Deadly": "This has +50% Crit Chance",
-    "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal Damage equal to 5 times this item's Burn",
-    "Mossy": "Regen equal to this item's Burn"
+    "Deadly": "Your items have +25% Crit Chance",
+    "Shiny": "This has double Burn",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "When you Enrage, deal Damage equal to 5 times this item's Burn",
+    "Mossy": "When you Enrage, Regen equal to this item's Burn"
   },
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "CooldownMax": 9000,
-          "BurnApplyAmount": 0
-        }
-      },
       "Gold": {
         "attributes": {
-          "CooldownMax": 8000
-        }
+          "BurnApplyAmount": 0,
+          "Custom_0": 3,
+          "Custom_1": 0,
+          "Custom_2": 15
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "3",
+          "9"
+        ]
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 7000
-        }
+          "Custom_0": 6,
+          "Custom_2": 30
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "3",
+          "9"
+        ]
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "CardFired"
-        },
-        "Action": {
-          "type": "PlayerBurnApply",
-          "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Opponent"
-          }
-        }
-      },
-      "1": {
-        "Trigger": {
-          "type": "PlayerAttributeChanged",
+          "type": "CardPerformedHeal",
           "Subject": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
-          },
-          "AttributeType": "Rage",
-          "ChangeType": "Gain"
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "ModifyAttribute",
           "Value": {
-            "type": "AttributeChange",
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            },
             "Modifier": {
               "ModifyMode": "Multiply",
               "Value": 1,
@@ -91,9 +98,117 @@
           "Target": {
             "type": "Self"
           }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
         },
-        "Priority": "Low",
-        "WorksIn": "CombatOnly"
+        "Action": {
+          "type": "PlayerBurnApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "auras": {
+      "3": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "HealthMax",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "ShouldRound": false
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "8": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_3",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "HealthMax",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
       }
     },
     "enchants": {
@@ -117,7 +232,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "Slow",
@@ -136,7 +255,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 3000
+          "SlowAmount": 4000
         },
         "tags": [
           "Slow"
@@ -146,7 +265,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "Freeze",
@@ -159,7 +282,7 @@
         },
         "attributes": {
           "FreezeTargets": 2,
-          "FreezeAmount": 1000
+          "FreezeAmount": 2000
         },
         "tags": [
           "Freeze"
@@ -169,7 +292,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "Haste",
@@ -188,7 +315,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 3000
+          "HasteAmount": 4000
         },
         "tags": [
           "Haste"
@@ -198,7 +325,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "PlayerShieldApply",
@@ -245,7 +376,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "PlayerHeal",
@@ -292,7 +427,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "PlayerPoisonApply",
@@ -354,50 +493,86 @@
           "BurnReference"
         ]
       },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 25,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "CanCrit"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
       "Shiny": {
         "auras": {
           "e1": {
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Multicast",
-              "Operation": "Add",
-              "Value": 1,
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
               "Target": {
                 "type": "Self"
               }
             }
           }
-        }
+        },
+        "tags": [
+          "BurnReference"
+        ]
       },
-      "Deadly": {
+      "Radiant": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "CritChance",
+              "AttributeType": "PercentFreezeReduction",
               "Operation": "Add",
               "Value": 50,
               "Target": {
-                "type": "Self"
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
               }
             }
           }
-        }
-      },
-      "Radiant": {
-        "attributes": {
-          "PercentSlowReduction": 100,
-          "PercentFreezeReduction": 100,
-          "DestroyImmunity": 1
         }
       },
       "Obsidian": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "PlayerDamage",
@@ -445,7 +620,11 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerEnraged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
             },
             "Action": {
               "type": "PlayerRegenApply",

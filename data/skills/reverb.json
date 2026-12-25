@@ -9,7 +9,7 @@
     "Charge"
   ],
   "text": [
-    "The first (4 » 8) times you use an Instrument each fight, Charge an item 1 second(s)"
+    "Every (4 » 3) times you use an Instrument, Charge an item 1 second(s)"
   ],
   "rules": {
     "tiers": {
@@ -25,8 +25,8 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_1": 8,
-          "Custom_2": 8
+          "Custom_1": 3,
+          "Custom_2": 3
         }
       }
     },
@@ -67,7 +67,7 @@
               "Conditions": {
                 "type": "Attribute",
                 "Attribute": "Custom_0",
-                "ComparisonOperator": "LessThan",
+                "ComparisonOperator": "GreaterThanOrEqual",
                 "ComparisonValue": {
                   "type": "CardAttribute",
                   "AttributeType": "Custom_1",
@@ -110,6 +110,69 @@
             "type": "Self"
           }
         },
+        "Priority": "Immediate"
+      },
+      "2": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Instrument"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
         "Priority": "Immediate"
       }
     },

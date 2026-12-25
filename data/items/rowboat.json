@@ -10,7 +10,7 @@
     "Charge",
     "Cooldown"
   ],
-  "cooldown": "(5/3)",
+  "cooldown": "(5/4)",
   "ammo": null,
   "text": [
     "Charge adjacent items 2 second(s)"
@@ -20,15 +20,15 @@
     "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 1 second(s)",
-    "Shielded": "Shield 10 Shield for each Unique type you have",
-    "Restorative": "Heal 10 Heal for each Unique type you have",
-    "Toxic": "Poison 1 Poison for each Unique type you have",
-    "Fiery": "Burn 1 Burn for each Unique type you have",
+    "Shielded": "Shield 100",
+    "Restorative": "Heal 100",
+    "Toxic": "Poison 10",
+    "Fiery": "Burn 10",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your items have +5% Crit Chance for each Unique type you have",
+    "Deadly": "Adjacent items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 10 Damage for each Unique type you have",
-    "Mossy": "Regen 1 Regen for each Unique type you have"
+    "Obsidian": "Deal 100 Damage",
+    "Mossy": "Regen 10"
   },
   "rules": {
     "tiers": {
@@ -42,7 +42,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 3000
+          "CooldownMax": 4000
         }
       }
     },
@@ -181,34 +181,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "ShieldApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardTagCount",
-                "Distinct": true,
-                "Target": {
-                  "type": "Section",
-                  "TargetSection": "SelfHand"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 10,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "ShieldApplyAmount": 0
+          "ShieldApplyAmount": 100
         },
         "tags": [
           "Shield"
@@ -229,34 +203,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "HealAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardTagCount",
-                "Distinct": true,
-                "Target": {
-                  "type": "Section",
-                  "TargetSection": "SelfHand"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 10,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "HealAmount": 0
+          "HealAmount": 100
         },
         "tags": [
           "Heal"
@@ -277,34 +225,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "PoisonApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardTagCount",
-                "Distinct": true,
-                "Target": {
-                  "type": "Section",
-                  "TargetSection": "SelfHand"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "PoisonApplyAmount": 0
+          "PoisonApplyAmount": 10
         },
         "tags": [
           "Poison"
@@ -325,34 +247,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "BurnApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardTagCount",
-                "Distinct": true,
-                "Target": {
-                  "type": "Section",
-                  "TargetSection": "SelfHand"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "BurnApplyAmount": 0
+          "BurnApplyAmount": 10
         },
         "tags": [
           "Burn"
@@ -381,22 +277,11 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": {
-                "type": "CardTagCount",
-                "Distinct": true,
-                "Target": {
-                  "type": "Section",
-                  "TargetSection": "SelfHand"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 5,
-                  "ShouldRound": true
-                }
-              },
+              "Value": 40,
               "Target": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
                 "Conditions": {
                   "type": "And",
                   "Conditions": [
@@ -435,34 +320,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "DamageAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardTagCount",
-                "Distinct": true,
-                "Target": {
-                  "type": "Section",
-                  "TargetSection": "SelfHand"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 10,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "DamageAmount": 0
+          "DamageAmount": 100
         },
         "tags": [
           "Weapon",
@@ -488,34 +347,8 @@
             }
           }
         },
-        "auras": {
-          "e2": {
-            "ActiveIn": "HandAndStash",
-            "Action": {
-              "type": "ModifyAttribute",
-              "AttributeType": "RegenApplyAmount",
-              "Operation": "Add",
-              "Value": {
-                "type": "CardTagCount",
-                "Distinct": true,
-                "Target": {
-                  "type": "Section",
-                  "TargetSection": "SelfHand"
-                },
-                "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 1,
-                  "ShouldRound": true
-                }
-              },
-              "Target": {
-                "type": "Self"
-              }
-            }
-          }
-        },
         "attributes": {
-          "RegenApplyAmount": 0
+          "RegenApplyAmount": 10
         },
         "tags": [
           "Regen"

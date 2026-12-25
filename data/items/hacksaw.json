@@ -9,17 +9,17 @@
     "Tool",
     "Damage"
   ],
-  "cooldown": "(8/7)",
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Deal 50 Damage",
+    "Deal (100 » 200) Damage",
     "Transform an enemy Medium item into 2 Small items"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 3 second(s)",
-    "Icy": "Freeze 2 items 1 second(s)",
-    "Turbo": "Haste 2 items 3 second(s)",
+    "Heavy": "Slow 2 items 2 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 2 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -34,15 +34,15 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 8000,
-          "DamageAmount": 50,
+          "CooldownMax": 6000,
+          "DamageAmount": 100,
           "TransformTargets": 1,
           "Custom_0": 0
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 7000
+          "DamageAmount": 200
         }
       }
     },
@@ -197,7 +197,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 3000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -219,7 +219,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -249,7 +249,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 3000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

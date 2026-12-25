@@ -20,14 +20,11 @@
     },
     {
       "name": "Katana",
-      "tier": 2
+      "tier": 2,
+      "enchant": "Deadly"
     },
     {
-      "name": "Laser Pistol",
-      "tier": 2
-    },
-    {
-      "name": "Lag-bolt",
+      "name": "Neon Sign",
       "tier": 2
     },
     {

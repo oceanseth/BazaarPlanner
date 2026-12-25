@@ -1,7 +1,7 @@
 {
   "name": "Line Cook",
   "cardId": "ae686d2c-fce1-401a-8c65-f34fedcce740",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Jules",
     "Skill",
@@ -10,25 +10,20 @@
     "Charge"
   ],
   "text": [
-    "The first time you use a Tool each fight, Charge (2 » 3 » 4) Food for 1 second"
+    "The first time you use a Tool, Charge your Food (1 » 2) second(s)"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "ChargeAmount": 1000,
-          "ChargeTargets": 2,
-          "Custom_0": 0
-        }
-      },
       "Gold": {
         "attributes": {
-          "ChargeTargets": 3
+          "ChargeAmount": 1000,
+          "ChargeTargets": 10,
+          "Custom_0": 0
         }
       },
       "Diamond": {
         "attributes": {
-          "ChargeTargets": 4
+          "ChargeAmount": 2000
         }
       }
     },
@@ -52,7 +47,7 @@
         "Action": {
           "type": "Charge",
           "Target": {
-            "type": "Random",
+            "type": "Section",
             "TargetSection": "SelfHand",
             "Conditions": {
               "type": "And",

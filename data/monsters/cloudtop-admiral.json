@@ -24,7 +24,7 @@
     },
     {
       "name": "Battle Balloon",
-      "tier": 1
+      "tier": 2
     },
     {
       "name": "Marshalling Lights",
@@ -35,8 +35,8 @@
       "tier": 4
     },
     {
-      "name": "Flare Gun",
-      "tier": 2
+      "name": "Tiny World Ticket",
+      "tier": 4
     }
   ]
 }

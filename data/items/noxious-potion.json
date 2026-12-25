@@ -12,7 +12,7 @@
   "cooldown": 4,
   "ammo": 1,
   "text": [
-    "Poison (3 » 6 » 9 » 12)"
+    "Poison (5 » 10 » 15 » 20)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -36,22 +36,22 @@
           "CooldownMax": 4000,
           "Multicast": 1,
           "AmmoMax": 1,
-          "PoisonApplyAmount": 3
+          "PoisonApplyAmount": 5
         }
       },
       "Silver": {
         "attributes": {
-          "PoisonApplyAmount": 6
+          "PoisonApplyAmount": 10
         }
       },
       "Gold": {
         "attributes": {
-          "PoisonApplyAmount": 9
+          "PoisonApplyAmount": 15
         }
       },
       "Diamond": {
         "attributes": {
-          "PoisonApplyAmount": 12
+          "PoisonApplyAmount": 20
         }
       }
     },

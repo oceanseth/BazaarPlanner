@@ -8,10 +8,10 @@
     "Aquatic",
     "Shield"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Shield (10 » 15 » 20 » 25) Shield for each Aquatic item you have"
+    "Shield (10 » 20 » 40 » 80) Shield for each Aquatic item you have"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -32,7 +32,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "ShieldApplyAmount": 0,
           "Custom_0": 10,
@@ -48,18 +48,6 @@
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 15,
-          "Custom_1": 15
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": [
-          "1"
-        ]
-      },
-      "Gold": {
-        "attributes": {
           "Custom_0": 20,
           "Custom_1": 20
         },
@@ -70,10 +58,22 @@
           "1"
         ]
       },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 40,
+          "Custom_1": 40
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "1"
+        ]
+      },
       "Diamond": {
         "attributes": {
-          "Custom_0": 25,
-          "Custom_1": 25
+          "Custom_0": 80,
+          "Custom_1": 80
         },
         "abilities": [
           "0"

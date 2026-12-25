@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "Slow an item (1 » 2 » 3 » 4) second(s)",
-    "When you sell this, your leftmost Slow item permanently gains +1 Slow duration"
+    "When you sell this, your items permanently gain +0.5 Slow duration"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -37,7 +37,7 @@
           "Multicast": 1,
           "SlowAmount": 1000,
           "SlowTargets": 1,
-          "Custom_0": 1000
+          "Custom_0": 500
         }
       },
       "Silver": {

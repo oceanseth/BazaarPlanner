@@ -1,7 +1,7 @@
 {
   "name": "Inspirational Cooking",
   "cardId": "f75b8938-1dbb-45c4-8bca-f3f06e7568cc",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Jules",
     "Skill",
@@ -9,10 +9,15 @@
     "Crit"
   ],
   "text": [
-    "Your Food have +(10 » 15 » 20)% Crit Chance"
+    "Your Food have +(5 » 10 » 15 » 20)% Crit Chance"
   ],
   "rules": {
     "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
       "Silver": {
         "attributes": {
           "Custom_0": 10

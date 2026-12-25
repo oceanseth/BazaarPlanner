@@ -334,7 +334,7 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Custom_0",
+              "AttributeType": "Custom_1",
               "Operation": "Multiply",
               "Value": 2,
               "Target": {

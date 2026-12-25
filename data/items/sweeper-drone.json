@@ -10,7 +10,7 @@
     "BurnReference",
     "Shield"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Shield (5 » 10 » 20 » 40)",
@@ -28,13 +28,14 @@
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Deadly": "Your Burn items have +25% Crit Chance",
     "Obsidian": "Your items gain (10 » 20 » 30 » 40) Damage",
-    "Mossy": "Your items gain (1 » 2 » 3 » 4) Regen"
+    "Mossy": "Your items gain (1 » 2 » 3 » 4) Regen",
+    "Golden": "This has double value"
   },
   "rules": {
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "Custom_0": 1,
           "ShieldApplyAmount": 5
@@ -322,7 +323,6 @@
       "Deadly": {
         "auras": {
           "e1": {
-            "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
@@ -428,6 +428,22 @@
         "tags": [
           "RegenReference"
         ]
+      },
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
       }
     }
   }

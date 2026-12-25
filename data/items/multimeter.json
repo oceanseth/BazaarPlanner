@@ -13,8 +13,8 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "Adjacent items have +(15 » 30)% Crit Chance",
-    "When you Crit with an adjacent item, Charge (1 » 2) other Tech and Instruments 1 second(s)"
+    "Adjacent items have +15% Crit Chance",
+    "When you Crit with an adjacent item, Charge (1 » 2) other Tech or Instrument 1 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -42,7 +42,6 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 30,
           "ChargeTargets": 2
         }
       }
@@ -60,7 +59,7 @@
         "Action": {
           "type": "Charge",
           "Target": {
-            "type": "Section",
+            "type": "Random",
             "TargetSection": "SelfHand",
             "Conditions": {
               "type": "And",

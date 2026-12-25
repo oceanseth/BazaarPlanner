@@ -10,17 +10,18 @@
     "Damage",
     "Lifesteal"
   ],
-  "cooldown": 9,
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Deal (50 » 100) Damage",
-    "The Weapon to the left has lifesteal"
+    "Deal (50 » 100) Damage for each Lifesteal Weapon you have",
+    "The Weapon to the left has lifesteal",
+    "Lifesteal"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 3 second(s)",
-    "Icy": "Freeze 2 items 1 second(s)",
-    "Turbo": "Haste 2 items 3 second(s)",
+    "Heavy": "Slow 2 items 2 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 2 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -35,15 +36,16 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 9000,
+          "CooldownMax": 6000,
           "Multicast": 1,
-          "DamageAmount": 50,
-          "Lifesteal": 100
+          "DamageAmount": 0,
+          "Lifesteal": 100,
+          "Custom_0": 50
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 100
+          "Custom_0": 100
         }
       }
     },
@@ -79,6 +81,53 @@
               ],
               "Operator": "Any"
             }
+          }
+        }
+      },
+      "2": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "Lifesteal",
+                    "ComparisonOperator": "GreaterThan",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
           }
         }
       }
@@ -123,7 +172,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 3000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -145,7 +194,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 2,
+          "FreezeTargets": 1,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -175,7 +224,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 3000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

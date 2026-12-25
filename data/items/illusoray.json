@@ -14,22 +14,22 @@
   "ammo": null,
   "text": [
     "Slow an item (1 » 2 » 3 » 4) second(s)",
-    "For each adjacent Friend or Ray, this has +1 Multicast"
+    "This has +1 Multicast for each adjacent Friend or Ray"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "This Slows for twice as long",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Shield 20",
-    "Restorative": "Heal 20",
-    "Toxic": "Poison 2",
-    "Fiery": "Burn 2",
+    "Shielded": "Shield 10",
+    "Restorative": "Heal 10",
+    "Toxic": "Poison 1",
+    "Fiery": "Burn 1",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Adjacent Friends have +50% Crit Chance",
+    "Deadly": "Your Friends have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 20 Damage",
-    "Mossy": "Regen 2"
+    "Obsidian": "Deal 10 Damage",
+    "Mossy": "Regen 1"
   },
   "rules": {
     "tiers": {
@@ -215,7 +215,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 10
         },
         "tags": [
           "Shield"
@@ -237,7 +237,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 10
         },
         "tags": [
           "Heal"
@@ -259,7 +259,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 2
+          "PoisonApplyAmount": 1
         },
         "tags": [
           "Poison"
@@ -281,7 +281,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 2
+          "BurnApplyAmount": 1
         },
         "tags": [
           "Burn"
@@ -310,11 +310,10 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor",
+                "type": "Section",
+                "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "And",
                   "Conditions": [
@@ -401,7 +400,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 10
         },
         "tags": [
           "Weapon",
@@ -428,7 +427,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 2
+          "RegenApplyAmount": 1
         },
         "tags": [
           "Regen"

@@ -19,15 +19,15 @@
     "Heavy": "Slow an item 2 second(s)",
     "Icy": "This has half Freeze duration",
     "Turbo": "Haste an item 2 second(s)",
-    "Shielded": "Shield 20",
-    "Restorative": "Heal 20",
-    "Toxic": "Poison 2",
-    "Fiery": "Burn 2",
+    "Shielded": "Shield 30",
+    "Restorative": "Heal 30",
+    "Toxic": "Poison 3",
+    "Fiery": "Burn 3",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "An item gains 20% Crit Chance",
+    "Deadly": "Your items have +20% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 20 Damage",
-    "Mossy": "Regen 2"
+    "Obsidian": "Deal 30 Damage",
+    "Mossy": "Regen 3"
   },
   "rules": {
     "tiers": {
@@ -209,7 +209,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 20
+          "ShieldApplyAmount": 30
         },
         "tags": [
           "Shield"
@@ -231,7 +231,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 20
+          "HealAmount": 30
         },
         "tags": [
           "Heal"
@@ -253,7 +253,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 2
+          "PoisonApplyAmount": 3
         },
         "tags": [
           "Poison"
@@ -275,7 +275,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 2
+          "BurnApplyAmount": 3
         },
         "tags": [
           "Burn"
@@ -298,23 +298,15 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 20,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
-              "TargetCount": 1,
+              "Value": 20,
               "Target": {
-                "type": "Random",
+                "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "CanCrit"
@@ -350,7 +342,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 20
+          "DamageAmount": 30
         },
         "tags": [
           "Weapon",
@@ -377,7 +369,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 2
+          "RegenApplyAmount": 3
         },
         "tags": [
           "Regen"

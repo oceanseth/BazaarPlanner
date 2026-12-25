@@ -8,14 +8,13 @@
     "Apparel",
     "Dragon",
     "Shield",
-    "Burn",
-    "FlyingReference"
+    "Burn"
   ],
   "cooldown": 6,
   "ammo": null,
   "text": [
     "Shield (100 » 200)",
-    "When you use an adjacent Flying or Dragon item, Burn equal to 20% of this item's Shield"
+    "When you use an adjacent item, Burn equal to 20% of this item's Shield"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -23,14 +22,14 @@
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 items 2 second(s)",
     "Shielded": "This has double Shield",
-    "Restorative": "When you use an adjacent Flying or Dragon item, Heal equal to this item's Shield",
-    "Toxic": "When you use an adjacent Flying or Dragon item, Poison equal to 10% of this item's Shield",
+    "Restorative": "When you use an adjacent item, Heal equal to this item's Shield",
+    "Toxic": "When you use an adjacent item, Poison equal to 20% of this item's Shield",
     "Fiery": "This has double Burn",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Deadly": "This has +50% Crit Chance",
-    "Obsidian": "When you use an adjacent Flying or Dragon item, deal Damage equal to this item's Shield",
-    "Mossy": "When you use an adjacent Flying or Dragon item, Regen equal to 10% of this item's Shield"
+    "Obsidian": "When you use an adjacent item, deal Damage equal to this item's Shield",
+    "Mossy": "When you use an adjacent item, Regen equal to 20% of this item's Shield"
   },
   "rules": {
     "tiers": {
@@ -67,25 +66,7 @@
           "Subject": {
             "type": "Positional",
             "Origin": "Self",
-            "TargetMode": "Neighbor",
-            "Conditions": {
-              "type": "Or",
-              "Conditions": [
-                {
-                  "type": "Tag",
-                  "Tags": [
-                    "Dragon"
-                  ],
-                  "Operator": "Any"
-                },
-                {
-                  "type": "Attribute",
-                  "Attribute": "Flying",
-                  "ComparisonOperator": "Equal",
-                  "ComparisonValue": 1
-                }
-              ]
-            }
+            "TargetMode": "Neighbor"
           }
         },
         "Action": {
@@ -247,25 +228,7 @@
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "Neighbor",
-                "Conditions": {
-                  "type": "Or",
-                  "Conditions": [
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Dragon"
-                      ],
-                      "Operator": "Any"
-                    },
-                    {
-                      "type": "Attribute",
-                      "Attribute": "Flying",
-                      "ComparisonOperator": "Equal",
-                      "ComparisonValue": 1
-                    }
-                  ]
-                }
+                "TargetMode": "Neighbor"
               }
             },
             "Action": {
@@ -312,25 +275,7 @@
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "Neighbor",
-                "Conditions": {
-                  "type": "Or",
-                  "Conditions": [
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Dragon"
-                      ],
-                      "Operator": "Any"
-                    },
-                    {
-                      "type": "Attribute",
-                      "Attribute": "Flying",
-                      "ComparisonOperator": "Equal",
-                      "ComparisonValue": 1
-                    }
-                  ]
-                }
+                "TargetMode": "Neighbor"
               }
             },
             "Action": {
@@ -357,7 +302,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": 0.2,
                   "ShouldRound": true
                 }
               },
@@ -440,25 +385,7 @@
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "Neighbor",
-                "Conditions": {
-                  "type": "Or",
-                  "Conditions": [
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Dragon"
-                      ],
-                      "Operator": "Any"
-                    },
-                    {
-                      "type": "Attribute",
-                      "Attribute": "Flying",
-                      "ComparisonOperator": "Equal",
-                      "ComparisonValue": 1
-                    }
-                  ]
-                }
+                "TargetMode": "Neighbor"
               }
             },
             "Action": {
@@ -506,25 +433,7 @@
               "Subject": {
                 "type": "Positional",
                 "Origin": "Self",
-                "TargetMode": "Neighbor",
-                "Conditions": {
-                  "type": "Or",
-                  "Conditions": [
-                    {
-                      "type": "Tag",
-                      "Tags": [
-                        "Dragon"
-                      ],
-                      "Operator": "Any"
-                    },
-                    {
-                      "type": "Attribute",
-                      "Attribute": "Flying",
-                      "ComparisonOperator": "Equal",
-                      "ComparisonValue": 1
-                    }
-                  ]
-                }
+                "TargetMode": "Neighbor"
               }
             },
             "Action": {
@@ -555,7 +464,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 0.1,
+                  "Value": 0.2,
                   "ShouldRound": true
                 }
               },

@@ -14,7 +14,7 @@
     "ShieldReference"
   ],
   "text": [
-    "Your items have +(10 » 20 » 30) Shield for each Weapon your enemy has"
+    "Your items have +(10 » 20 » 30) Shield for each Weapon an enemy has"
   ],
   "rules": {
     "tiers": {

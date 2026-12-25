@@ -13,9 +13,9 @@
   "cooldown": 8,
   "ammo": null,
   "text": [
-    "Deal 100 Damage",
+    "Deal 120 Damage",
     "When you Enrage, this gains (60 » 120 » 240 » 480) Damage",
-    "While you are Enraged, this has its Cooldown reduced by 4 seconds"
+    "While you are Enraged, this has its Cooldown reduced by (3 » 4 » 5 » 6) seconds"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -38,23 +38,27 @@
         "attributes": {
           "CooldownMax": 8000,
           "Multicast": 1,
-          "DamageAmount": 100,
-          "Custom_0": 60
+          "DamageAmount": 120,
+          "Custom_0": 60,
+          "Custom_1": 3000
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 120
+          "Custom_0": 120,
+          "Custom_1": 4000
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 240
+          "Custom_0": 240,
+          "Custom_1": 5000
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 480
+          "Custom_0": 480,
+          "Custom_1": 6000
         }
       }
     },
@@ -106,7 +110,13 @@
           "type": "ModifyAttribute",
           "AttributeType": "FlatCooldownReduction",
           "Operation": "Add",
-          "Value": 4000,
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
           "Target": {
             "type": "Self"
           }

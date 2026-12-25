@@ -14,7 +14,7 @@
   "cooldown": 3,
   "ammo": null,
   "text": [
-    "Shield equal to this (1 » 2 » 3 » 4) times this item's value",
+    "Shield equal to 2 times this item's value",
     "When you sell an item, this permanently gains (1 » 2 » 3 » 4) value"
   ],
   "enchants": {
@@ -40,7 +40,7 @@
           "Multicast": 1,
           "ShieldApplyAmount": 0,
           "Custom_0": 1,
-          "Custom_1": 1,
+          "Custom_1": 2,
           "Custom_2": 0
         },
         "abilities": [
@@ -53,7 +53,6 @@
       },
       "Silver": {
         "attributes": {
-          "Custom_1": 2,
           "Custom_0": 2
         },
         "abilities": [
@@ -66,7 +65,6 @@
       },
       "Gold": {
         "attributes": {
-          "Custom_1": 3,
           "Custom_0": 3
         },
         "abilities": [
@@ -79,8 +77,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 4,
-          "Custom_1": 4
+          "Custom_0": 4
         },
         "abilities": [
           "0",
@@ -136,7 +133,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_2",

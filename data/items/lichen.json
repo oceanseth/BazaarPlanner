@@ -1,38 +1,42 @@
 {
   "name": "Lichen",
   "cardId": "7bd0e16f-71bd-4747-be77-3e7b4afa203a",
-  "tier": 1,
+  "tier": 0,
   "tags": [
     "Karnok",
     "Small",
     "Food",
     "BurnReference",
-    "PoisonReference",
-    "RageReference"
+    "PoisonReference"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "You need twice as much Rage to Enrage",
-    "While you are not Enraged, your items have +(3 » 5 » 7) Burn and (3 » 5 » 7) Poison"
+    "Your items have +(2 » 3 » 4 » 5) Burn and (2 » 3 » 4 » 5) Poison"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "When you Enrage, Slow 1 item 4 second(s)",
-    "Icy": "When you Enrage, Freeze 1 item 2 second(s)",
-    "Turbo": "When you Enrage, Haste 1 item 4 second(s)",
-    "Shielded": "While you are not Enraged, your items have +(3 » 5 » 7) Shield",
-    "Restorative": "While you are not Enraged, your items have +(3 » 5 » 7) Heal",
+    "Heavy": "Your items have +0.2 Slow duration",
+    "Icy": "Your items have +0.1 Freeze duration",
+    "Turbo": "Your items have +0.2 Haste duration",
+    "Shielded": "Your items have +(10 » 15 » 20 » 25) Shield",
+    "Restorative": "Your items have +(10 » 15 » 20 » 25) Heal",
     "Toxic": "This has double Poison bonus",
     "Fiery": "This has double Burn bonus",
     "Deadly": "Your items have +20% Crit Chance",
     "Shiny": "This has double Burn and Poison bonus",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Obsidian": "While you are not Enraged, your items have +(3 » 5 » 7) Damage",
-    "Mossy": "While you are not Enraged, your items have +(3 » 5 » 7) Regen"
+    "Obsidian": "Your items have +(10 » 15 » 20 » 25) Damage",
+    "Mossy": "Your items have +(2 » 3 » 4 » 5) Regen"
   },
   "rules": {
     "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 2
+        }
+      },
       "Silver": {
         "attributes": {
           "Custom_0": 3,
@@ -41,14 +45,14 @@
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 5,
-          "Custom_1": 5
+          "Custom_0": 4,
+          "Custom_1": 4
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 7,
-          "Custom_1": 7
+          "Custom_0": 5,
+          "Custom_1": 5
         }
       }
     },
@@ -76,22 +80,7 @@
               "Operator": "Any"
             }
           }
-        },
-        "Prerequisites": [
-          {
-            "type": "Player",
-            "Subject": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self",
-              "Conditions": {
-                "type": "PlayerConditionalAttribute",
-                "Attribute": "Enraged",
-                "ComparisonOperator": "Equal",
-                "ComparisonValue": 0
-              }
-            }
-          }
-        ]
+        }
       },
       "1": {
         "Action": {
@@ -116,33 +105,6 @@
               "Operator": "Any"
             }
           }
-        },
-        "Prerequisites": [
-          {
-            "type": "Player",
-            "Subject": {
-              "type": "PlayerRelative",
-              "TargetMode": "Self",
-              "Conditions": {
-                "type": "PlayerConditionalAttribute",
-                "Attribute": "Enraged",
-                "ComparisonOperator": "Equal",
-                "ComparisonValue": 0
-              }
-            }
-          }
-        ]
-      },
-      "5": {
-        "Action": {
-          "type": "PlayerModifyAttribute",
-          "Value": 2,
-          "AttributeType": "RageMax",
-          "Operation": "Multiply",
-          "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
-          }
         }
       }
     },
@@ -164,99 +126,81 @@
         }
       },
       "Heavy": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "PlayerEnraged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            },
             "Action": {
-              "type": "Slow",
+              "type": "ModifyAttribute",
+              "AttributeType": "SlowAmount",
+              "Operation": "Add",
+              "Value": 200,
               "Target": {
-                "type": "Random",
-                "TargetSection": "OpponentHand",
+                "type": "Section",
+                "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Slow"
+                  ],
+                  "Operator": "Any"
                 }
               }
-            },
-            "WorksIn": "CombatOnly"
+            }
           }
         },
-        "attributes": {
-          "SlowTargets": 1,
-          "SlowAmount": 4000
-        },
         "tags": [
-          "Slow"
+          "SlowReference"
         ]
       },
       "Icy": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "PlayerEnraged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            },
             "Action": {
-              "type": "Freeze",
+              "type": "ModifyAttribute",
+              "AttributeType": "FreezeAmount",
+              "Operation": "Add",
+              "Value": 100,
               "Target": {
-                "type": "Random",
-                "TargetSection": "OpponentHand"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Freeze"
+                  ],
+                  "Operator": "Any"
+                }
               }
-            },
-            "WorksIn": "CombatOnly"
+            }
           }
         },
-        "attributes": {
-          "FreezeTargets": 1,
-          "FreezeAmount": 2000
-        },
         "tags": [
-          "Freeze"
+          "FreezeReference"
         ]
       },
       "Turbo": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "PlayerEnraged",
-              "Subject": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
-              }
-            },
             "Action": {
-              "type": "Haste",
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Add",
+              "Value": 200,
               "Target": {
-                "type": "Random",
+                "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Haste"
+                  ],
+                  "Operator": "Any"
                 }
               }
-            },
-            "WorksIn": "CombatOnly"
+            }
           }
         },
-        "attributes": {
-          "HasteTargets": 1,
-          "HasteAmount": 4000
-        },
         "tags": [
-          "Haste"
+          "HasteReference"
         ]
       },
       "Shielded": {
@@ -271,6 +215,11 @@
                 "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
                 }
               },
               "Target": {
@@ -284,22 +233,7 @@
                   "Operator": "Any"
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "Player",
-                "Subject": {
-                  "type": "PlayerRelative",
-                  "TargetMode": "Self",
-                  "Conditions": {
-                    "type": "PlayerConditionalAttribute",
-                    "Attribute": "Enraged",
-                    "ComparisonOperator": "Equal",
-                    "ComparisonValue": 0
-                  }
-                }
-              }
-            ]
+            }
           }
         },
         "tags": [
@@ -318,6 +252,11 @@
                 "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
                 }
               },
               "Target": {
@@ -331,22 +270,7 @@
                   "Operator": "Any"
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "Player",
-                "Subject": {
-                  "type": "PlayerRelative",
-                  "TargetMode": "Self",
-                  "Conditions": {
-                    "type": "PlayerConditionalAttribute",
-                    "Attribute": "Enraged",
-                    "ComparisonOperator": "Equal",
-                    "ComparisonValue": 0
-                  }
-                }
-              }
-            ]
+            }
           }
         },
         "tags": [
@@ -492,6 +416,11 @@
                 "AttributeType": "Custom_0",
                 "Target": {
                   "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
                 }
               },
               "Target": {
@@ -505,22 +434,7 @@
                   "Operator": "Any"
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "Player",
-                "Subject": {
-                  "type": "PlayerRelative",
-                  "TargetMode": "Self",
-                  "Conditions": {
-                    "type": "PlayerConditionalAttribute",
-                    "Attribute": "Enraged",
-                    "ComparisonOperator": "Equal",
-                    "ComparisonValue": 0
-                  }
-                }
-              }
-            ]
+            }
           }
         },
         "tags": [
@@ -552,22 +466,7 @@
                   "Operator": "Any"
                 }
               }
-            },
-            "Prerequisites": [
-              {
-                "type": "Player",
-                "Subject": {
-                  "type": "PlayerRelative",
-                  "TargetMode": "Self",
-                  "Conditions": {
-                    "type": "PlayerConditionalAttribute",
-                    "Attribute": "Enraged",
-                    "ComparisonOperator": "Equal",
-                    "ComparisonValue": 0
-                  }
-                }
-              }
-            ]
+            }
           }
         },
         "tags": [

@@ -43,42 +43,21 @@
           "ReloadTargets": 10,
           "ReloadAmount": 1,
           "Custom_0": 20
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "HasteAmount": 2000,
           "ReloadAmount": 2,
           "Custom_0": 30
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "HasteAmount": 3000,
           "ReloadAmount": 3,
           "Custom_0": 40
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {

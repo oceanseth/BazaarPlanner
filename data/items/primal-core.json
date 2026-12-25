@@ -15,7 +15,7 @@
   "cooldown": "(7/6/5)",
   "ammo": null,
   "text": [
-    "Deal (40 » 80 » 160) Damage",
+    "Deal (25 » 50 » 100) Damage",
     "Your Dinosaur and Relic Weapons gain (10 » 20 » 40) Damage",
     "Adjacent items are Relics",
     "When you use another Dinosaur or Relic, Charge this 1 second"
@@ -41,7 +41,7 @@
         "attributes": {
           "CooldownMax": 7000,
           "Multicast": 1,
-          "DamageAmount": 40,
+          "DamageAmount": 25,
           "Custom_0": 10,
           "ChargeAmount": 1000,
           "ChargeTargets": 1
@@ -50,14 +50,14 @@
       "Gold": {
         "attributes": {
           "CooldownMax": 6000,
-          "DamageAmount": 80,
+          "DamageAmount": 50,
           "Custom_0": 20
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 5000,
-          "DamageAmount": 160,
+          "DamageAmount": 100,
           "Custom_0": 40
         }
       }

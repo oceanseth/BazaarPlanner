@@ -11,10 +11,10 @@
     "DamageReference",
     "Poison"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
-    "Deal (5 » 10) Damage",
+    "Deal (25 » 50) Damage",
     "Poison equal to this item's Damage"
   ],
   "enchants": {
@@ -36,15 +36,15 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
-          "DamageAmount": 5,
+          "DamageAmount": 25,
           "PoisonApplyAmount": 0
         }
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 10
+          "DamageAmount": 50
         }
       }
     },

@@ -25,7 +25,7 @@
     "Restorative": "Heal equal to 5 times this item's Regen",
     "Toxic": "Poison equal to this item's Regen",
     "Fiery": "This has double Burn",
-    "Shiny": "This has +1 Multicast",
+    "Shiny": "This has +3 Multicast",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal Damage equal to 5 times this item's Regen",
@@ -367,7 +367,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "Multicast",
               "Operation": "Add",
-              "Value": 1,
+              "Value": 3,
               "Target": {
                 "type": "Self"
               }

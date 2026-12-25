@@ -9,7 +9,7 @@
     "Friend",
     "Burn"
   ],
-  "cooldown": 4,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Burn (2 » 4 » 6 » 8)",
@@ -17,9 +17,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 2 second(s)",
-    "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 2 second(s)",
+    "Heavy": "Slow an item 3 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste an item 3 second(s)",
     "Shielded": "Shield equal to 5 times this item's Burn",
     "Restorative": "Heal equal to 5 times this item's Burn",
     "Toxic": "Poison equal to this item's Burn",
@@ -34,7 +34,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "BurnApplyAmount": 2,
           "Custom_0": 2
@@ -94,7 +94,14 @@
           "Target": {
             "type": "Positional",
             "Origin": "Self",
-            "TargetMode": "Neighbor"
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
           }
         }
       }
@@ -139,7 +146,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 2000
+          "SlowAmount": 3000
         },
         "tags": [
           "Slow"
@@ -162,7 +169,7 @@
         },
         "attributes": {
           "FreezeTargets": 1,
-          "FreezeAmount": 500
+          "FreezeAmount": 1000
         },
         "tags": [
           "Freeze"
@@ -191,7 +198,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 2000
+          "HasteAmount": 3000
         },
         "tags": [
           "Haste"

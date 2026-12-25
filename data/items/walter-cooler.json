@@ -12,7 +12,8 @@
   "ammo": null,
   "text": [
     "Permanently gain (10 » 15 » 20) Max Health",
-    "When you use an adjacent Friend, Charge this 1 second(s)"
+    "When you use an adjacent Friend, Charge this 1 second(s)",
+    "At the start of each day, get a Beverage (Temporary Buff)"
   ],
   "enchants": {
     "Golden": "This has double value",

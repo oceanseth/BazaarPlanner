@@ -1,7 +1,7 @@
 {
   "name": "Hydraulic Squeezer",
   "cardId": "3866978f-da19-45a8-9f28-d03b6d3aafc4",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Stelle",
     "Medium",
@@ -9,7 +9,7 @@
     "Charge",
     "FlyingReference"
   ],
-  "cooldown": "(5/4/3)",
+  "cooldown": "(4/3)",
   "ammo": null,
   "text": [
     "Charge your Flying items 1 second",
@@ -32,16 +32,11 @@
   },
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "CooldownMax": 5000,
-          "Multicast": 1,
-          "ChargeAmount": 1000
-        }
-      },
       "Gold": {
         "attributes": {
-          "CooldownMax": 4000
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "ChargeAmount": 1000
         }
       },
       "Diamond": {

@@ -9,11 +9,11 @@
     "Value",
     "EconomyReference"
   ],
-  "cooldown": 4,
+  "cooldown": 3,
   "ammo": null,
   "text": [
     "Adjacent items gain Value +(3 » 6 » 9 » 12) Value",
-    "When you buy this and at the start of each day, get a Premium Piggle"
+    "When you buy or upgrade this and at the start of each day, get a Premium Piggle"
   ],
   "enchants": {
     "Golden": "This has double value gain",
@@ -34,7 +34,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 3000,
           "Custom_0": 3
         }
       },

@@ -27,7 +27,7 @@
     "Fiery": "Burn 10",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 10 Damage",
+    "Obsidian": "Deal 100 Damage",
     "Mossy": "Regen 10"
   },
   "rules": {
@@ -101,7 +101,6 @@
     },
     "auras": {
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "HasteAmount",
@@ -339,7 +338,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 10
+          "DamageAmount": 100
         },
         "tags": [
           "Weapon",

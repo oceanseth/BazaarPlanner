@@ -12,7 +12,7 @@
   "ammo": null,
   "text": [
     "Enchant another non-Enchanted item",
-    "Charge your other Relics and Enchanted items (1 » 2) second(s)"
+    "Charge your other Relics and Enchanted items (1 » 1.5) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -42,7 +42,7 @@
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 2000
+          "ChargeAmount": 1500
         }
       }
     },

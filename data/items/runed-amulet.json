@@ -7,52 +7,50 @@
     "Small",
     "Apparel",
     "Relic",
-    "DamageReference",
-    "RageReference"
+    "DamageReference"
   ],
-  "cooldown": 6,
+  "cooldown": 4,
   "ammo": null,
   "text": [
-    "Your items gain (10 » 20 » 30 » 40) Damage",
-    "When you Enrage, reduce this item's cooldown by 1 second"
+    "Your items gain (6 » 12 » 18 » 24) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 1 second(s)",
+    "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 1 second(s)",
-    "Shielded": "Your items gain (10 » 20 » 30 » 40) Shield",
-    "Restorative": "Your items gain (10 » 20 » 30 » 40) Heal",
-    "Toxic": "Your items gain (2 » 4 » 6 » 8) Poison",
-    "Fiery": "Your items gain (2 » 4 » 6 » 8) Burn",
+    "Turbo": "Haste an item 2 second(s)",
+    "Shielded": "Your items gain (6 » 12 » 18 » 24) Shield",
+    "Restorative": "Your items gain (6 » 12 » 18 » 24) Heal",
+    "Toxic": "Your items gain (12 » 18 » 24 » 30) Poison",
+    "Fiery": "Your items gain (12 » 18 » 24 » 30) Burn",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Weapons gain 20% Crit Chance",
+    "Deadly": "Your weapons have +30% Crit Chance",
     "Obsidian": "This has double Damage bonus",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Mossy": "Your items gain (2 » 4 » 6 » 8) Regen"
+    "Mossy": "Your items gain (12 » 18 » 24 » 30) Regen"
   },
   "rules": {
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 4000,
           "Multicast": 1,
-          "Custom_0": 10
+          "Custom_0": 6
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 20
+          "Custom_0": 12
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 30
+          "Custom_0": 18
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 40
+          "Custom_0": 24
         }
       }
     },
@@ -94,28 +92,6 @@
           }
         },
         "Priority": "High"
-      },
-      "1": {
-        "Trigger": {
-          "type": "PlayerEnraged",
-          "Subject": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
-          }
-        },
-        "Action": {
-          "type": "ModifyAttribute",
-          "Value": 1000,
-          "AttributeType": "FlatCooldownReduction",
-          "Operation": "Add",
-          "Duration": {
-            "type": "DeterminantDuration",
-            "DurationType": "UntilEndOfCombat"
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
       }
     },
     "enchants": {
@@ -158,7 +134,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 1000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -210,7 +186,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 1000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"
@@ -319,9 +295,9 @@
                   "type": "Self"
                 },
                 "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.2,
-                  "ShouldRound": false
+                  "ModifyMode": "Divide",
+                  "Value": 6,
+                  "ShouldRound": true
                 }
               },
               "AttributeType": "PoisonApplyAmount",
@@ -363,9 +339,9 @@
                   "type": "Self"
                 },
                 "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.2,
-                  "ShouldRound": false
+                  "ModifyMode": "Divide",
+                  "Value": 6,
+                  "ShouldRound": true
                 }
               },
               "AttributeType": "BurnApplyAmount",
@@ -409,20 +385,13 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 20,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -442,8 +411,7 @@
                   ]
                 }
               }
-            },
-            "Priority": "High"
+            }
           }
         },
         "tags": [
@@ -488,9 +456,9 @@
                   "type": "Self"
                 },
                 "Modifier": {
-                  "ModifyMode": "Multiply",
-                  "Value": 0.2,
-                  "ShouldRound": false
+                  "ModifyMode": "Divide",
+                  "Value": 6,
+                  "ShouldRound": true
                 }
               },
               "AttributeType": "RegenApplyAmount",

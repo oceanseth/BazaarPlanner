@@ -12,7 +12,7 @@
     "DamageReference",
     "RegenReference"
   ],
-  "cooldown": "(8/6)",
+  "cooldown": "(9/7)",
   "ammo": null,
   "text": [
     "Deal 2 Damage",
@@ -38,7 +38,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 8000,
+          "CooldownMax": 9000,
           "Multicast": 1,
           "DamageAmount": 2,
           "RegenApplyAmount": 0,
@@ -47,7 +47,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000
+          "CooldownMax": 7000
         }
       }
     },

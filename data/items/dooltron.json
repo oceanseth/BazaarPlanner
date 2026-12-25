@@ -16,18 +16,18 @@
     "Damage",
     "Shield"
   ],
-  "cooldown": "(30/24)",
+  "cooldown": "(28/24)",
   "ammo": null,
   "text": [
     "Deal (1000 » 2000) Damage",
-    "When you Haste, Slow, Poison, Freeze, or Burn, Charge this 2 seconds",
+    "When you Haste, Slow, Poison, Freeze, or Burn, Charge this 1 seconds",
     "When you use a Friend, Shield (25 » 50)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 3 items 4 second(s)",
-    "Icy": "Freeze 3 items 1 second(s)",
-    "Turbo": "Haste 3 items 4 second(s)",
+    "Heavy": "Slow 3 items 1 second(s)",
+    "Icy": "Freeze 2 items 1 second(s)",
+    "Turbo": "Haste 3 items 1 second(s)",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -42,34 +42,20 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 30000,
+          "CooldownMax": 28000,
           "Multicast": 1,
           "DamageAmount": 1000,
           "ShieldApplyAmount": 25,
-          "ChargeAmount": 2000,
+          "ChargeAmount": 1000,
           "ChargeTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 24000,
           "DamageAmount": 2000,
           "ShieldApplyAmount": 50
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {
@@ -87,44 +73,11 @@
       },
       "2": {
         "Trigger": {
-          "type": "Or",
-          "Triggers": [
-            {
-              "type": "CardPerformedHaste",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedSlow",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedFreeze",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedBurn",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            },
-            {
-              "type": "CardPerformedPoison",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfBoard"
-              }
-            }
-          ]
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
         },
         "Action": {
           "type": "Charge",
@@ -156,6 +109,70 @@
             "TargetMode": "Self"
           }
         }
+      },
+      "4": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "6": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      },
+      "7": {
+        "Trigger": {
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
       }
     },
     "enchants": {
@@ -198,7 +215,7 @@
         },
         "attributes": {
           "SlowTargets": 3,
-          "SlowAmount": 4000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -220,7 +237,7 @@
           }
         },
         "attributes": {
-          "FreezeTargets": 3,
+          "FreezeTargets": 2,
           "FreezeAmount": 1000
         },
         "tags": [
@@ -250,7 +267,7 @@
         },
         "attributes": {
           "HasteTargets": 3,
-          "HasteAmount": 4000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

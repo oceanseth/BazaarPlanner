@@ -19,7 +19,7 @@
     "Shield (20 » 40 » 60)",
     "Burn (3 » 6 » 9)",
     "Regen (3 » 6 » 9)",
-    "Heated: This has +(20 » 35 » 50) Crit Chance"
+    "Heated: This has +(25 » 50 » 75) Crit Chance"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -45,7 +45,7 @@
           "RegenApplyAmount": 3,
           "ShieldApplyAmount": 20,
           "BurnApplyAmount": 3,
-          "Custom_0": 20
+          "Custom_0": 25
         }
       },
       "Gold": {
@@ -53,7 +53,7 @@
           "RegenApplyAmount": 6,
           "ShieldApplyAmount": 40,
           "BurnApplyAmount": 6,
-          "Custom_0": 35
+          "Custom_0": 50
         }
       },
       "Diamond": {
@@ -61,7 +61,7 @@
           "RegenApplyAmount": 9,
           "ShieldApplyAmount": 60,
           "BurnApplyAmount": 9,
-          "Custom_0": 50
+          "Custom_0": 75
         }
       }
     },

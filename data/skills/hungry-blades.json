@@ -1,59 +1,22 @@
 {
-  "name": "Toxic Shield",
-  "cardId": "c442e2c4-0e93-4efb-b6d0-909cee428c95",
-  "tier": 1,
+  "name": "Hungry Blades",
+  "cardId": "583ea575-9e9c-4d56-a9a4-da41b943301d",
+  "tier": 3,
   "tags": [
     "Mak",
     "Skill",
-    "PoisonReference",
-    "Shield"
+    "Weapon",
+    "Lifesteal"
   ],
   "text": [
-    "The first time you fall below half Health, Shield equal to (2 » 3 » 4) times the Poison on your enemy."
+    "The first time you fall below half Health each fight, use your Lifesteal Weapons"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "ShieldApplyAmount": 0,
-          "Custom_0": 0,
-          "Custom_1": 2,
-          "Custom_2": 2,
-          "Custom_3": 0
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "2"
-        ]
-      },
-      "Gold": {
-        "attributes": {
-          "Custom_1": 3,
-          "Custom_2": 3
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "2"
-        ]
-      },
       "Diamond": {
         "attributes": {
-          "Custom_1": 4,
-          "Custom_2": 4
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": [
-          "2"
-        ]
+          "Custom_0": 0
+        }
       }
     },
     "abilities": {
@@ -68,10 +31,28 @@
           "ChangeType": "Loss"
         },
         "Action": {
-          "type": "PlayerShieldApply",
+          "type": "ForceUse",
           "Target": {
-            "type": "PlayerRelative",
-            "TargetMode": "Self"
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "Lifesteal",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
           }
         },
         "Prerequisites": [
@@ -167,59 +148,6 @@
           }
         ],
         "Priority": "Immediate"
-      }
-    },
-    "auras": {
-      "2": {
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "ShieldApplyAmount",
-          "Operation": "Add",
-          "Value": {
-            "type": "PlayerAttribute",
-            "AttributeType": "Poison",
-            "Target": {
-              "type": "PlayerRelative",
-              "TargetMode": "Opponent"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": {
-                "type": "CardAttribute",
-                "AttributeType": "Custom_1",
-                "Target": {
-                  "type": "Self"
-                }
-              },
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
-      },
-      "9": {
-        "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "Custom_3",
-          "Operation": "Add",
-          "Value": {
-            "type": "CardAttribute",
-            "AttributeType": "Custom_2",
-            "Target": {
-              "type": "Self"
-            },
-            "Modifier": {
-              "ModifyMode": "Multiply",
-              "Value": 1,
-              "ShouldRound": true
-            }
-          },
-          "Target": {
-            "type": "Self"
-          }
-        }
       }
     }
   }

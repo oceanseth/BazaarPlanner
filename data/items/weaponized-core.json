@@ -14,7 +14,7 @@
   "cooldown": "(7/6/5)",
   "ammo": null,
   "text": [
-    "Deal (30 » 60 » 120) Damage",
+    "Deal (25 » 50 » 100) Damage",
     "This and Weapons to the right gain (15 » 30 » 60) Damage",
     "When you use any item to the left, Charge this 1 second(s)"
   ],
@@ -41,21 +41,21 @@
           "Multicast": 1,
           "ChargeAmount": 1000,
           "ChargeTargets": 1,
-          "DamageAmount": 30,
+          "DamageAmount": 25,
           "Custom_0": 15
         }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 6000,
-          "DamageAmount": 60,
+          "DamageAmount": 50,
           "Custom_0": 30
         }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 5000,
-          "DamageAmount": 120,
+          "DamageAmount": 100,
           "Custom_0": 60
         }
       }

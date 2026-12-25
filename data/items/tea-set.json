@@ -21,15 +21,15 @@
     "Heavy": "Slow 2 item(s) 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste 2 item(s) 1 second(s)",
-    "Shielded": "Shield 100",
-    "Restorative": "Heal 100",
-    "Toxic": "Poison 10",
+    "Shielded": "When you gain Max Health, your items gain (10 » 20 » 30) Shield",
+    "Restorative": "When you gain Max Health, your items gain (10 » 20 » 30) Heal",
+    "Toxic": "When you gain Max Health, your items gain (2 » 4 » 6) Poison",
     "Fiery": "Burn 10",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Deadly": "Your items have +25% Crit Chance",
-    "Obsidian": "Deal 100 Damage",
-    "Mossy": "Regen 10"
+    "Obsidian": "When you gain Max Health, your items gain (10 » 20 » 30) Damage",
+    "Mossy": "When you gain Max Health, your items gain (2 » 4 » 6) Regen"
   },
   "rules": {
     "tiers": {
@@ -38,42 +38,21 @@
           "CooldownMax": 6000,
           "Custom_0": 25,
           "Custom_1": 2
-        },
-        "abilities": [
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 5000,
           "Custom_0": 50,
           "Custom_1": 4
-        },
-        "abilities": [
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       },
       "Diamond": {
         "attributes": {
           "CooldownMax": 4000,
           "Custom_0": 100,
           "Custom_1": 6
-        },
-        "abilities": [
-          "1",
-          "2"
-        ],
-        "auras": [
-          "3"
-        ]
+        }
       }
     },
     "abilities": {
@@ -255,66 +234,153 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerShieldApply",
-              "Target": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
+              },
+              "AttributeType": "HealthMax",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                }
               }
-            }
+            },
+            "WorksIn": "CombatOnly"
           }
         },
-        "attributes": {
-          "ShieldApplyAmount": 100
-        },
         "tags": [
-          "Shield"
+          "ShieldReference"
         ]
       },
       "Restorative": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
-            },
-            "Action": {
-              "type": "PlayerHeal",
-              "Target": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
                 "type": "PlayerRelative",
                 "TargetMode": "Self"
+              },
+              "AttributeType": "HealthMax",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal"
+                  ],
+                  "Operator": "Any"
+                }
               }
-            }
+            },
+            "WorksIn": "CombatOnly"
           }
         },
-        "attributes": {
-          "HealAmount": 100
-        },
         "tags": [
-          "Heal"
+          "HealReference"
         ]
       },
       "Toxic": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "HealthMax",
+              "ChangeType": "Gain"
             },
             "Action": {
-              "type": "PlayerPoisonApply",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Poison"
+                  ],
+                  "Operator": "Any"
+                }
               }
-            }
+            },
+            "WorksIn": "CombatOnly"
           }
         },
-        "attributes": {
-          "PoisonApplyAmount": 10
-        },
         "tags": [
-          "Poison"
+          "PoisonReference"
         ]
       },
       "Fiery": {
@@ -393,49 +459,103 @@
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "HealthMax",
+              "ChangeType": "Gain"
             },
             "Action": {
-              "type": "PlayerDamage",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Opponent"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Damage"
+                  ],
+                  "Operator": "Any"
+                }
               }
-            }
+            },
+            "WorksIn": "CombatOnly"
           }
-        },
-        "attributes": {
-          "DamageAmount": 100
         },
         "tags": [
           "Weapon",
-          "Damage"
+          "DamageReference"
         ]
       },
       "Mossy": {
         "abilities": {
           "e1": {
             "Trigger": {
-              "type": "CardFired"
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "HealthMax",
+              "ChangeType": "Gain"
             },
             "Action": {
-              "type": "PlayerRegenApply",
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
               "Duration": {
                 "type": "DeterminantDuration",
                 "DurationType": "UntilEndOfCombat"
               },
               "Target": {
-                "type": "PlayerRelative",
-                "TargetMode": "Self"
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Regen"
+                  ],
+                  "Operator": "Any"
+                }
               }
-            }
+            },
+            "WorksIn": "CombatOnly"
           }
         },
-        "attributes": {
-          "RegenApplyAmount": 10
-        },
         "tags": [
-          "Regen"
+          "RegenReference"
         ]
       }
     }

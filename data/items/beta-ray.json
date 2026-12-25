@@ -25,7 +25,7 @@
     "Toxic": "Poison 2",
     "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Rays have +25% Crit Chance",
+    "Deadly": "Your Rays have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "Deal 20 Damage",
     "Mossy": "Regen 2"
@@ -307,7 +307,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 25,
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -315,21 +315,24 @@
                   "type": "And",
                   "Conditions": [
                     {
+                      "type": "CanCrit"
+                    },
+                    {
                       "type": "Tag",
                       "Tags": [
                         "Ray"
                       ],
                       "Operator": "Any"
-                    },
-                    {
-                      "type": "CanCrit"
                     }
                   ]
                 }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
         "attributes": {

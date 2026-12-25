@@ -13,7 +13,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When your items start Flying, Haste it (1 » 2 » 3 » 4) second(s)"
+    "When one of your items starts Flying, Haste it (1 » 2 » 3 » 4) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -26,7 +26,7 @@
     "Fiery": "When your items start Flying, Burn (1 » 2 » 3 » 4)",
     "Shiny": "This Hastes for twice as long",
     "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
-    "Deadly": "When your items start Flying, your items gain 2% Crit Chance",
+    "Deadly": "Your Flying items have +20% Crit Chance",
     "Obsidian": "When your items start Flying, deal 10 Damage",
     "Mossy": "When your items start Flying, Regen (1 » 2 » 3 » 4)"
   },
@@ -393,34 +393,37 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardStartedFlying",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand"
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 2,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 20,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
                 "Conditions": {
-                  "type": "CanCrit"
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Obsidian": {
         "abilities": {

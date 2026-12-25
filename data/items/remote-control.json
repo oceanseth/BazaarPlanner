@@ -1,49 +1,44 @@
 {
   "name": "Remote Control",
   "cardId": "5bd6513a-85ab-4ba6-b82d-af875da697cf",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Dooley",
     "Small",
     "Tech"
   ],
-  "cooldown": "(8/7/6)",
+  "cooldown": "(8/7)",
   "ammo": null,
   "text": [
     "Use all of your Medium size Cores"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 3 second(s)",
+    "Heavy": "Slow an item 4 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste an item 3 second(s)",
-    "Shielded": "Shield 80",
-    "Restorative": "Heal 80",
-    "Toxic": "Poison 8",
-    "Fiery": "Burn 8",
+    "Turbo": "Haste an item 4 second(s)",
+    "Shielded": "Shield 110",
+    "Restorative": "Heal 110",
+    "Toxic": "Poison 11",
+    "Fiery": "Burn 11",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Your Cores have +50% Crit Chance",
+    "Deadly": "Your Cores have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 80 Damage",
-    "Mossy": "Regen 8"
+    "Obsidian": "Deal 110 Damage",
+    "Mossy": "Regen 11"
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
           "CooldownMax": 8000,
           "Multicast": 1,
           "ForceUseTargets": 10
         }
       },
-      "Gold": {
-        "attributes": {
-          "CooldownMax": 7000
-        }
-      },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 6000
+          "CooldownMax": 7000
         }
       }
     },
@@ -119,7 +114,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 3000
+          "SlowAmount": 4000
         },
         "tags": [
           "Slow"
@@ -171,7 +166,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 3000
+          "HasteAmount": 4000
         },
         "tags": [
           "Haste"
@@ -193,7 +188,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 80
+          "ShieldApplyAmount": 110
         },
         "tags": [
           "Shield"
@@ -215,7 +210,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 80
+          "HealAmount": 110
         },
         "tags": [
           "Heal"
@@ -237,7 +232,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 8
+          "PoisonApplyAmount": 11
         },
         "tags": [
           "Poison"
@@ -259,7 +254,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 8
+          "BurnApplyAmount": 11
         },
         "tags": [
           "Burn"
@@ -288,7 +283,7 @@
               "type": "ModifyAttribute",
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Value": 50,
+              "Value": 30,
               "Target": {
                 "type": "Section",
                 "TargetSection": "SelfHand",
@@ -296,21 +291,24 @@
                   "type": "And",
                   "Conditions": [
                     {
+                      "type": "CanCrit"
+                    },
+                    {
                       "type": "Tag",
                       "Tags": [
                         "Core"
                       ],
                       "Operator": "Any"
-                    },
-                    {
-                      "type": "CanCrit"
                     }
                   ]
                 }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Crit"
+        ]
       },
       "Radiant": {
         "attributes": {
@@ -335,7 +333,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 80
+          "DamageAmount": 110
         },
         "tags": [
           "Weapon",
@@ -362,7 +360,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 8
+          "RegenApplyAmount": 11
         },
         "tags": [
           "Regen"

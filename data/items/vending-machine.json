@@ -5,13 +5,12 @@
   "tags": [
     "Pygmalien",
     "Medium",
-    "Property",
-    "EconomyReference"
+    "Property"
   ],
   "cooldown": null,
   "ammo": null,
   "text": [
-    "At the start of each day, get a Chocolate Bar, Spare Change and Truffle"
+    "At the start of each hour, get a Chocolate Bar or a Beverage (Temporary Buff)"
   ],
   "enchants": {
     "Golden": "...and Enchant the item with Golden if able",

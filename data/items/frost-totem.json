@@ -19,20 +19,20 @@
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "This Freezes for twice as long",
     "Turbo": "Haste 1 items 1 second(s)",
-    "Shielded": "Shield 50",
-    "Restorative": "Heal 50",
-    "Toxic": "Poison 5",
-    "Fiery": "Burn 5",
+    "Shielded": "Shield 25",
+    "Restorative": "Heal 25",
+    "Toxic": "Poison 2",
+    "Fiery": "Burn 2",
     "Deadly": "Your items have +25% Crit Chance",
     "Shiny": "This has +1 Multicast",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 50 Damage",
-    "Mossy": "Regen 5"
+    "Obsidian": "Deal 25 Damage",
+    "Mossy": "Regen 2"
   },
   "quests": {
     "Buy 4 Freeze items": "This has +1 Multicast",
     "Buy 4 Relics": "When you use an adjacent Relic, Charge this 1 second(s)",
-    "Visit Pearl's Dig Site (1)": "This Freezes an additional item"
+    "Visit Zosima (1)": "This item's Cooldown is reduced by 1 second"
   },
   "rules": {
     "tiers": {
@@ -132,9 +132,9 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "FreezeTargets",
+              "AttributeType": "FlatCooldownReduction",
               "Operation": "Add",
-              "Value": 1,
+              "Value": 1000,
               "Target": {
                 "type": "Self"
               }
@@ -253,7 +253,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 50
+          "ShieldApplyAmount": 25
         },
         "tags": [
           "Shield"
@@ -275,7 +275,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 50
+          "HealAmount": 25
         },
         "tags": [
           "Heal"
@@ -297,7 +297,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 5
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -319,7 +319,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 5
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -391,7 +391,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 50
+          "DamageAmount": 25
         },
         "tags": [
           "Weapon",
@@ -418,7 +418,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 5
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"

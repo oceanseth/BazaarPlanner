@@ -8,7 +8,7 @@
     "Tech",
     "Shield"
   ],
-  "cooldown": 5,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Shield (10 » 20 » 40 » 80) Shield for each Enchanted item you have",
@@ -16,9 +16,9 @@
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 1 second(s)",
+    "Heavy": "Slow 2 items 2 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 1 second(s)",
+    "Turbo": "Haste 2 items 2 second(s)",
     "Shielded": "This has double Shield",
     "Restorative": "Heal equal to this item's Shield",
     "Toxic": "Poison equal to 10% of this item's Shield",
@@ -33,7 +33,7 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "EnchantTargets": 1,
           "Custom_1": 10,
@@ -312,7 +312,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 1000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -364,7 +364,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 1000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

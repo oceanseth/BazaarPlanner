@@ -10,11 +10,11 @@
     "HealReference",
     "PoisonReference"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Poison (10 » 20 » 30)",
-    "Heal equal to an enemy's Poison"
+    "Heal equal to 3 times an enemy's Poison"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -35,7 +35,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "PoisonApplyAmount": 10,
           "HealAmount": 0
@@ -93,7 +93,7 @@
             },
             "Modifier": {
               "ModifyMode": "Multiply",
-              "Value": 1,
+              "Value": 3,
               "ShouldRound": true
             }
           },

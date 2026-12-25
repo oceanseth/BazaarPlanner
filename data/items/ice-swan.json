@@ -9,32 +9,32 @@
     "ChilledReference",
     "FreezeReference"
   ],
-  "cooldown": 6,
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Freeze your Chilled items (2 » 1) second(s)",
+    "Freeze your Chilled items (2 » 1.5) second(s)",
     "Chilled: Your Small Chilled items have +1 Multicast and adjacent items are Chilled"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "This Freezes for half as long",
-    "Turbo": "Haste 2 items 2 second(s)",
-    "Shielded": "Shield 150",
-    "Restorative": "Heal 150",
-    "Toxic": "Poison 15",
-    "Fiery": "Burn 15",
+    "Turbo": "Haste 2 items 1 second(s)",
+    "Shielded": "Shield 100",
+    "Restorative": "Heal 100",
+    "Toxic": "Poison 10",
+    "Fiery": "Burn 10",
     "Shiny": "This has double Multicast bonus",
     "Deadly": "Adjacent items have +40% Crit Chance",
-    "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 150 Damage",
-    "Mossy": "Regen 15"
+    "Radiant": "Your Chilled items are affected by Freeze and Slow for half as long",
+    "Obsidian": "Deal 100 Damage",
+    "Mossy": "Regen 10"
   },
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 6000,
+          "CooldownMax": 5000,
           "FreezeTargets": 10,
           "Multicast": 1,
           "Custom_0": 1,
@@ -50,7 +50,7 @@
       },
       "Diamond": {
         "attributes": {
-          "FreezeAmount": 1000
+          "FreezeAmount": 1500
         },
         "abilities": [
           "2"
@@ -220,7 +220,6 @@
         ]
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "FreezeAmount",
@@ -283,7 +282,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -331,7 +330,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"
@@ -353,7 +352,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 150
+          "ShieldApplyAmount": 100
         },
         "tags": [
           "Shield"
@@ -375,7 +374,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 150
+          "HealAmount": 100
         },
         "tags": [
           "Heal"
@@ -397,7 +396,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 15
+          "PoisonApplyAmount": 10
         },
         "tags": [
           "Poison"
@@ -419,7 +418,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 15
+          "BurnApplyAmount": 10
         },
         "tags": [
           "Burn"
@@ -470,10 +469,53 @@
         ]
       },
       "Radiant": {
-        "attributes": {
-          "PercentSlowReduction": 100,
-          "PercentFreezeReduction": 100,
-          "DestroyImmunity": 1
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Chilled",
+                      "ComparisonOperator": "NotEqual",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Chilled",
+                      "ComparisonOperator": "NotEqual",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
         }
       },
       "Obsidian": {
@@ -492,7 +534,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 150
+          "DamageAmount": 100
         },
         "tags": [
           "Weapon",
@@ -519,7 +561,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 15
+          "RegenApplyAmount": 10
         },
         "tags": [
           "Regen"

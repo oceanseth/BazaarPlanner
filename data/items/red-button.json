@@ -18,15 +18,15 @@
     "Heavy": "Slow an item 4 second(s)",
     "Icy": "Freeze an item 1 second(s)",
     "Turbo": "Haste an item 4 second(s)",
-    "Shielded": "Shield 110",
-    "Restorative": "Heal 110",
-    "Toxic": "Poison 11",
-    "Fiery": "Burn 11",
+    "Shielded": "Shield 150",
+    "Restorative": "Heal 150",
+    "Toxic": "Poison 15",
+    "Fiery": "Burn 15",
     "Shiny": "This has +1 Multicast",
-    "Deadly": "Adjacent items gain 10% Crit Chance",
+    "Deadly": "Adjacent items have +30% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 110 Damage",
-    "Mossy": "Regen 11"
+    "Obsidian": "Deal 150 Damage",
+    "Mossy": "Regen 15"
   },
   "rules": {
     "tiers": {
@@ -689,7 +689,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 110
+          "ShieldApplyAmount": 150
         },
         "tags": [
           "Shield"
@@ -711,7 +711,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 110
+          "HealAmount": 150
         },
         "tags": [
           "Heal"
@@ -733,7 +733,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 11
+          "PoisonApplyAmount": 15
         },
         "tags": [
           "Poison"
@@ -755,7 +755,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 11
+          "BurnApplyAmount": 15
         },
         "tags": [
           "Burn"
@@ -778,35 +778,22 @@
         }
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 30,
               "Target": {
                 "type": "Positional",
                 "Origin": "Self",
                 "TargetMode": "Neighbor",
                 "Conditions": {
-                  "type": "And",
-                  "Conditions": [
-                    {
-                      "type": "CanCrit"
-                    }
-                  ]
+                  "type": "CanCrit"
                 }
               }
-            },
-            "Priority": "High"
+            }
           }
         },
         "tags": [
@@ -836,7 +823,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 110
+          "DamageAmount": 150
         },
         "tags": [
           "Weapon",
@@ -863,7 +850,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 11
+          "RegenApplyAmount": 15
         },
         "tags": [
           "Regen"

@@ -15,7 +15,8 @@
   "ammo": null,
   "text": [
     "Deal 20 Damage",
-    "When you Freeze, Charge this 3 seconds and it gains (10 » 20 » 30) Damage"
+    "When you Freeze, Charge this 3 seconds and it gains (10 » 20 » 30) Damage",
+    "This is affected by Freeze for half as long"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -42,38 +43,17 @@
           "Custom_0": 10,
           "ChargeAmount": 3000,
           "ChargeTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Gold": {
         "attributes": {
           "Custom_0": 20
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       },
       "Diamond": {
         "attributes": {
           "Custom_0": 30
-        },
-        "abilities": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "auras": []
+        }
       }
     },
     "abilities": {
@@ -128,6 +108,19 @@
         },
         "Action": {
           "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "auras": {
+      "4": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentFreezeReduction",
+          "Operation": "Add",
+          "Value": 50,
           "Target": {
             "type": "Self"
           }

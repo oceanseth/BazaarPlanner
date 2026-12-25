@@ -15,7 +15,7 @@
   "ammo": 1,
   "text": [
     "Deal 40 Damage",
-    "When your items start Flying, this gains (20 » 40 » 80 » 160) Damage",
+    "When your items start Flying, this gains (25 » 50 » 100 » 200) Damage",
     "When your items stop Flying, reload this"
   ],
   "enchants": {
@@ -40,7 +40,7 @@
           "CooldownMax": 7000,
           "Multicast": 1,
           "DamageAmount": 40,
-          "Custom_0": 20,
+          "Custom_0": 25,
           "ReloadAmount": 99,
           "ReloadTargets": 1,
           "AmmoMax": 1
@@ -48,17 +48,17 @@
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 40
+          "Custom_0": 50
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 80
+          "Custom_0": 100
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 160
+          "Custom_0": 200
         }
       }
     },

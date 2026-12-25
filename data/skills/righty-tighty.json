@@ -1,57 +1,49 @@
 {
   "name": "Righty Tighty",
   "cardId": "b5160cb5-5d92-420b-8883-b67e701b5e5f",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Dooley",
     "Mak",
     "Vanessa",
     "Jules",
     "Karnok",
+    "Stelle",
     "TheDragons",
+    "Pygmalien",
     "Skill",
-    "SlowReference",
-    "Charge"
+    "Slow"
   ],
   "text": [
-    "The first (3 » 6 » 9) times you use your rightmost item each fight, Charge a Slow item 1 second(s)"
+    "Every (4 » 3) times you use your rightmost item, Slow an item 1 second(s)"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
-        "attributes": {
-          "Custom_0": 0,
-          "Custom_1": 3,
-          "Custom_2": 3,
-          "Custom_3": 0,
-          "ChargeAmount": 1000,
-          "ChargeTargets": 1
-        },
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
-      },
       "Gold": {
         "attributes": {
-          "Custom_1": 6,
-          "Custom_2": 6
+          "Custom_1": 4,
+          "Custom_2": 4,
+          "Custom_0": 0,
+          "Custom_3": 0,
+          "SlowAmount": 1000,
+          "SlowTargets": 1
         },
         "abilities": [
+          "1",
           "0",
-          "1"
+          "2"
         ],
         "auras": []
       },
       "Diamond": {
         "attributes": {
-          "Custom_1": 9,
-          "Custom_2": 9
+          "Custom_1": 3,
+          "Custom_2": 3
         },
         "abilities": [
+          "1",
           "0",
-          "1"
+          "2"
         ],
         "auras": []
       }
@@ -74,27 +66,15 @@
           }
         },
         "Action": {
-          "type": "Charge",
+          "type": "Slow",
           "Target": {
             "type": "Random",
-            "TargetSection": "SelfHand",
+            "TargetSection": "OpponentHand",
             "Conditions": {
-              "type": "And",
-              "Conditions": [
-                {
-                  "type": "HiddenTag",
-                  "Tags": [
-                    "Slow"
-                  ],
-                  "Operator": "Any"
-                },
-                {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
-              ]
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
             }
           }
         },
@@ -106,7 +86,7 @@
               "Conditions": {
                 "type": "Attribute",
                 "Attribute": "Custom_0",
-                "ComparisonOperator": "LessThan",
+                "ComparisonOperator": "GreaterThanOrEqual",
                 "ComparisonValue": {
                   "type": "CardAttribute",
                   "AttributeType": "Custom_1",
@@ -149,7 +129,72 @@
           "Target": {
             "type": "Self"
           }
-        }
+        },
+        "Priority": "Immediate"
+      },
+      "2": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
       }
     },
     "auras": {

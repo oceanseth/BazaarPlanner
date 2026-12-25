@@ -13,13 +13,14 @@
     "Burn",
     "BurnReference",
     "Poison",
-    "PoisonReference"
+    "PoisonReference",
+    "Quest"
   ],
-  "cooldown": "(5/4/3/2)",
+  "cooldown": 4,
   "ammo": null,
   "text": [
-    "Deal 30 Damage",
-    "If this is adjacent to a Regen item, Regen 3., If this is adjacent to a Burn item, Burn 3., If this is adjacent to a Poison item, Poison 3"
+    "Deal (20 » 40 » 80 » 160) Damage",
+    "If this is adjacent to a Regen item, Regen (2 » 4 » 6 » 8)., If this is adjacent to a Burn item, Burn (2 » 4 » 6 » 8)., If this is adjacent to a Poison item, Poison (2 » 4 » 6 » 8)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -36,31 +37,45 @@
     "Obsidian": "This has double Damage",
     "Mossy": "This has double Regen"
   },
+  "quests": {
+    "Reach Level 10": "This item's Cooldown is reduced by 1 second",
+    "Reach Level 15": "This item's Cooldown is reduced by 1 second",
+    "Reach Level 20": "This item's Cooldown is reduced by 1 second"
+  },
   "rules": {
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 4000,
           "Multicast": 1,
-          "DamageAmount": 30,
-          "RegenApplyAmount": 3,
-          "BurnApplyAmount": 3,
-          "PoisonApplyAmount": 3
+          "DamageAmount": 20,
+          "RegenApplyAmount": 2,
+          "BurnApplyAmount": 2,
+          "PoisonApplyAmount": 2
         }
       },
       "Silver": {
         "attributes": {
-          "CooldownMax": 4000
+          "DamageAmount": 40,
+          "RegenApplyAmount": 4,
+          "BurnApplyAmount": 4,
+          "PoisonApplyAmount": 4
         }
       },
       "Gold": {
         "attributes": {
-          "CooldownMax": 3000
+          "DamageAmount": 80,
+          "RegenApplyAmount": 6,
+          "BurnApplyAmount": 6,
+          "PoisonApplyAmount": 6
         }
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 2000
+          "DamageAmount": 160,
+          "RegenApplyAmount": 8,
+          "BurnApplyAmount": 8,
+          "PoisonApplyAmount": 8
         }
       }
     },
@@ -176,6 +191,53 @@
         ]
       }
     },
+    "quests": [
+      {
+        "auras": {
+          "q1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "FlatCooldownReduction",
+              "Operation": "Add",
+              "Value": 1000,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      {
+        "auras": {
+          "q2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "FlatCooldownReduction",
+              "Operation": "Add",
+              "Value": 1000,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      {
+        "auras": {
+          "q3": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "FlatCooldownReduction",
+              "Operation": "Add",
+              "Value": 1000,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      }
+    ],
     "enchants": {
       "Golden": {
         "auras": {

@@ -16,7 +16,7 @@
   "ammo": 3,
   "text": [
     "Burn (3 » 6 » 9 » 12)",
-    "5 Tempo : Freeze 3 items 1 second(s)"
+    "5 Tempo : Freeze 2 items 1 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -42,7 +42,7 @@
           "AmmoMax": 3,
           "BurnApplyAmount": 3,
           "FreezeAmount": 1000,
-          "FreezeTargets": 3,
+          "FreezeTargets": 2,
           "TempoCost": 5,
           "FlatTempoCostReduction": 0
         }

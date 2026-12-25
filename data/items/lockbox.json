@@ -13,7 +13,7 @@
   "cooldown": null,
   "ammo": null,
   "text": [
-    "When you win a fight, this permanently gains (3 » 6 » 9) value",
+    "When you win a fight, this permanently gains (4 » 6 » 8) value",
     "Your items have + Damage equal to this item's value"
   ],
   "enchants": {
@@ -35,7 +35,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "Custom_0": 3,
+          "Custom_0": 4,
           "Custom_1": 1
         }
       },
@@ -46,7 +46,7 @@
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 9
+          "Custom_0": 8
         }
       }
     },

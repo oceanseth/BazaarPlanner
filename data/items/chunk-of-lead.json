@@ -32,32 +32,16 @@
       "Bronze": {
         "attributes": {
           "SellPrice": 0
-        },
-        "abilities": [
-          "0"
-        ],
-        "auras": []
+        }
       },
       "Silver": {
-        "attributes": {},
-        "abilities": [
-          "0"
-        ],
-        "auras": []
+        "attributes": {}
       },
       "Gold": {
-        "attributes": {},
-        "abilities": [
-          "0"
-        ],
-        "auras": []
+        "attributes": {}
       },
       "Diamond": {
-        "attributes": {},
-        "abilities": [
-          "0"
-        ],
-        "auras": []
+        "attributes": {}
       }
     },
     "enchants": {

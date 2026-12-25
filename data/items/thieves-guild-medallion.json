@@ -1,0 +1,25 @@
+{
+  "name": "Thieves Guild Medallion",
+  "cardId": "1e48bd28-cd41-49e9-9e22-b44da30ef6be",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Small"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, gain access to the Thieves Guild at the start of the next day"
+  ],
+  "enchants": {},
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

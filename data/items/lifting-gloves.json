@@ -12,7 +12,7 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "Your items gain (1 » 2 » 3 » 4) Damage",
+    "Your items gain (3 » 6 » 9 » 12) Damage",
     "When you sell this, your items permanently gain (3 » 6 » 9 » 12) Damage"
   ],
   "enchants": {
@@ -35,25 +35,25 @@
         "attributes": {
           "CooldownMax": 5000,
           "Multicast": 1,
-          "Custom_0": 1,
+          "Custom_0": 3,
           "Custom_1": 3
         }
       },
       "Silver": {
         "attributes": {
-          "Custom_0": 2,
+          "Custom_0": 6,
           "Custom_1": 6
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 3,
+          "Custom_0": 9,
           "Custom_1": 9
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 4,
+          "Custom_0": 12,
           "Custom_1": 12
         }
       }

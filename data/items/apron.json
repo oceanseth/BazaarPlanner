@@ -15,7 +15,7 @@
   "text": [
     "Shield 20",
     "When you use a Food, this gains (10 » 20 » 40 » 80) Shield",
-    "When you buy this, get a small Food from any hero"
+    "When you buy or upgrade this, get a small Food from any hero"
   ],
   "enchants": {
     "Golden": "This has double value",

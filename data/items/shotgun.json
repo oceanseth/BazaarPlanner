@@ -24,7 +24,7 @@
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
     "Fiery": "Burn equal to 10% of this item's Damage",
-    "Shiny": "This has +1 Multicast",
+    "Shiny": "This has double Multicast gain",
     "Deadly": "This has +50% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
     "Obsidian": "This has double Damage",
@@ -37,7 +37,8 @@
           "CooldownMax": 3000,
           "Multicast": 1,
           "AmmoMax": 4,
-          "DamageAmount": 20
+          "DamageAmount": 20,
+          "Custom_0": 1
         }
       },
       "Silver": {
@@ -82,7 +83,13 @@
         },
         "Action": {
           "type": "ModifyAttribute",
-          "Value": 1,
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
           "AttributeType": "Multicast",
           "Operation": "Add",
           "Duration": {
@@ -389,7 +396,7 @@
             "ActiveIn": "HandAndStash",
             "Action": {
               "type": "ModifyAttribute",
-              "AttributeType": "Multicast",
+              "AttributeType": "Custom_0",
               "Operation": "Add",
               "Value": 1,
               "Target": {

@@ -3,12 +3,13 @@
   "cardId": "9a02c491-873c-455e-b984-756c428a8fc9",
   "tier": 2,
   "tags": [
-    "Common",
+    "TheDragons",
     "Skill",
+    "Instrument",
     "Charge"
   ],
   "text": [
-    "The first time you fall below half Health, Charge your items (1 » 2) second(s)"
+    "The first time you fall below half Health, Charge your Instruments (1 » 2) second(s)"
   ],
   "rules": {
     "tiers": {
@@ -42,10 +43,22 @@
             "type": "Section",
             "TargetSection": "SelfHand",
             "Conditions": {
-              "type": "Attribute",
-              "Attribute": "CooldownMax",
-              "ComparisonOperator": "GreaterThan",
-              "ComparisonValue": 0
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Instrument"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
             }
           }
         },

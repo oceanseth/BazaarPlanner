@@ -5,58 +5,47 @@
   "tags": [
     "Jules",
     "Small",
-    "Food",
-    "Quest"
+    "Food"
   ],
   "cooldown": null,
   "ammo": null,
-  "text": [],
+  "text": [
+    "When you sell this, get a Skill from any Hero",
+    "When you buy or upgrade this and at the start of each day, enchant this"
+  ],
   "enchants": {
-    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
-    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
-    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
-    "Shielded": "When you sell this, your leftmost Shield item gains 10 Shield",
-    "Restorative": "When you sell this, your leftmost Heal item gains 10 Heal",
-    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
-    "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
-    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
-    "Obsidian": "When you sell this, your leftmost Weapon gains 10 Damage",
-    "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
-  },
-  "quests": {
-    "Use 100 Food": "When you sell this, gain a random Skill from any Hero"
+    "Golden": "This will only give Gold or Income skills",
+    "Heavy": "This will only give Slow skills",
+    "Icy": "This will only give Freeze skills",
+    "Turbo": "This will only give Haste skills",
+    "Shielded": "This will only give Shield skills",
+    "Restorative": "This will only give Heal skills",
+    "Toxic": "This will only give Poison skills",
+    "Fiery": "This will only give Burn skills",
+    "Shiny": "When you sell this, get 2 Skills from any Hero",
+    "Deadly": "This will only give Crit skills",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "This will only give Damage or Weapon skills",
+    "Mossy": "This will only give Regen skills"
   },
   "rules": {
     "tiers": {
       "Silver": {
-        "attributes": {},
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        "attributes": {}
       },
       "Gold": {
-        "attributes": {},
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        "attributes": {}
       },
       "Diamond": {
-        "attributes": {},
-        "abilities": [
-          "0",
-          "1"
-        ],
-        "auras": []
+        "attributes": {}
       }
     },
-    "quests": [
-      {}
-    ],
     "enchants": {
+      "Golden": {
+        "tags": [
+          "EconomyReference"
+        ]
+      },
       "Heavy": {
         "tags": [
           "SlowReference"
@@ -68,6 +57,9 @@
         ]
       },
       "Turbo": {
+        "attributes": {
+          "Custom_1": 1
+        },
         "tags": [
           "HasteReference"
         ]
@@ -92,13 +84,52 @@
           "BurnReference"
         ]
       },
-      "Deadly": {},
+      "Shiny": {},
+      "Deadly": {
+        "tags": [
+          "CritReference"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
       "Obsidian": {
         "tags": [
           "DamageReference"
         ]
       },
-      "Mossy": {}
+      "Mossy": {
+        "tags": [
+          "RegenReference"
+        ]
+      }
     }
   }
 }

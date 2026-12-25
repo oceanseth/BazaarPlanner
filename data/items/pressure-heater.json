@@ -6,17 +6,19 @@
     "Stelle",
     "Medium",
     "Tool",
-    "BurnReference"
+    "BurnReference",
+    "Slow"
   ],
   "cooldown": 6,
   "ammo": null,
   "text": [
-    "Adjacent Burn items gain (3 » 6 » 9) Burn",
-    "When you use another Tool or Vehicle, Charge this 2 seconds"
+    "Your items gain (2 » 4 » 6) Burn",
+    "When you use another Tool or Vehicle, Charge this 2 seconds",
+    "Slow adjacent items 1 second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 1 second(s)",
+    "Heavy": "This Slows for half as long",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "Haste an item 1 second(s)",
     "Shielded": "Shield equal to twice the Burn of adjacent items",
@@ -35,19 +37,21 @@
         "attributes": {
           "CooldownMax": 6000,
           "Multicast": 1,
-          "Custom_0": 3,
+          "Custom_0": 2,
           "ChargeAmount": 2000,
-          "ChargeTargets": 1
+          "ChargeTargets": 1,
+          "SlowAmount": 1000,
+          "SlowTargets": 2
         }
       },
       "Gold": {
         "attributes": {
-          "Custom_0": 6
+          "Custom_0": 4
         }
       },
       "Diamond": {
         "attributes": {
-          "Custom_0": 9
+          "Custom_0": 6
         }
       }
     },
@@ -77,9 +81,8 @@
             "DurationType": "UntilEndOfCombat"
           },
           "Target": {
-            "type": "Positional",
-            "Origin": "Self",
-            "TargetMode": "Neighbor",
+            "type": "Section",
+            "TargetSection": "SelfHand",
             "Conditions": {
               "type": "HiddenTag",
               "Tags": [
@@ -114,6 +117,25 @@
             "type": "Self"
           }
         }
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
       }
     },
     "enchants": {
@@ -134,32 +156,22 @@
         }
       },
       "Heavy": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "CardFired"
-            },
+            "ActiveIn": "HandAndStash",
             "Action": {
-              "type": "Slow",
+              "type": "ModifyAttribute",
+              "AttributeType": "SlowAmount",
+              "Operation": "Multiply",
+              "Value": 0.5,
               "Target": {
-                "type": "Random",
-                "TargetSection": "OpponentHand",
-                "Conditions": {
-                  "type": "Attribute",
-                  "Attribute": "CooldownMax",
-                  "ComparisonOperator": "GreaterThan",
-                  "ComparisonValue": 0
-                }
+                "type": "Self"
               }
             }
           }
         },
-        "attributes": {
-          "SlowTargets": 1,
-          "SlowAmount": 1000
-        },
         "tags": [
-          "Slow"
+          "SlowReference"
         ]
       },
       "Icy": {

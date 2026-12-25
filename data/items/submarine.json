@@ -16,7 +16,7 @@
   "cooldown": "(4/3/2)",
   "ammo": null,
   "text": [
-    "Deal (60 » 120 » 240) Damage",
+    "Deal (80 » 160 » 240) Damage",
     "Shield equal to this item's Damage",
     "If this is your only Weapon, it is affected by Freeze and Slow for half as long"
   ],
@@ -41,14 +41,14 @@
         "attributes": {
           "CooldownMax": 4000,
           "Multicast": 1,
-          "DamageAmount": 60,
+          "DamageAmount": 80,
           "ShieldApplyAmount": 0
         }
       },
       "Gold": {
         "attributes": {
           "CooldownMax": 3000,
-          "DamageAmount": 120
+          "DamageAmount": 160
         }
       },
       "Diamond": {

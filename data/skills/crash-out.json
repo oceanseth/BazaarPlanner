@@ -10,20 +10,20 @@
     "ShieldReference"
   ],
   "text": [
-    "The first time you fall below half Health, Charge your Heal and Shield items (2 » 3) second(s)"
+    "The first time you fall below half Health, Charge your Heal and Shield items (1 » 2) second(s)"
   ],
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
           "ChargeTargets": 10,
-          "ChargeAmount": 2000,
+          "ChargeAmount": 1000,
           "Custom_0": 0
         }
       },
       "Diamond": {
         "attributes": {
-          "ChargeAmount": 3000
+          "ChargeAmount": 2000
         }
       }
     },

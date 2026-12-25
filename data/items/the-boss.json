@@ -37,6 +37,9 @@
           "CooldownMax": 6000,
           "DamageAmount": 100
         }
+      },
+      "Legendary": {
+        "attributes": {}
       }
     },
     "abilities": {

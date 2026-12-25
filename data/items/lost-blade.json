@@ -10,20 +10,20 @@
     "Damage",
     "HealthReference",
     "SlowReference",
-    "DamageReference"
+    "DamageReference",
+    "HealReference"
   ],
-  "cooldown": "(12/10)",
+  "cooldown": "(7/6)",
   "ammo": null,
   "text": [
-    "Deal Damage equal to 20% of your Max Health",
-    "If this is your only item with a Cooldown, its Cooldown is reduced by 5 seconds",
-    "This is affected by Slow for half as long"
+    "Deal Damage equal to 10% of your Max Health",
+    "When you Heal or Slow, gain (50 » 100) Max Health"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow 2 items 2 second(s)",
+    "Heavy": "Slow 2 items 1 second(s)",
     "Icy": "Freeze an item 1 second(s)",
-    "Turbo": "Haste 2 items 2 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
     "Shielded": "Shield equal to this item's Damage",
     "Restorative": "Heal equal to this item's Damage",
     "Toxic": "Poison equal to 10% of this item's Damage",
@@ -34,36 +34,39 @@
     "Obsidian": "This has double Damage",
     "Mossy": "Regen equal to 10% of this item's Damage"
   },
+  "multicast": 2,
   "rules": {
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 12000,
-          "Multicast": 1,
+          "CooldownMax": 7000,
+          "Custom_0": 50,
+          "Multicast": 2,
           "DamageAmount": 0,
-          "Custom_0": 5000,
-          "Custom_1": 20,
-          "Custom_2": 20,
-          "Custom_3": 0,
-          "PercentSlowReduction": 50
+          "Custom_1": 10,
+          "Custom_2": 10,
+          "Custom_3": 0
         },
         "abilities": [
-          "0"
+          "0",
+          "1",
+          "10"
         ],
         "auras": [
-          "1",
           "2"
         ]
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 10000
+          "Custom_0": 100,
+          "CooldownMax": 6000
         },
         "abilities": [
-          "0"
+          "0",
+          "1",
+          "10"
         ],
         "auras": [
-          "1",
           "2"
         ]
       }
@@ -80,15 +83,18 @@
             "TargetMode": "Opponent"
           }
         }
-      }
-    },
-    "auras": {
+      },
       "1": {
-        "ActiveIn": "HandAndStash",
+        "Trigger": {
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
         "Action": {
-          "type": "ModifyAttribute",
-          "AttributeType": "FlatCooldownReduction",
-          "Operation": "Add",
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "HealthMax",
           "Value": {
             "type": "CardAttribute",
             "AttributeType": "Custom_0",
@@ -101,28 +107,53 @@
               "ShouldRound": true
             }
           },
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
           "Target": {
-            "type": "Self"
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "10": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
           }
         },
-        "Prerequisites": [
-          {
-            "type": "CardCount",
-            "Subject": {
-              "type": "Section",
-              "TargetSection": "SelfHand",
-              "Conditions": {
-                "type": "Attribute",
-                "Attribute": "CooldownMax",
-                "ComparisonOperator": "GreaterThan",
-                "ComparisonValue": 0
-              }
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "HealthMax",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
             },
-            "Comparison": "Equal",
-            "Amount": 1
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
           }
-        ]
-      },
+        }
+      }
+    },
+    "auras": {
       "2": {
         "Action": {
           "type": "ModifyAttribute",
@@ -158,7 +189,6 @@
         }
       },
       "9": {
-        "ActiveIn": "HandAndStash",
         "Action": {
           "type": "ModifyAttribute",
           "AttributeType": "Custom_3",
@@ -221,7 +251,7 @@
         },
         "attributes": {
           "SlowTargets": 2,
-          "SlowAmount": 2000
+          "SlowAmount": 1000
         },
         "tags": [
           "Slow"
@@ -273,7 +303,7 @@
         },
         "attributes": {
           "HasteTargets": 2,
-          "HasteAmount": 2000
+          "HasteAmount": 1000
         },
         "tags": [
           "Haste"

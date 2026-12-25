@@ -10,7 +10,7 @@
     "Tech",
     "Damage"
   ],
-  "cooldown": 7,
+  "cooldown": 6,
   "ammo": null,
   "text": [
     "Deal (35 » 70 » 140) Damage",
@@ -35,7 +35,7 @@
     "tiers": {
       "Silver": {
         "attributes": {
-          "CooldownMax": 7000,
+          "CooldownMax": 6000,
           "Multicast": 1,
           "DamageAmount": 35
         }

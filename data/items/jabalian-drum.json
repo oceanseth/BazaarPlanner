@@ -25,7 +25,7 @@
     "Toxic": "... and your items gain (0 » 1 » 1) Poison",
     "Fiery": "... and your items gain (0 » 1 » 1) Burn",
     "Shiny": "This has double Damage bonus. This Hastes for twice as long",
-    "Deadly": "... and it gains +10% Crit Chance",
+    "Deadly": "Your Weapons have +50% Crit Chance",
     "Radiant": "Your items are affected by Freeze and Slow for half as long",
     "Obsidian": "This has double Damage gain",
     "Mossy": "... and your items gain (0 » 1 » 1) Regen"
@@ -503,33 +503,16 @@
         ]
       },
       "Deadly": {
-        "abilities": {
+        "auras": {
           "e1": {
-            "Trigger": {
-              "type": "ItemUsed",
-              "Subject": {
-                "type": "Section",
-                "TargetSection": "SelfHand",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Weapon"
-                  ],
-                  "Operator": "Any"
-                }
-              }
-            },
             "Action": {
               "type": "ModifyAttribute",
-              "Value": 10,
               "AttributeType": "CritChance",
               "Operation": "Add",
-              "Duration": {
-                "type": "DeterminantDuration",
-                "DurationType": "UntilEndOfCombat"
-              },
+              "Value": 50,
               "Target": {
-                "type": "TriggerSource",
+                "type": "Section",
+                "TargetSection": "SelfHand",
                 "Conditions": {
                   "type": "And",
                   "Conditions": [
@@ -537,22 +520,11 @@
                       "type": "CanCrit"
                     },
                     {
-                      "type": "And",
-                      "Conditions": [
-                        {
-                          "type": "Tag",
-                          "Tags": [
-                            "Weapon"
-                          ],
-                          "Operator": "Any"
-                        },
-                        {
-                          "type": "Attribute",
-                          "Attribute": "CooldownMax",
-                          "ComparisonOperator": "GreaterThan",
-                          "ComparisonValue": 0
-                        }
-                      ]
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
                     }
                   ]
                 }

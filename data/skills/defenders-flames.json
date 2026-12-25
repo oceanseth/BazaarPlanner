@@ -1,7 +1,7 @@
 {
   "name": "Defender's Flames",
   "cardId": "7931571a-3d32-41e8-bf7b-ca6b4d1b7a3d",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Dooley",
     "Pygmalien",
@@ -9,46 +9,34 @@
     "Stelle",
     "Karnok",
     "TheDragons",
+    "Vanessa",
     "Skill",
     "BurnReference",
     "ShieldReference"
   ],
   "text": [
-    "When you use a Shield item, your items gain (1 » 2 » 3) Burn"
+    "When you Shield, your items gain +(1 » 2) Burn"
   ],
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
           "Custom_0": 1
         }
       },
-      "Gold": {
-        "attributes": {
-          "Custom_0": 2
-        }
-      },
       "Diamond": {
         "attributes": {
-          "Custom_0": 3
+          "Custom_0": 2
         }
       }
     },
     "abilities": {
       "0": {
         "Trigger": {
-          "type": "ItemUsed",
+          "type": "CardPerformedShield",
           "Subject": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "ExcludeSelf": true,
-            "Conditions": {
-              "type": "HiddenTag",
-              "Tags": [
-                "Shield"
-              ],
-              "Operator": "Any"
-            }
+            "TargetSection": "SelfBoard"
           }
         },
         "Action": {
@@ -73,14 +61,7 @@
           },
           "Target": {
             "type": "Section",
-            "TargetSection": "SelfHand",
-            "Conditions": {
-              "type": "HiddenTag",
-              "Tags": [
-                "Burn"
-              ],
-              "Operator": "Any"
-            }
+            "TargetSection": "SelfHand"
           }
         },
         "Priority": "Low"

@@ -8,10 +8,10 @@
     "Tech",
     "Haste"
   ],
-  "cooldown": 5,
+  "cooldown": 4,
   "ammo": null,
   "text": [
-    "Haste the Friend to the right (1 » 2 » 3 » 4) second(s)",
+    "Haste the Friend to the right 2 second(s)",
     "At the start of each day, get a Small Friend from any Hero"
   ],
   "enchants": {
@@ -33,26 +33,20 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 5000,
+          "CooldownMax": 4000,
           "Multicast": 1,
-          "HasteAmount": 1000,
+          "HasteAmount": 2000,
           "HasteTargets": 1
         }
       },
       "Silver": {
-        "attributes": {
-          "HasteAmount": 2000
-        }
+        "attributes": {}
       },
       "Gold": {
-        "attributes": {
-          "HasteAmount": 3000
-        }
+        "attributes": {}
       },
       "Diamond": {
-        "attributes": {
-          "HasteAmount": 4000
-        }
+        "attributes": {}
       }
     },
     "abilities": {

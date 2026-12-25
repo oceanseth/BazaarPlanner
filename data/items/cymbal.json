@@ -10,12 +10,12 @@
     "Damage",
     "TempoReference"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
-    "Deal (15 » 30 » 60 » 120) Damage",
-    "1 Tempo : Deal (15 » 30 » 60 » 120) Damage",
-    "2 : Deal (15 » 30 » 60 » 120) Damage"
+    "Deal (20 » 40 » 80 » 160) Damage",
+    "1 Tempo : Deal (20 » 40 » 80 » 160) Damage",
+    "2 : Deal (20 » 40 » 80 » 160) Damage"
   ],
   "enchants": {
     "Golden": "This has double value",
@@ -36,9 +36,9 @@
     "tiers": {
       "Bronze": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 5000,
           "Multicast": 1,
-          "DamageAmount": 15,
+          "DamageAmount": 20,
           "TempoCost": 1,
           "FlatTempoCostReduction": 0
         },
@@ -51,7 +51,7 @@
       },
       "Silver": {
         "attributes": {
-          "DamageAmount": 30
+          "DamageAmount": 40
         },
         "abilities": [
           "0",
@@ -62,7 +62,7 @@
       },
       "Gold": {
         "attributes": {
-          "DamageAmount": 60
+          "DamageAmount": 80
         },
         "abilities": [
           "0",
@@ -73,7 +73,7 @@
       },
       "Diamond": {
         "attributes": {
-          "DamageAmount": 120
+          "DamageAmount": 160
         },
         "abilities": [
           "0",

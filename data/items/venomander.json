@@ -12,7 +12,7 @@
   "cooldown": 4,
   "ammo": null,
   "text": [
-    "Poison (3 » 5 » 7 » 9)",
+    "Poison (2 » 4 » 6 » 8)",
     "Regen (1 » 2 » 3 » 4)"
   ],
   "enchants": {
@@ -36,25 +36,25 @@
         "attributes": {
           "CooldownMax": 4000,
           "Multicast": 1,
-          "PoisonApplyAmount": 3,
+          "PoisonApplyAmount": 2,
           "RegenApplyAmount": 1
         }
       },
       "Silver": {
         "attributes": {
-          "PoisonApplyAmount": 5,
+          "PoisonApplyAmount": 4,
           "RegenApplyAmount": 2
         }
       },
       "Gold": {
         "attributes": {
-          "PoisonApplyAmount": 7,
+          "PoisonApplyAmount": 6,
           "RegenApplyAmount": 3
         }
       },
       "Diamond": {
         "attributes": {
-          "PoisonApplyAmount": 9,
+          "PoisonApplyAmount": 8,
           "RegenApplyAmount": 4
         }
       }

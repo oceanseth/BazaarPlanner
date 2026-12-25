@@ -9,17 +9,17 @@
     "Burn",
     "Charge"
   ],
-  "cooldown": 3,
+  "cooldown": "(4/3)",
   "ammo": null,
   "text": [
     "Burn both Players (4 » 8)",
-    "Charge an item (1 » 2) second(s)"
+    "Charge another item (1 » 1.5) second(s)"
   ],
   "enchants": {
     "Golden": "This has double value",
-    "Heavy": "Slow an item 1 second(s)",
+    "Heavy": "Slow an item 2 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
-    "Turbo": "Haste an item 1 second(s)",
+    "Turbo": "Haste an item 2 second(s)",
     "Shielded": "Shield equal to 5 times this item's Burn",
     "Restorative": "Heal equal to 5 times this item's Burn",
     "Toxic": "Poison equal to this item's Burn",
@@ -34,7 +34,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 3000,
+          "CooldownMax": 4000,
           "Multicast": 1,
           "BurnApplyAmount": 4,
           "ChargeAmount": 1000,
@@ -44,7 +44,8 @@
       "Diamond": {
         "attributes": {
           "BurnApplyAmount": 8,
-          "ChargeAmount": 2000
+          "ChargeAmount": 1500,
+          "CooldownMax": 3000
         }
       }
     },
@@ -69,6 +70,7 @@
           "type": "Charge",
           "Target": {
             "type": "Random",
+            "ExcludeSelf": true,
             "TargetSection": "SelfHand",
             "Conditions": {
               "type": "Attribute",
@@ -121,7 +123,7 @@
         },
         "attributes": {
           "SlowTargets": 1,
-          "SlowAmount": 1000
+          "SlowAmount": 2000
         },
         "tags": [
           "Slow"
@@ -173,7 +175,7 @@
         },
         "attributes": {
           "HasteTargets": 1,
-          "HasteAmount": 1000
+          "HasteAmount": 2000
         },
         "tags": [
           "Haste"

@@ -14,7 +14,7 @@
   "cooldown": 5,
   "ammo": null,
   "text": [
-    "2 Tempo : Haste your Instruments 1 second(s)",
+    "3 Tempo : Haste your Instruments 1 second(s)",
     "When you use an Instrument, Burn (4 » 8 » 12)"
   ],
   "enchants": {
@@ -26,10 +26,10 @@
     "Restorative": "When you use an Instrument, Heal equal to 5 times this item's Burn",
     "Toxic": "When you use an Instrument, Poison equal to this item's Burn",
     "Fiery": "This has double Burn",
-    "Shiny": "Adjacent Instruments have +1 Multicast",
+    "Shiny": "This has +1 Multicast",
     "Deadly": "Your Instruments have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "When you use an Instrument, deal Damage equal to 1 times this item's Burn",
+    "Obsidian": "When you use an Instrument, deal Damage equal to 5 times this item's Burn",
     "Mossy": "When you use an Instrument, Regen equal to this item's Burn"
   },
   "rules": {
@@ -40,7 +40,7 @@
           "Multicast": 1,
           "HasteAmount": 1000,
           "BurnApplyAmount": 4,
-          "TempoCost": 2,
+          "TempoCost": 3,
           "FlatTempoCostReduction": 0
         }
       },
@@ -440,16 +440,7 @@
               "Operation": "Add",
               "Value": 1,
               "Target": {
-                "type": "Positional",
-                "Origin": "Self",
-                "TargetMode": "Neighbor",
-                "Conditions": {
-                  "type": "Tag",
-                  "Tags": [
-                    "Instrument"
-                  ],
-                  "Operator": "Any"
-                }
+                "type": "Self"
               }
             }
           }
@@ -534,7 +525,7 @@
                 },
                 "Modifier": {
                   "ModifyMode": "Multiply",
-                  "Value": 1,
+                  "Value": 5,
                   "ShouldRound": true
                 }
               },

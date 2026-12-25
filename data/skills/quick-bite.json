@@ -5,12 +5,13 @@
   "tags": [
     "Jules",
     "Skill",
+    "Food",
     "Charge",
     "HeatedReference",
     "ChilledReference"
   ],
   "text": [
-    "The first time you use an item, charge your Heated and Chilled items (1 » 2) second(s)"
+    "The first time you use a Food, Charge your Heated and Chilled items (1 » 2) second(s)"
   ],
   "rules": {
     "tiers": {
@@ -34,14 +35,21 @@
           "Subject": {
             "type": "Section",
             "TargetSection": "SelfHand",
-            "ExcludeSelf": true
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
+            }
           }
         },
         "Action": {
           "type": "Charge",
           "Target": {
             "type": "Section",
-            "TargetSection": "SelfHandAndStash",
+            "TargetSection": "SelfHand",
             "Conditions": {
               "type": "Or",
               "Conditions": [
@@ -85,7 +93,14 @@
           "Subject": {
             "type": "Section",
             "TargetSection": "SelfHand",
-            "ExcludeSelf": true
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
+            }
           }
         },
         "Action": {

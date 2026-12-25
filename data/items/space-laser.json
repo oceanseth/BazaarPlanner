@@ -11,7 +11,7 @@
     "Damage",
     "FlyingReference"
   ],
-  "cooldown": "(32/28)",
+  "cooldown": "(34/30)",
   "ammo": null,
   "text": [
     "Deal 9999 Damage",
@@ -36,7 +36,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 32000,
+          "CooldownMax": 34000,
           "Multicast": 1,
           "DamageAmount": 9999,
           "ChargeAmount": 1000,
@@ -45,7 +45,7 @@
       },
       "Diamond": {
         "attributes": {
-          "CooldownMax": 28000
+          "CooldownMax": 30000
         }
       }
     },

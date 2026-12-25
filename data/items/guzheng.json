@@ -13,7 +13,7 @@
     "CritReference",
     "TempoReference"
   ],
-  "cooldown": 4,
+  "cooldown": 5,
   "ammo": null,
   "text": [
     "Deal (15 » 30) Damage and Shield (15 » 30) Shield for each Tempo you have",
@@ -38,7 +38,7 @@
     "tiers": {
       "Gold": {
         "attributes": {
-          "CooldownMax": 4000,
+          "CooldownMax": 5000,
           "Multicast": 1,
           "Custom_0": 15,
           "TempoApplyAmount": 3,

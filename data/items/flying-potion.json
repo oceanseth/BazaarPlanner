@@ -1,7 +1,7 @@
 {
   "name": "Flying Potion",
   "cardId": "61ddd1bd-9b9c-4a31-93bc-4fbcd148fc64",
-  "tier": 1,
+  "tier": 2,
   "tags": [
     "Mak",
     "Small",
@@ -15,43 +15,38 @@
   "ammo": 1,
   "text": [
     "Haste your other Flying items 1 second(s)",
-    "(2 » 3 » 4) items start Flying"
+    "(2 » 3) items start Flying"
   ],
   "enchants": {
     "Golden": "This has double value",
     "Heavy": "Slow an item 1 second(s)",
     "Icy": "Freeze an item 0.5 second(s)",
     "Turbo": "This Hastes for twice as long",
-    "Shielded": "Shield 50",
-    "Restorative": "Heal 50",
-    "Toxic": "Poison 5",
-    "Fiery": "Burn 5",
+    "Shielded": "Shield 20",
+    "Restorative": "Heal 20",
+    "Toxic": "Poison 2",
+    "Fiery": "Burn 2",
     "Shiny": "This has +1 Multicast",
     "Deadly": "Your Flying items have +40% Crit Chance",
     "Radiant": "This is immune to Freeze, Slow and Destroy",
-    "Obsidian": "Deal 50 Damage",
-    "Mossy": "Regen 5"
+    "Obsidian": "Deal 20 Damage",
+    "Mossy": "Regen 2"
   },
   "rules": {
     "tiers": {
-      "Silver": {
+      "Gold": {
         "attributes": {
+          "FlyingTargets": 2,
           "CooldownMax": 3000,
           "Multicast": 1,
           "AmmoMax": 1,
           "HasteTargets": 10,
-          "HasteAmount": 1000,
-          "FlyingTargets": 2
-        }
-      },
-      "Gold": {
-        "attributes": {
-          "FlyingTargets": 3
+          "HasteAmount": 1000
         }
       },
       "Diamond": {
         "attributes": {
-          "FlyingTargets": 4
+          "FlyingTargets": 3
         }
       }
     },
@@ -211,7 +206,7 @@
           }
         },
         "attributes": {
-          "ShieldApplyAmount": 50
+          "ShieldApplyAmount": 20
         },
         "tags": [
           "Shield"
@@ -233,7 +228,7 @@
           }
         },
         "attributes": {
-          "HealAmount": 50
+          "HealAmount": 20
         },
         "tags": [
           "Heal"
@@ -255,7 +250,7 @@
           }
         },
         "attributes": {
-          "PoisonApplyAmount": 5
+          "PoisonApplyAmount": 2
         },
         "tags": [
           "Poison"
@@ -277,7 +272,7 @@
           }
         },
         "attributes": {
-          "BurnApplyAmount": 5
+          "BurnApplyAmount": 2
         },
         "tags": [
           "Burn"
@@ -355,7 +350,7 @@
           }
         },
         "attributes": {
-          "DamageAmount": 50
+          "DamageAmount": 20
         },
         "tags": [
           "Weapon",
@@ -382,7 +377,7 @@
           }
         },
         "attributes": {
-          "RegenApplyAmount": 5
+          "RegenApplyAmount": 2
         },
         "tags": [
           "Regen"
