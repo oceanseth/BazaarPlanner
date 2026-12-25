@@ -1,0 +1,28 @@
+{
+  "name": "Frontier Living",
+  "cardId": "f1633971-bfe8-470e-bb29-111495163cf2",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "At the start of each day, get a Rage item"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

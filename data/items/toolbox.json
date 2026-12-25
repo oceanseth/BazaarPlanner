@@ -1,0 +1,108 @@
+{
+  "name": "Toolbox",
+  "cardId": "4cf73614-52fd-4c59-8002-bbff087951ba",
+  "tier": 0,
+  "tags": [
+    "Stelle",
+    "Medium",
+    "Tool",
+    "Haste"
+  ],
+  "cooldown": 6,
+  "ammo": null,
+  "text": [
+    "Repair and Haste the item to the left 2 seconds",
+    "At the start of each day, get a Small Tool from any Hero"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant it with Golden if able",
+    "Heavy": "...and Enchant it with Heavy if able",
+    "Icy": "...and Enchant it with Icy if able",
+    "Turbo": "...and Enchant it with Turbo if able",
+    "Shielded": "...and Enchant it with Shielded if able",
+    "Restorative": "...and Enchant it with Restorative if able",
+    "Toxic": "...and Enchant it with Toxic if able",
+    "Fiery": "...and Enchant it with Fiery if able",
+    "Shiny": "...and Enchant it with Shiny if able",
+    "Deadly": "...and Enchant it with Deadly if able",
+    "Radiant": "...and Enchant it with Radiant if able",
+    "Obsidian": "...and Enchant it with Obsidian if able",
+    "Mossy": "...and Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 6000,
+          "Multicast": 1,
+          "HasteAmount": 2000,
+          "HasteTargets": 1
+        }
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Repair",
+          "TargetCount": 1,
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

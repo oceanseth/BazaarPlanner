@@ -1,0 +1,44 @@
+{
+  "id": "fc59e9b3-88be-450c-b2dc-65d58a33d1d0",
+  "name": "Lord of the Wastes",
+  "day": 10,
+  "health": 2750,
+  "skills": [
+    {
+      "name": "Foreboding Winds",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Letter Opener",
+      "tier": 2,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Basilisk Fang",
+      "tier": 2
+    },
+    {
+      "name": "Sextant",
+      "tier": 3
+    },
+    {
+      "name": "Magic Carpet",
+      "tier": 2
+    },
+    {
+      "name": "Letter Opener",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Clockwork Blades",
+      "tier": 3
+    },
+    {
+      "name": "Energy Potion",
+      "tier": 3
+    }
+  ]
+}

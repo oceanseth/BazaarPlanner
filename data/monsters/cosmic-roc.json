@@ -1,0 +1,50 @@
+{
+  "id": "723f8e17-6885-45b4-b38f-186abb3277c8",
+  "name": "Cosmic Roc",
+  "day": 8,
+  "health": 1500,
+  "skills": [
+    {
+      "name": "Cosmic Wind",
+      "tier": 1
+    },
+    {
+      "name": "Keen Eye",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Feather",
+      "tier": 2
+    },
+    {
+      "name": "Cosmic Amulet",
+      "tier": 2
+    },
+    {
+      "name": "Cosmic Plumage",
+      "tier": 1
+    },
+    {
+      "name": "Claws",
+      "tier": 2
+    },
+    {
+      "name": "Claws",
+      "tier": 2
+    },
+    {
+      "name": "Cosmic Plumage",
+      "tier": 1
+    },
+    {
+      "name": "Cosmic Amulet",
+      "tier": 2
+    },
+    {
+      "name": "Feather",
+      "tier": 2
+    }
+  ]
+}

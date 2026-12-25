@@ -1,0 +1,61 @@
+{
+  "name": "Party Like it's 011111001111",
+  "cardId": "57a19498-4525-4f15-9aa2-d0b21cf20d73",
+  "tier": 2,
+  "tags": [
+    "Dooley",
+    "Skill",
+    "Friend"
+  ],
+  "text": [
+    "Your leftmost item is a Friend and has its cooldown reduced by (3 » 6)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Friend"
+          ],
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard"
+          }
+        }
+      }
+    }
+  }
+}

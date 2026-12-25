@@ -35,6 +35,19 @@ Or, runs locally at http://localhost:3000
 - `build/` - Production build output (generated)
 - `lambdas/` - functions on aws (twitch login requires one), this directory functions as a separate serverless project and should have it's own readme
 
+## 🃏 Items, skills and monsters
+Each card is one JSON file in `data/items/`, `data/skills/` or `data/monsters/`. `items.js`, `skills.js` and `monsters.js` are generated from them, so don't edit those three.
+
+After changing a file in `data/`: `npm run data:build`
+
+After a game patch:
+1. Start The Bazaar and wait for the main menu. That refreshes the game's card file, which has every card's triggers, targets and cooldowns.
+2. Run `npm run data:update`. It downloads one file from [bazaardb.gg](https://bazaardb.gg) (at most once a day, please keep it that way), imports, and rebuilds. If Chrome shows a "verify you are human" check, solve it.
+3. The importer compares every card with bazaardb.gg and lists any that differ. A list means step 1 hasn't picked up the patch yet.
+4. Run `npm test`. It puts every card, tier and enchantment through real fights and reports any rule the engine doesn't know.
+
+How cards work in a fight: each card's `rules` say "when *Trigger* happens, do *Action*" and "while *Prerequisites* hold, change *Attribute*". `js/rules/RuleEngine.js` runs them. No code is specific to one card, so a new card needs code only if it brings a new kind of trigger, action or condition. The older text parser in `js/Item.js` now only handles community items and cards whose text someone edited on the site.
+
 ## 🔧 Tech Stack
 - Vite - Build tool and development server
 - AWS (S3 + CloudFront) - Hosting and CDN

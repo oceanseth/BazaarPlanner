@@ -1,0 +1,144 @@
+{
+  "name": "Depth Charge",
+  "cardId": "6550ba8c-8d90-41f8-82c8-a0af040458ce",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Weapon",
+    "Aquatic",
+    "Ammo",
+    "DamageReference"
+  ],
+  "text": [
+    "If you have exactly one Weapon, it has +(5 » 10) Max Ammo",
+    "...if it is also Aquatic, it has +(25 » 50) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5,
+          "Custom_1": 25
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10,
+          "Custom_1": 50
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "AmmoMax",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Aquatic"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "name": "Pogo Stick",
+  "cardId": "f206ba7b-5496-46fd-abe8-bca5cfebbf2d",
+  "tier": 1,
+  "tags": [
+    "Stelle",
+    "Medium",
+    "Vehicle",
+    "Toy",
+    "Flying",
+    "FlyingReference",
+    "Shield",
+    "Charge"
+  ],
+  "cooldown": "(4/3/2)",
+  "ammo": null,
+  "text": [
+    "This starts or stops Flying",
+    "When this starts Flying, Shield (75 » 125 » 175)",
+    "When this stops Flying, Charge adjacent items 1 second"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
+    "Shielded": "This has double Shield",
+    "Restorative": "When this starts Flying, Heal equal to this item's Shield",
+    "Toxic": "When this starts Flying, Poison equal to 10% of this item's Shield",
+    "Fiery": "When this starts Flying, Burn equal to 10% of this item's Shield",
+    "Shiny": "This has +1 Multicast",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Deadly": "Adjacent items have +40% Crit Chance",
+    "Obsidian": "When this starts Flying, deal Damage equal to this item's Shield",
+    "Mossy": "When this starts Flying, Regen equal to 10% of this item's Shield"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "ShieldApplyAmount": 75,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 3000,
+          "ShieldApplyAmount": 125
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 2000,
+          "ShieldApplyAmount": 175
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "FlyingToggle",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardStartedFlying",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerShieldApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardStoppedFlying",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_8",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 2,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 2,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "ShieldApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "ShieldApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "ShieldApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 40,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "ShieldApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 0
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardStartedFlying",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "ShieldApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

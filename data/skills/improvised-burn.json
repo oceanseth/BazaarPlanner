@@ -1,0 +1,73 @@
+{
+  "name": "Improvised Burn",
+  "cardId": "1e8293e9-c60f-464a-9d44-21e766978edc",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Dooley",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "BurnReference",
+    "CritReference"
+  ],
+  "text": [
+    "When you Crit, your items gain (2 » 4) Burn"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardCritted",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

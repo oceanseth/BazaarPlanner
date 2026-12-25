@@ -1,0 +1,64 @@
+{
+  "name": "Rolling Boil",
+  "cardId": "c50a4b17-233d-4da5-a8ff-4c4561b6057e",
+  "tier": 2,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Cooldown",
+    "HeatedReference"
+  ],
+  "text": [
+    "Your Heated items have their cooldowns reduced by (5 » 10)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "Heated",
+                  "ComparisonOperator": "NotEqual",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

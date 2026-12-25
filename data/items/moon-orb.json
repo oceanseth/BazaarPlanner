@@ -1,0 +1,538 @@
+{
+  "name": "Moon Orb",
+  "cardId": "d0b0c34c-f616-4a51-a0f4-fe63216cf8af",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Small",
+    "Relic",
+    "Slow",
+    "Haste"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When one of your enemy's items is Hasted, Slow it 1 second(s)",
+    "When one of your items is Slowed, Haste it 1 second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "This Slows for twice as long",
+    "Icy": "When your items are Slowed, Freeze an item 1 second(s)",
+    "Turbo": "This Hastes for twice as long",
+    "Shielded": "When enemy items are Hasted or your items are Slowed, Shield 10",
+    "Restorative": "When enemy items are Hasted or your items are Slowed, Heal 10",
+    "Toxic": "When enemy items are Hasted or your items are Slowed, Poison 1",
+    "Fiery": "When enemy items are Hasted or your items are Slowed, Burn 1",
+    "Shiny": "This Hastes and Slows for twice as long",
+    "Deadly": "Your items have +20% Crit Chance",
+    "Radiant": "The item to the left is affected by Freeze and Slow for half as long",
+    "Obsidian": "When enemy items are Hasted or your items are Slowed, deal 10 Damage",
+    "Mossy": "When enemy items are Hasted or your items are Slowed, Regen 1"
+  },
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000,
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardAttributeChanged",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          },
+          "AttributeChanged": "Haste",
+          "ChangeType": "Gain"
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "TriggerSource"
+          }
+        },
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardAttributeChanged",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          },
+          "AttributeChanged": "Slow",
+          "ChangeType": "Gain"
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "TriggerSource"
+          }
+        },
+        "Priority": "High"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SlowAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              },
+              "AttributeChanged": "Slow",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              },
+              "AttributeChanged": "Slow",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              },
+              "AttributeChanged": "Haste",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 10
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              },
+              "AttributeChanged": "Slow",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              },
+              "AttributeChanged": "Haste",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 10
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              },
+              "AttributeChanged": "Slow",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              },
+              "AttributeChanged": "Haste",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 1
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              },
+              "AttributeChanged": "Slow",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              },
+              "AttributeChanged": "Haste",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 1
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SlowAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 20,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              },
+              "AttributeChanged": "Slow",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              },
+              "AttributeChanged": "Haste",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 10
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              },
+              "AttributeChanged": "Slow",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardAttributeChanged",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              },
+              "AttributeChanged": "Haste",
+              "ChangeType": "Gain"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 1
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

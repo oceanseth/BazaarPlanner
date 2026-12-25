@@ -1,0 +1,69 @@
+{
+  "name": "Diamond Fangs",
+  "cardId": "20db8a31-f74d-40d2-a5a5-db28e3261bea",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "Your Small Diamond-tier items' Cooldowns are reduced by (25 » 50)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 25
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 50
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Diamond"
+                  ]
+                },
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

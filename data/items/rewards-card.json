@@ -1,0 +1,83 @@
+{
+  "name": "Rewards Card",
+  "cardId": "45defd20-6c4e-40a7-b2eb-4c4d2284eabd",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Small",
+    "Value"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you visit a Merchant, this and the item to the left permanently gain (1 » 2 » 3 » 4) value"
+  ],
+  "enchants": {
+    "Golden": "This has double value gain",
+    "Shiny": "This has double value gain"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Value"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Value"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "name": "Companion Core",
+  "cardId": "44366f1e-a46b-4b41-9bf7-a1dec75bb6d6",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Medium",
+    "Core",
+    "Tech",
+    "Friend",
+    "Haste"
+  ],
+  "cooldown": "(6/5/4)",
+  "ammo": null,
+  "text": [
+    "Haste adjacent items (2 » 3 » 4) second(s)",
+    "When you use another Friend, Charge this 1 second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "This Hastes for twice as long",
+    "Shielded": "Shield 80",
+    "Restorative": "Heal 80",
+    "Toxic": "Poison 8",
+    "Fiery": "Burn 8",
+    "Shiny": "This has +1 Multicast",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Deadly": "Your Friends gain 10% Crit Chance",
+    "Obsidian": "Your Friends gain 20 Damage",
+    "Mossy": "Regen 8"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 6000,
+          "Multicast": 1,
+          "HasteAmount": 2000,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 5000,
+          "HasteAmount": 3000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "HasteAmount": 4000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Friend"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 2,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 80
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 80
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 8
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 8
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Deadly": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 10,
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "And",
+                      "Conditions": [
+                        {
+                          "type": "Tag",
+                          "Tags": [
+                            "Friend"
+                          ],
+                          "Operator": "Any"
+                        },
+                        {
+                          "type": "CanCrit"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "Low"
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 20,
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Friend"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 8
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

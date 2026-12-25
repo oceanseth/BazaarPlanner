@@ -1,0 +1,75 @@
+{
+  "name": "Poison Flame",
+  "cardId": "f6249ec6-c65a-4322-8a37-b0a7fc2c5f2f",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Mak",
+    "Karnok",
+    "Skill",
+    "PoisonReference",
+    "BurnReference"
+  ],
+  "text": [
+    "When you Poison, your items gain (1 » 2 » 3) Burn for the fight"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

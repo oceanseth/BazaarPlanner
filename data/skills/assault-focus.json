@@ -1,0 +1,62 @@
+{
+  "name": "Assault Focus",
+  "cardId": "08adc2fd-986c-4e8f-914e-fda9703ace3d",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Slow"
+  ],
+  "text": [
+    "When any non-Weapon item is used, Slow it (1 » 2 » 3) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "SlowAmount": 1000,
+          "SlowTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "SlowAmount": 2000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "SlowAmount": 3000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "TriggerSource",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "None"
+            }
+          }
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "TriggerSource",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

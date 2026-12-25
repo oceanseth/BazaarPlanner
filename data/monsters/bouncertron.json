@@ -1,0 +1,38 @@
+{
+  "id": "a1c3df15-1058-44ff-bee9-0991cfba2068",
+  "name": "Bouncertron",
+  "day": 8,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Sharpened Steel",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Cybersecurity",
+      "tier": 2
+    },
+    {
+      "name": "Pulse Rifle",
+      "tier": 2
+    },
+    {
+      "name": "Katana",
+      "tier": 2
+    },
+    {
+      "name": "Laser Pistol",
+      "tier": 2
+    },
+    {
+      "name": "Lag-bolt",
+      "tier": 2
+    },
+    {
+      "name": "Gatling Gun",
+      "tier": 2
+    }
+  ]
+}

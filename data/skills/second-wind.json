@@ -1,0 +1,197 @@
+{
+  "name": "Second Wind",
+  "cardId": "4b491993-ccc9-4021-a347-5492a51f7b30",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Jules",
+    "Vanessa",
+    "Mak",
+    "Pygmalien",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Heal",
+    "HealthReference"
+  ],
+  "text": [
+    "The first time you use a Large item, Heal equal to (20 » 40 » 60)% of your Max Health"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "HealAmount": 0,
+          "Custom_0": 0,
+          "Custom_1": 20,
+          "Custom_2": 20,
+          "Custom_3": 0
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "2"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_1": 40,
+          "Custom_2": 40
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "2"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_1": 60,
+          "Custom_2": 60
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "2"
+        ]
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerHeal",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    },
+    "auras": {
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "HealthMax",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_3",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

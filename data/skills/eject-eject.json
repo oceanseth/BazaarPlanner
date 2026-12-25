@@ -1,0 +1,171 @@
+{
+  "name": "Eject, Eject!",
+  "cardId": "7edf2ff2-f644-4b68-984f-57cd51bfc0c2",
+  "tier": 3,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Vehicle",
+    "HealthReference",
+    "Heal"
+  ],
+  "text": [
+    "If you have a Vehicle, the first time you would be defeated each fight, Heal to half health and destroy one of your Vehicles"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0,
+          "HealAmount": 0,
+          "DisableTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerDied",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerReviveHeal",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Vehicle"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerDied",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Vehicle"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "Disable",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Vehicle"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "Highest"
+      }
+    },
+    "auras": {
+      "3": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "HealthMax",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

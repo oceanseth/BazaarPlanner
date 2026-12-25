@@ -1,0 +1,20 @@
+{
+  "name": "F Major",
+  "cardId": "1c884c49-8eed-4187-9e2e-e3cba64832f2",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "HasteReference"
+  ],
+  "text": [
+    "Haste items on F Notes have +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

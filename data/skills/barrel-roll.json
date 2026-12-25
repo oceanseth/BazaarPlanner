@@ -1,0 +1,54 @@
+{
+  "name": "Barrel Roll",
+  "cardId": "f67ea56d-22cf-4048-a321-d42688642875",
+  "tier": 3,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Flying",
+    "FlyingReference"
+  ],
+  "text": [
+    "When you use a Flying item, adjacent items start Flying"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "FlyingTargets": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 1
+            }
+          }
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Positional",
+            "Origin": "TriggerSource",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

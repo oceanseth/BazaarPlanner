@@ -1,0 +1,69 @@
+{
+  "name": "Initial Dose",
+  "cardId": "04168bfd-eac1-40ff-ad34-bc10cb92e636",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Mak",
+    "Karnok",
+    "Skill",
+    "PoisonReference"
+  ],
+  "text": [
+    "Your leftmost Poison item has +(2 » 4 » 6 » 8) Poison"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 8
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PoisonApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Poison"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

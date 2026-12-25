@@ -1,0 +1,34 @@
+{
+  "id": "93d7bb74-2d23-4ccc-a99f-9380afaf738a",
+  "name": "Dr. Vortex",
+  "day": 8,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Neophiliac",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Lightning Rod",
+      "tier": 2
+    },
+    {
+      "name": "Lightbulb",
+      "tier": 2
+    },
+    {
+      "name": "Tesla Coil",
+      "tier": 2
+    },
+    {
+      "name": "Cog",
+      "tier": 2
+    },
+    {
+      "name": "Weather Machine",
+      "tier": 2
+    }
+  ]
+}

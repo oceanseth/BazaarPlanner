@@ -1,0 +1,136 @@
+{
+  "name": "Fairy Haze",
+  "cardId": "938c9ce6-0f55-4d07-8cf6-1fe045e75122",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Regen",
+    "FreezeReference",
+    "SlowReference"
+  ],
+  "text": [
+    "You have +(25 » 50) Regen for each Frozen or Slowed item"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RegenApplyAmount": 0,
+          "Custom_0": 25
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 50
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "AllHands",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Freeze",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthRegen",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "AllHands",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Slow",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthRegen",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

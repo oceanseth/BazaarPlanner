@@ -1,0 +1,50 @@
+{
+  "id": "2b0437f4-6977-4f84-aeb6-6545cbf5632d",
+  "name": "Thug",
+  "day": 7,
+  "health": 2550,
+  "skills": [
+    {
+      "name": "Bonk",
+      "tier": 3
+    },
+    {
+      "name": "Long Strides",
+      "tier": 3
+    },
+    {
+      "name": "Brawler",
+      "tier": 3
+    },
+    {
+      "name": "Strength",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Bar of Gold",
+      "tier": 3
+    },
+    {
+      "name": "Double Whammy",
+      "tier": 2
+    },
+    {
+      "name": "Improvised Bludgeon",
+      "tier": 2
+    },
+    {
+      "name": "Pawn Shop",
+      "tier": 2,
+      "attributes": {
+        "SellPrice": 138
+      }
+    },
+    {
+      "name": "Brass Knuckles",
+      "tier": 2,
+      "enchant": "Toxic"
+    }
+  ]
+}

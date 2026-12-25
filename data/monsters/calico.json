@@ -1,0 +1,46 @@
+{
+  "id": "dbf8eefa-99bd-475b-ad4d-91a9734518cf",
+  "name": "Calico",
+  "day": 2,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Seafaring",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Crash Site Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Jerky",
+      "tier": 0
+    },
+    {
+      "name": "Cannonball",
+      "tier": 1
+    },
+    {
+      "name": "Pop Snappers",
+      "tier": 1
+    },
+    {
+      "name": "Claws",
+      "tier": 1
+    },
+    {
+      "name": "Calico",
+      "tier": 1
+    },
+    {
+      "name": "Chum",
+      "tier": 1
+    },
+    {
+      "name": "Bar of Gold",
+      "tier": 0
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "name": "Spray Can",
+  "cardId": "9324d058-b2e0-4552-9b5b-295b6e48161c",
+  "tier": 2,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "Tool"
+  ],
+  "cooldown": "(4/3)",
+  "ammo": null,
+  "text": [
+    "Enchant the item to the right",
+    "When you buy this, Enchant it"
+  ],
+  "enchants": {
+    "Heavy": "... with Heavy",
+    "Icy": "... with Icy",
+    "Turbo": "... with Turbo",
+    "Shielded": "... with Shielded",
+    "Restorative": "... with Restorative",
+    "Toxic": "... with Toxic",
+    "Mossy": "... with Mossy",
+    "Fiery": "... with Fiery",
+    "Shiny": "... with Shiny",
+    "Deadly": "... with Deadly",
+    "Radiant": "... with Radiant",
+    "Obsidian": "... with Obsidian"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 3000
+        }
+      }
+    },
+    "abilities": {
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "EnchantRandom",
+          "Enchantments": [
+            {
+              "Enchantment": "Golden",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Heavy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Icy",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Turbo",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shielded",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Restorative",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Toxic",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Mossy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Fiery",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shiny",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Deadly",
+              "Weight": 20
+            },
+            {
+              "Enchantment": "Radiant",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Obsidian",
+              "Weight": 10
+            }
+          ],
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "High"
+      }
+    },
+    "enchants": {
+      "Heavy": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Heavy",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Icy": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Icy",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Turbo": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Turbo",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Shielded": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Shielded",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Restorative": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Restorative",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Toxic": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Toxic",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Mossy": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Mossy",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Fiery": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Fiery",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Shiny": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Shiny",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Deadly": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Deadly",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Radiant": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Radiant",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Obsidian",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard"
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      }
+    }
+  }
+}

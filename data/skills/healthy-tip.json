@@ -1,0 +1,112 @@
+{
+  "name": "Healthy Tip",
+  "cardId": "c6a57594-4358-44de-b888-64216df4aa05",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Health",
+    "EconomyReference"
+  ],
+  "text": [
+    "When you gain Gold, permanently gain Max Health equal to (1 » 2 » 3) times the amount of Gold gained"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_2": 1,
+          "Custom_3": 0
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_2": 2
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3,
+          "Custom_2": 3
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Gold",
+          "ChangeType": "Gain"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "HealthMax",
+          "Value": {
+            "type": "AttributeChange",
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "auras": {
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_3",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

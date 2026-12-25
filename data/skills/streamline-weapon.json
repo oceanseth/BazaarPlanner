@@ -1,0 +1,101 @@
+{
+  "name": "Streamline Weapon",
+  "cardId": "3d9279b1-dbf8-4193-8989-8d2b022533af",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Karnok",
+    "Jules",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "HasteReference"
+  ],
+  "text": [
+    "When you Haste a Weapon, it gains (5 » 10 » 15) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "TriggerTarget",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,636 @@
+{
+  "name": "Runed Bracelet",
+  "cardId": "576c25ce-4202-4416-9ae9-21052502db93",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Small",
+    "Apparel",
+    "Relic",
+    "DamageReference",
+    "RageReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "The item to the left has +(20 » 40 » 60 » 80) Damage",
+    "While you are Enraged, this has double Damage bonus"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use the Weapon to the left, Slow an item 1 second(s)",
+    "Icy": "When you use the Weapon to the left, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use the Weapon to the left, Haste it 1 second(s)",
+    "Shielded": "When you use the Weapon to the left, Shield equal to that item's damage",
+    "Restorative": "When you use the Weapon to the left, Heal equal to that item's damage",
+    "Toxic": "When you use the Weapon to the left, Poison equal to 10% of that item's damage",
+    "Fiery": "When you use the Weapon to the left, Burn equal to 10% of that item's damage",
+    "Shiny": "This has double bonus Damage",
+    "Deadly": "The Weapon to the left has +30% Crit Chance",
+    "Radiant": "The Weapon to the left is affected by Freeze and Slow for half as long",
+    "Obsidian": "This has double Damage bonus",
+    "Mossy": "When you use the Weapon to the left, Regen equal to 10% of that item's damage"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 60
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 80
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      },
+      "1": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Multiply",
+          "Value": 2,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Enraged",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "TriggerSource"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "ReferenceValue": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard",
+                  "Conditions": {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  }
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "ReferenceValue": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard",
+                  "Conditions": {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  }
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "ReferenceValue": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard",
+                  "Conditions": {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  }
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "ReferenceValue": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard",
+                  "Conditions": {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  }
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference",
+          "Cooldown"
+        ]
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 30,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "ReferenceValue": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard",
+                  "Conditions": {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  }
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

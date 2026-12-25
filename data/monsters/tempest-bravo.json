@@ -1,0 +1,40 @@
+{
+  "id": "04b60df4-91d9-4065-94e0-f9f462a3b104",
+  "name": "Tempest Bravo",
+  "day": 3,
+  "health": 300,
+  "skills": [
+    {
+      "name": "Flamedancer",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 1
+    },
+    {
+      "name": "Bar of Gold",
+      "tier": 0
+    },
+    {
+      "name": "Cutlass",
+      "tier": 0,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Cutlass",
+      "tier": 0,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Bar of Gold",
+      "tier": 0
+    },
+    {
+      "name": "Sharpening Stone",
+      "tier": 1
+    }
+  ]
+}

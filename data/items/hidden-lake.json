@@ -1,0 +1,1532 @@
+{
+  "name": "Hidden Lake",
+  "cardId": "84edf515-c3bc-43f4-becb-b53b59e4abcc",
+  "tier": 1,
+  "tags": [
+    "Karnok",
+    "Large",
+    "Property",
+    "Aquatic",
+    "Health",
+    "Cooldown",
+    "HealthReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "You have +(20 » 30 » 40)% Max Health",
+    "While you are below 50% Max Health, adjacent items have their Cooldown reduced by half"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "The first time you fall below half Health, Slow 4 items 4 second(s)",
+    "Icy": "The first time you fall below half Health, Freeze 2 enemy items 4 second(s)",
+    "Turbo": "The first time you fall below half Health, Haste 4 items 4 second(s)",
+    "Shielded": "The first time you fall below half Health, Shield equal to 20% of your Max Health",
+    "Restorative": "The first time you fall below half Health, Heal equal to 20% of your Max Health",
+    "Toxic": "The first time you fall below half Health, Poison equal to 5% of your Max Health",
+    "Fiery": "The first time you fall below half Health, Burn equal to 5% of your Max Health",
+    "Shiny": "Adjacent items have +1 Multicast",
+    "Deadly": "Adjacent items have +50% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "The first time you fall below half Health, deal Damage equal to 20% of your Max Health",
+    "Mossy": "The first time you fall below half Health, Regen equal to 5% of your Max Health"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20,
+          "Custom_1": 20,
+          "Custom_2": 0,
+          "Custom_3": 50
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30,
+          "Custom_1": 30
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40,
+          "Custom_1": 40
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.01,
+              "ShouldRound": false
+            }
+          },
+          "AttributeType": "HealthMax",
+          "Operation": "AdditiveMultiply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_3",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "attributes": {
+          "SlowAmount": 4000,
+          "SlowTargets": 4,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "attributes": {
+          "FreezeAmount": 4000,
+          "FreezeTargets": 2,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "attributes": {
+          "HasteAmount": 4000,
+          "HasteTargets": 4,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e3": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e3": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e3": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.05,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e3": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.05,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "CanCrit"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e3": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 0,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_4",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "e2": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Health",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_4",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "Player",
+                "Subject": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self",
+                  "Conditions": {
+                    "type": "PlayerConditionalAttribute",
+                    "Attribute": "Health",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "PlayerAttribute",
+                      "AttributeType": "HealthMax",
+                      "Target": {
+                        "type": "PlayerRelative",
+                        "TargetMode": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 0.5,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e3": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.05,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0,
+          "Custom_4": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

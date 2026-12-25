@@ -1,0 +1,64 @@
+{
+  "name": "Dual Wield",
+  "cardId": "4a443bdd-f949-4fb5-9ccd-a710f74d2311",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "Crit"
+  ],
+  "text": [
+    "If you have exactly 2 Weapons, your items have +50% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 50
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 2
+          }
+        ]
+      }
+    }
+  }
+}

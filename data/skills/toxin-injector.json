@@ -1,0 +1,113 @@
+{
+  "name": "Toxin Injector",
+  "cardId": "42c33f6c-a233-4ad1-8f04-b1cadac3a15f",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Skill",
+    "PoisonReference",
+    "Haste"
+  ],
+  "text": [
+    "The first time you use an item, Haste (1 » 2 » 3) Poison item(s) 2 second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 2000,
+          "Custom_0": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "HasteTargets": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "HasteTargets": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Poison"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

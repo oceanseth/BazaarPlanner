@@ -1,0 +1,70 @@
+{
+  "name": "Herbal Supplements",
+  "cardId": "cac848c8-dc77-4277-ba9f-df282b9f36ef",
+  "tier": 0,
+  "tags": [
+    "Mak",
+    "Jules",
+    "Skill",
+    "RegenReference"
+  ],
+  "text": [
+    "Your items have +(1 » 2 » 3 » 4) Regen"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RegenApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Regen"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

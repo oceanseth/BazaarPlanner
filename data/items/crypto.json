@@ -1,0 +1,124 @@
+{
+  "name": "Crypto",
+  "cardId": "2434460c-af35-4dde-a69f-1f8781c807d2",
+  "tier": 0,
+  "tags": [
+    "Dooley",
+    "Small",
+    "Tech",
+    "Value"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each hour, set this item's value to a number between 0 and (5 » 10 » 20 » 40)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Shiny": "This has double value"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0,
+          "Custom_0": 5,
+          "Custom_1": 0
+        },
+        "abilities": [
+          "1"
+        ],
+        "auras": []
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        },
+        "abilities": [
+          "2"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20
+        },
+        "abilities": [
+          "3"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        },
+        "abilities": [
+          "4"
+        ],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "254b6aca-26a9-4014-86c3-0da827519c73",
+  "name": "Roaming Isle",
+  "day": 9,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Shored Up",
+      "tier": 3
+    },
+    {
+      "name": "First Responder",
+      "tier": 0
+    },
+    {
+      "name": "Follow-Up Care",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Tropical Island",
+      "tier": 2
+    },
+    {
+      "name": "Sea Shell",
+      "tier": 2
+    },
+    {
+      "name": "Pet Rock",
+      "tier": 2,
+      "enchant": "Mossy"
+    },
+    {
+      "name": "Catfish",
+      "tier": 2
+    },
+    {
+      "name": "Jellyfish",
+      "tier": 2
+    },
+    {
+      "name": "Seaweed",
+      "tier": 1
+    },
+    {
+      "name": "Seaweed",
+      "tier": 1
+    },
+    {
+      "name": "Clamera",
+      "tier": 1
+    }
+  ]
+}

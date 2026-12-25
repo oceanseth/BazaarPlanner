@@ -1,0 +1,66 @@
+{
+  "name": "Honed Strike",
+  "cardId": "41b9dac8-8020-4a0b-bd4e-c069b4cb1caf",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Dooley",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "When you use an item, it gains (5 » 10)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "TriggerSource",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Tiny Dancer",
+  "cardId": "36410add-d0de-4618-a099-ceb32a87c589",
+  "tier": 2,
+  "tags": [
+    "Dooley",
+    "Vanessa",
+    "Jules",
+    "TheDragons",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "If you have at least 7 items, your items' Cooldowns are reduced by (5 » 10)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand"
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 7
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_3",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

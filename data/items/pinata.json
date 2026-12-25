@@ -1,0 +1,70 @@
+{
+  "name": "Pinata",
+  "cardId": "08d9f6b5-c5ab-4e5b-8c1e-9a5edebb8618",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "Toy",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, get a Chocolate Bar, a Gumball and a Small Toy from any Hero"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "quests": {
+    "Visit Tatiana (1)": "...and get another Small Toy from any Hero",
+    "Raid a Candy Stash (1)": "...and get 3 more Chocolate Bars",
+    "Visit a Gumball Machine (1)": "...and get 3 more Gumballs"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0
+        }
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "quests": [
+      {},
+      {},
+      {}
+    ],
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Deadly": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

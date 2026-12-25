@@ -1,0 +1,40 @@
+{
+  "id": "0b3c79ba-ff7f-40e6-b10d-98ab71716304",
+  "name": "Oasis Guardian",
+  "day": 9,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Waters of Infinity",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Ouroboros Statue",
+      "tier": 2
+    },
+    {
+      "name": "Venomander",
+      "tier": 2
+    },
+    {
+      "name": "Crimson Orchid",
+      "tier": 3,
+      "enchant": "Mossy"
+    },
+    {
+      "name": "Starfish",
+      "tier": 2,
+      "enchant": "Heavy"
+    },
+    {
+      "name": "Magnus' Femur",
+      "tier": 2
+    },
+    {
+      "name": "Nightshade",
+      "tier": 2
+    }
+  ]
+}

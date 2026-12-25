@@ -1,0 +1,117 @@
+{
+  "name": "Signet Ring",
+  "cardId": "c9beb35d-e6c6-4e3a-ad2c-1d64db11be07",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Small",
+    "Apparel",
+    "Relic",
+    "Income",
+    "Health"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each hour, permanently gain (5 » 10 » 15 » 20) Max Health",
+    "You have +(1 » 2 » 3 » 4) Income"
+  ],
+  "enchants": {
+    "Golden": "This has double income bonus",
+    "Shiny": "This has double Max Health gain"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5,
+          "Custom_1": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10,
+          "Custom_1": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15,
+          "Custom_1": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20,
+          "Custom_1": 4
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Income",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Income"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    }
+  }
+}

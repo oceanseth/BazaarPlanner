@@ -1,0 +1,705 @@
+{
+  "name": "Experimental Garage",
+  "cardId": "d7cf3ee9-c62f-4832-a1cf-463a65043631",
+  "tier": 2,
+  "tags": [
+    "Stelle",
+    "Large",
+    "Property",
+    "Tech",
+    "Cooldown"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each fight, enchant all enemy items and your non-Enchanted items",
+    "Your items have their cooldowns reduced by (10 » 20)%"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use an Enchanted item, Slow an item 1 second(s)",
+    "Icy": "When you use an Enchanted item, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use an Enchanted item, Haste an item 1 second(s)",
+    "Shielded": "When you use an Enchanted item, Shield 50",
+    "Restorative": "When you use an Enchanted item, Heal 50",
+    "Toxic": "When you use an Enchanted item, Poison 5",
+    "Fiery": "When you use an Enchanted item, Burn 5",
+    "Shiny": "Your items have +1 Multicast",
+    "Deadly": "Your Enchanted items have +50% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "When you use an Enchanted item, deal 50 Damage",
+    "Mossy": "When you use an Enchanted item, Regen 5"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "EnchantTargets": 20,
+          "Custom_0": 10,
+          "Custom_1": 10
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "1"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20,
+          "Custom_1": 20
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": [
+          "1"
+        ]
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "EnchantRandom",
+          "Enchantments": [
+            {
+              "Enchantment": "Heavy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Icy",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Turbo",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shielded",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Restorative",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Toxic",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Mossy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Fiery",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shiny",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Deadly",
+              "Weight": 20
+            },
+            {
+              "Enchantment": "Radiant",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Obsidian",
+              "Weight": 10
+            }
+          ],
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Priority": "Immediate"
+      },
+      "1": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "EnchantRandom",
+          "Enchantments": [
+            {
+              "Enchantment": "Heavy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Icy",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Turbo",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shielded",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Restorative",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Toxic",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Mossy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Fiery",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shiny",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Deadly",
+              "Weight": 20
+            },
+            {
+              "Enchantment": "Radiant",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Obsidian",
+              "Weight": 10
+            }
+          ],
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HasEnchantment"
+            }
+          }
+        },
+        "Priority": "Immediate"
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 50
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 50
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 5
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 5
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HasEnchantment",
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 50
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 5
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

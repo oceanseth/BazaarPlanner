@@ -1,0 +1,95 @@
+{
+  "name": "Blizzard",
+  "cardId": "b2e947ce-a8d9-46e0-8249-22a6a97fbffc",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Freeze"
+  ],
+  "text": [
+    "The first time you use an item, Freeze all non-Weapon items (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "FreezeAmount": 1000,
+          "FreezeTargets": 20,
+          "Custom_0": 0
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FreezeAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllHands",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "None"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

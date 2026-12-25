@@ -1,0 +1,42 @@
+{
+  "id": "7294ff99-ca2b-409e-838f-0efdb10dded0",
+  "name": "Zookeeper",
+  "day": 6,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Toxic Friendship",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Pelt",
+      "tier": 2
+    },
+    {
+      "name": "Dragon Whelp",
+      "tier": 1
+    },
+    {
+      "name": "Crook",
+      "tier": 1
+    },
+    {
+      "name": "Leeches",
+      "tier": 1
+    },
+    {
+      "name": "Salamander Pup",
+      "tier": 1
+    },
+    {
+      "name": "Trained Spider",
+      "tier": 1
+    },
+    {
+      "name": "Pelt",
+      "tier": 2
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "name": "Mech-Moles",
+  "cardId": "a99be8d9-006d-4c3d-8f79-cf3a8ea65bbd",
+  "tier": 0,
+  "tags": [
+    "Dooley",
+    "Medium",
+    "Friend",
+    "Weapon",
+    "Damage",
+    "Shield",
+    "HasteReference",
+    "DamageReference",
+    "ShieldReference"
+  ],
+  "cooldown": 5,
+  "ammo": null,
+  "text": [
+    "Deal 8 Damage",
+    "Shield 8",
+    "When you Haste this, your items gain (4 » 8 » 12 » 16) Damage and (4 » 8 » 12 » 16) Shield"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
+    "Shielded": "This has double Shield",
+    "Restorative": "When you Haste this, your items gain 5 Heal",
+    "Toxic": "When you Haste this, your items gain 1 Poison",
+    "Fiery": "When you Haste this, your items gain 1 Burn",
+    "Shiny": "This has double damage and shield bonus",
+    "Deadly": "This has +50% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "This has double Damage",
+    "Mossy": "When you Haste this, your items gain 1 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "DamageAmount": 8,
+          "ShieldApplyAmount": 8,
+          "Custom_0": 4,
+          "Custom_1": 4
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 8,
+          "Custom_1": 8
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 12,
+          "Custom_1": 12
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 16,
+          "Custom_1": 16
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerShieldApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Priority": "Low"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 2,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 2,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedHaste",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 5,
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Heal"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedHaste",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Poison"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedHaste",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Burn"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedHaste",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Regen"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

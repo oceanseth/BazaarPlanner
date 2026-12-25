@@ -1,0 +1,46 @@
+{
+  "id": "58477f3f-70f1-4000-9ad0-9e0f44b42349",
+  "name": "Volkas Enforcer",
+  "day": 10,
+  "health": 3200,
+  "skills": [
+    {
+      "name": "Cryomastery",
+      "tier": 2
+    },
+    {
+      "name": "Reaching the Summit",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Cryosphere",
+      "tier": 2
+    },
+    {
+      "name": "Cryosleeve",
+      "tier": 1
+    },
+    {
+      "name": "Stopwatch",
+      "tier": 2
+    },
+    {
+      "name": "Icebreaker",
+      "tier": 1
+    },
+    {
+      "name": "Ice Pick",
+      "tier": 2
+    },
+    {
+      "name": "Frost Potion",
+      "tier": 1
+    },
+    {
+      "name": "Icicle",
+      "tier": 3
+    }
+  ]
+}

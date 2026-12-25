@@ -1,0 +1,67 @@
+{
+  "name": "G Note",
+  "cardId": "16c2083c-27a5-44eb-968b-e81a18dfbefb",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "TempoReference",
+    "SpawnMusicNote"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, get a G Note if able",
+    "Then get an Enchanted small Tempo item from any Hero"
+  ],
+  "enchants": {
+    "Golden": "... with Golden",
+    "Heavy": "... with Heavy",
+    "Icy": "... with Icy",
+    "Turbo": "... with Turbo",
+    "Shielded": "... with Shielded",
+    "Restorative": "... with Restorative",
+    "Toxic": "... with Toxic",
+    "Mossy": "... with Mossy",
+    "Fiery": "... with Fiery",
+    "Shiny": "... with Shiny",
+    "Deadly": "... with Deadly",
+    "Radiant": "... with Radiant",
+    "Obsidian": "... with Obsidian"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1,
+          "SellPrice": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Mossy": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {}
+    }
+  }
+}

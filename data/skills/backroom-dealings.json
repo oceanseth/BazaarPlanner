@@ -1,0 +1,41 @@
+{
+  "name": "Backroom Dealings",
+  "cardId": "0045d15e-ac74-436f-a200-eeedab7baf90",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Mak",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Merchant",
+    "Health"
+  ],
+  "text": [
+    "When you visit a Merchant, gain (10 » 20 » 30 » 40) Max Health"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    }
+  }
+}

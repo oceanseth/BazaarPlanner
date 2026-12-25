@@ -1,0 +1,68 @@
+{
+  "name": "Above the Clouds",
+  "cardId": "cf20ff77-7f51-42ca-8451-a3a1befe3d66",
+  "tier": 2,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Crit",
+    "FlyingReference"
+  ],
+  "text": [
+    "Your items have +(5 » 10)% Crit Chance for each Flying item you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Flying",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Island Living",
+  "cardId": "b0c2076a-c9f0-4d16-805a-21a23453f7f7",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Relic",
+    "Slow",
+    "SlowReference",
+    "Charge"
+  ],
+  "text": [
+    "When you use your rightmost Relic, Slow an item 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "SlowAmount": 1000,
+          "SlowTargets": 1
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": []
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Relic"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

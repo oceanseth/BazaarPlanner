@@ -1,0 +1,399 @@
+{
+  "name": "Alembic",
+  "cardId": "b6b210e5-0e56-4c82-9165-7f526dd5c9ea",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Medium",
+    "Tool",
+    "PotionReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each day, get a Catalyst and transform the Small item to the left into a Potion",
+    "When you buy this, get a Small Reagent"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "If the item is not Enchanted, Enchant it with Heavy if able",
+    "Icy": "If the item is not Enchanted, Enchant it with Icy if able",
+    "Turbo": "If the item is not Enchanted, Enchant it with Turbo if able",
+    "Shielded": "If the item is not Enchanted, Enchant it with Shielded if able",
+    "Restorative": "If the item is not Enchanted, Enchant it with Restorative if able",
+    "Toxic": "If the item is not Enchanted, Enchant it with Toxic if able",
+    "Fiery": "If the item is not Enchanted, Enchant it with Fiery if able",
+    "Shiny": "If the item is not Enchanted, Enchant it with Shiny if able",
+    "Deadly": "If the item is not Enchanted, Enchant it with Deadly if able",
+    "Radiant": "If the item is not Enchanted, Enchant it with Radiant if able",
+    "Obsidian": "If the item is not Enchanted, Enchant it with Obsidian if able",
+    "Mossy": "If the item is not Enchanted, Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Heavy",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Icy",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Turbo",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Shielded",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Restorative",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Toxic",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Fiery",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Shiny": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Shiny",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Deadly",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Radiant",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Obsidian",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardTransformed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard"
+              }
+            },
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "Enchant",
+              "Enchantment": "Mossy",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "name": "Karnok's Rage",
+  "cardId": "1ac7830c-8506-4e7f-a1b6-8ba302f6a8fe",
+  "tier": 3,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Rage"
+  ],
+  "text": [
+    "When you use a Small item, gain 4 Rage",
+    "When you use a Medium item, gain 8 Rage",
+    "When you use a Large item, gain 12 Rage"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "RageApplyAmount": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Medium"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "ReferenceValue": {
+            "type": "CardAttribute",
+            "AttributeType": "RageApplyAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 2,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "2": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "ReferenceValue": {
+            "type": "CardAttribute",
+            "AttributeType": "RageApplyAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 3,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

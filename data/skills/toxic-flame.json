@@ -1,0 +1,90 @@
+{
+  "name": "Toxic Flame",
+  "cardId": "cbd2810c-4713-4503-a97d-30e73ccaebb7",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Dooley",
+    "Karnok",
+    "Skill",
+    "PoisonReference",
+    "BurnReference"
+  ],
+  "text": [
+    "When you Burn, your items gain (1 » 2 » 3) Poison"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 1
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 2
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3,
+          "Custom_1": 3
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": []
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "PoisonApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Poison"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

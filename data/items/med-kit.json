@@ -1,0 +1,141 @@
+{
+  "name": "Med Kit",
+  "cardId": "da766a09-0352-4966-829f-20bda8da48d7",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Loot",
+    "HealReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, your leftmost Heal item permanently gains (5 » 10 » 20 » 40) Heal"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you sell this, your leftmost Slow item gains 1 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.2 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 1 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 20 Shield",
+    "Restorative": "This has double Heal gain",
+    "Toxic": "When you sell this, your leftmost Poison item gains 2 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 2 Burn",
+    "Shiny": "This has double Heal gain",
+    "Deadly": "When you sell this, your leftmost item gains 10% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 20 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 2 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {},
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {}
+    }
+  }
+}

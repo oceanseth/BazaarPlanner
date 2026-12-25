@@ -1,0 +1,926 @@
+{
+  "name": "Submersible",
+  "cardId": "47057461-8cb1-46d2-982c-a7ca6df131c7",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Medium",
+    "Aquatic",
+    "Tool",
+    "Vehicle",
+    "Tech",
+    "DamageReference",
+    "ShieldReference"
+  ],
+  "cooldown": 5,
+  "ammo": null,
+  "text": [
+    "Your leftmost and rightmost Aquatic Weapons gains (10 » 20 » 30) Damage",
+    "Your leftmost and rightmost Aquatic Shield items gains (10 » 20 » 30) Shield",
+    "If you have another Vehicle or Large item, this item's Cooldown is reduced by 2 seconds"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Slow 2 items 1 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste 2 items 1 second(s)",
+    "Shielded": "This has double Shield bonus",
+    "Restorative": "Your leftmost and rightmost Aquatic Heal items gain (10 » 20 » 30) Heal",
+    "Toxic": "Your leftmost and rightmost Aquatic Poison items gain (2 » 4 » 6) Poison",
+    "Fiery": "Your leftmost and rightmost Aquatic Burn items gain (2 » 4 » 6) Burn",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "Your Aquatic items have +35% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "This has double Damage bonus",
+    "Mossy": "Your leftmost and rightmost Aquatic Regen items gain (2 » 4 » 6) Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "Custom_1": 2000,
+          "Custom_2": 10,
+          "Custom_3": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_2": 20,
+          "Custom_3": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_2": 30,
+          "Custom_3": 30
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Aquatic",
+                "Weapon"
+              ],
+              "Operator": "All"
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_2",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Aquatic",
+                "Weapon"
+              ],
+              "Operator": "All"
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_3",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Aquatic"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_3",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Aquatic"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    },
+    "auras": {
+      "2": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "DamageAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "3": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "ExcludeSelf": true,
+              "Conditions": {
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Vehicle"
+                    ],
+                    "Operator": "Any"
+                  },
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Large"
+                    ]
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 2,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 2,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_3",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_3",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "RightMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Heal"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_3",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "LeftMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Heal"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_2",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "RightMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Poison"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_2",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "LeftMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Poison"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_2",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "RightMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Burn"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_2",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "LeftMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Burn"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 35,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_2",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_3",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "RightMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Regen"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_3",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "XMost",
+                "TargetSection": "SelfHand",
+                "TargetMode": "LeftMostCard",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Regen"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

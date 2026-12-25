@@ -1,0 +1,46 @@
+{
+  "name": "Firestarter",
+  "cardId": "ffceb0c7-7913-4339-8013-f1bcc67cca9c",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Burn"
+  ],
+  "text": [
+    "At the start of each fight, Burn (15 » 25 » 35)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "BurnApplyAmount": 15
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "BurnApplyAmount": 25
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "BurnApplyAmount": 35
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerBurnApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    }
+  }
+}

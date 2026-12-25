@@ -1,0 +1,81 @@
+{
+  "name": "Ancient Weapons",
+  "cardId": "9a913c7c-f3f4-4d53-9d14-853822c2f71e",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Skill",
+    "Relic",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Relic, your items gain (3 » 6 » 9) Damage for the fight"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Relic"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

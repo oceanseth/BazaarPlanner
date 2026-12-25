@@ -1,0 +1,91 @@
+{
+  "name": "Sharp Corners",
+  "cardId": "f0955884-1ea7-4cac-ad73-c30798d3642c",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Dooley",
+    "Stelle",
+    "Jules",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "ShieldReference",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Shield item, your items gain (3 » 6 » 9) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

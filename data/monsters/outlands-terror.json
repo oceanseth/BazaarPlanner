@@ -1,0 +1,39 @@
+{
+  "id": "6727fa2f-f378-49c7-a839-86bac0fec9a6",
+  "name": "Outlands Terror",
+  "day": 10,
+  "health": 3600,
+  "skills": [
+    {
+      "name": "Beast Unleashed",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Eagle Sigil",
+      "tier": 2
+    },
+    {
+      "name": "Claws",
+      "tier": 1
+    },
+    {
+      "name": "Wolf Mask",
+      "tier": 2
+    },
+    {
+      "name": "Outlands Terror",
+      "tier": 2
+    },
+    {
+      "name": "Assault Sigil",
+      "tier": 2
+    },
+    {
+      "name": "Fang",
+      "tier": 2,
+      "enchant": "Shiny"
+    }
+  ]
+}

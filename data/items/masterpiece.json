@@ -1,0 +1,87 @@
+{
+  "name": "Masterpiece",
+  "cardId": "1e46dbf7-2fe0-4ec1-a657-c3c623eeca6e",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "Relic",
+    "Value",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each hour, this permanently gains (2 » 3 » 4) value"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Shiny": "This has double value gain"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

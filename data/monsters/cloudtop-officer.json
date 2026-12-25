@@ -1,0 +1,38 @@
+{
+  "id": "78c335a6-42bc-45e2-a8e7-e9a1dce7502d",
+  "name": "Cloudtop Officer",
+  "day": 8,
+  "health": 1700,
+  "skills": [
+    {
+      "name": "Bombing Run",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Air-Pressure Rifle",
+      "tier": 2
+    },
+    {
+      "name": "Altimeter",
+      "tier": 1
+    },
+    {
+      "name": "Battle Balloon",
+      "tier": 1
+    },
+    {
+      "name": "Propeller",
+      "tier": 1
+    },
+    {
+      "name": "Tethers",
+      "tier": 2
+    },
+    {
+      "name": "Flycycle",
+      "tier": 1
+    }
+  ]
+}

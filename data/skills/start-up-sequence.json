@@ -1,0 +1,55 @@
+{
+  "name": "Start-Up Sequence",
+  "cardId": "7f097b31-c29e-4082-a835-6d6457c2d536",
+  "tier": 3,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Vehicle",
+    "Flying"
+  ],
+  "text": [
+    "At the start of each fight, a Vehicle starts Flying"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "FlyingTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Vehicle"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

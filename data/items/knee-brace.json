@@ -1,0 +1,78 @@
+{
+  "name": "Knee Brace",
+  "cardId": "d5e2cff2-31b5-48eb-86ff-9543ea0c6d40",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Apparel",
+    "Health"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the end of each Hero fight with this, permanently gain (100 » 200 » 400 » 800) Max Health"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Shiny": "This has double Max Health bonus"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 100
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 200
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 400
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 800
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

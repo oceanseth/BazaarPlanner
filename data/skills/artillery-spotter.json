@@ -1,0 +1,78 @@
+{
+  "name": "Artillery Spotter",
+  "cardId": "f422485c-b23a-4c3f-9ad4-9d22718dc204",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "If you have 5 or fewer items, your items have +(10 » 20 » 30 » 40)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand"
+            },
+            "Comparison": "LessThanOrEqual",
+            "Amount": 5
+          }
+        ]
+      }
+    }
+  }
+}

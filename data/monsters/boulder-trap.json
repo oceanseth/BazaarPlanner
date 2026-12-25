@@ -1,0 +1,30 @@
+{
+  "id": "374416cd-89ed-451d-a131-e3839400432e",
+  "name": "Boulder Trap",
+  "day": 10,
+  "health": 2750,
+  "skills": [],
+  "items": [
+    {
+      "name": "The Boulder",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Tripwire",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Lockbox",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "The Boulder",
+      "tier": 2,
+      "enchant": "Toxic"
+    }
+  ],
+  "dayEstimated": true
+}

@@ -1,0 +1,48 @@
+{
+  "id": "e82f2b78-f445-4782-b35b-7d6d4058f3be",
+  "name": "Wolverine",
+  "day": 8,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Ferocious Bite",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Pelt",
+      "tier": 3
+    },
+    {
+      "name": "Eagle Sigil",
+      "tier": 2
+    },
+    {
+      "name": "Wolverine",
+      "tier": 2
+    },
+    {
+      "name": "Beast Call",
+      "tier": 2
+    },
+    {
+      "name": "Wolf",
+      "tier": 1
+    },
+    {
+      "name": "Fang",
+      "tier": 2,
+      "enchant": "Turbo"
+    },
+    {
+      "name": "Warpaint",
+      "tier": 2
+    },
+    {
+      "name": "Claws",
+      "tier": 2,
+      "enchant": "Turbo"
+    }
+  ]
+}

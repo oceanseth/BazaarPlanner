@@ -1,0 +1,38 @@
+{
+  "id": "e54908bc-bf2d-4aac-93c3-393be464558a",
+  "name": "Fairy Circle",
+  "day": 10,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Fairy Haze",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Fairy Statue",
+      "tier": 3
+    },
+    {
+      "name": "Fairy Circle",
+      "tier": 2
+    },
+    {
+      "name": "Fairies",
+      "tier": 2
+    },
+    {
+      "name": "Snow Wisp",
+      "tier": 2
+    },
+    {
+      "name": "Incense",
+      "tier": 2
+    },
+    {
+      "name": "Aurora Vista",
+      "tier": 2
+    }
+  ]
+}

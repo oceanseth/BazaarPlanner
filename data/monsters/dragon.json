@@ -1,0 +1,38 @@
+{
+  "id": "d0202706-46dc-4c65-bf87-5e4ab63632ec",
+  "name": "Dragon",
+  "day": 8,
+  "health": 3675,
+  "skills": [
+    {
+      "name": "Draconic Rage",
+      "tier": 3
+    },
+    {
+      "name": "Regenerative",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Dragon Wing",
+      "tier": 2
+    },
+    {
+      "name": "Fire Claw",
+      "tier": 3
+    },
+    {
+      "name": "Dragon Heart",
+      "tier": 4
+    },
+    {
+      "name": "Fire Claw",
+      "tier": 3
+    },
+    {
+      "name": "Dragon Wing",
+      "tier": 2
+    }
+  ]
+}

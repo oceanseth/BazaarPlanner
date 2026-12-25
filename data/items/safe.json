@@ -1,0 +1,74 @@
+{
+  "name": "Safe",
+  "cardId": "15a2cf7d-4e08-4358-8bd1-730919719023",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, get 3 Spare Change"
+  ],
+  "enchants": {
+    "Golden": "You have +3 Income",
+    "Shiny": "When you sell this, get an additional 3 Spare Change"
+  },
+  "quests": {
+    "Defeat 3 Monsters": "...and get 3 Loot items",
+    "Find a Cache of Riches (1)": "...and get a Bag of Jewels",
+    "Look for Spare Change (1)": "...and get 3 more Spare Change"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0
+        }
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "quests": [
+      {},
+      {},
+      {}
+    ],
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "PlayerModifyAttribute",
+              "Value": 3,
+              "AttributeType": "Income",
+              "Operation": "Add",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Income"
+        ]
+      },
+      "Shiny": {
+        "tags": [
+          "EconomyReference"
+        ]
+      }
+    }
+  }
+}

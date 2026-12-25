@@ -1,0 +1,133 @@
+{
+  "name": "3D Printer",
+  "cardId": "723880db-8a97-4833-a9a1-80c75cde4c17",
+  "tier": 3,
+  "tags": [
+    "Dooley",
+    "Large",
+    "Tool",
+    "Tech"
+  ],
+  "cooldown": 4,
+  "ammo": null,
+  "text": [
+    "Transform into 3 copies of the Small item to the left"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant it with Golden if able",
+    "Heavy": "...and Enchant it with Heavy if able",
+    "Icy": "...and Enchant it with Icy if able",
+    "Turbo": "...and Enchant it with Turbo if able",
+    "Shielded": "...and Enchant it with Shielded if able",
+    "Restorative": "...and Enchant it with Restorative if able",
+    "Toxic": "...and Enchant it with Toxic if able",
+    "Fiery": "...and Enchant it with Fiery if able",
+    "Shiny": "...and Enchant it with Shiny if able",
+    "Deadly": "...and Enchant it with Deadly if able",
+    "Radiant": "...and Enchant it with Radiant if able",
+    "Obsidian": "...and Enchant it with Obsidian if able",
+    "Mossy": "...and Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 4000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Transform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterTarget",
+                    "Target": {
+                      "type": "Positional",
+                      "Origin": "Self",
+                      "TargetMode": "LeftCard",
+                      "Conditions": {
+                        "type": "And",
+                        "Conditions": [
+                          {
+                            "type": "Size",
+                            "Sizes": [
+                              "Small"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "SelectionMethod": "Sequential",
+                "RandomWeight": 95
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": 3,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Small"
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

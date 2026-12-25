@@ -1,0 +1,42 @@
+{
+  "name": "Cult Member",
+  "cardId": "0f1c6082-c742-4d6a-bf11-12ded9a8bb29",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "You have joined the Cult",
+    "Your Legendary items have their cooldowns reduced by 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Add",
+          "Value": 1000,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Legendary"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

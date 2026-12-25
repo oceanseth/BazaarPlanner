@@ -1,0 +1,43 @@
+{
+  "id": "27f9cc4c-3f9e-494a-a13d-99797114c53c",
+  "name": "Rex Spex",
+  "day": 10,
+  "health": 3600,
+  "skills": [
+    {
+      "name": "Healthy Friendship",
+      "tier": 2
+    },
+    {
+      "name": "Static Acceleration",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Dinosawer",
+      "tier": 2
+    },
+    {
+      "name": "Rex Spex",
+      "tier": 2
+    },
+    {
+      "name": "YLW-M4NT1S",
+      "tier": 2
+    },
+    {
+      "name": "Dino Disguise",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Zoarcid",
+      "tier": 2
+    },
+    {
+      "name": "Race Carl",
+      "tier": 2
+    }
+  ]
+}

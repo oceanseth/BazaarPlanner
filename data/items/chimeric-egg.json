@@ -1,0 +1,155 @@
+{
+  "name": "Chimeric Egg",
+  "cardId": "28024275-df05-422c-800c-9960d83c24fa",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Relic",
+    "Value",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each day, this permanently gains +4 value",
+    "When you sell this, get an Enchanted Small Friend from any hero",
+    "When this item's value reaches (10 » 20 » 30) out of combat, upgrade it"
+  ],
+  "enchants": {
+    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 10 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 10 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
+    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains +10 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 4,
+          "Custom_1": 10,
+          "Custom_2": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_1": 20
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_1": 30
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Deadly": {},
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {}
+    }
+  }
+}

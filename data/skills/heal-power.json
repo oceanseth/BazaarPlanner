@@ -1,0 +1,66 @@
+{
+  "name": "Heal Power",
+  "cardId": "614a7ba0-6c7f-4686-88e2-42ecfe2d8735",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "HealReference"
+  ],
+  "text": [
+    "Your items have +(10 » 20 » 40 » 80) Heal"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 80
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Heal"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

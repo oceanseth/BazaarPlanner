@@ -1,0 +1,50 @@
+{
+  "id": "25a7a800-1c64-4728-a4fe-eb5a3f3394a0",
+  "name": "Joyful Jack",
+  "day": 7,
+  "health": 1550,
+  "skills": [
+    {
+      "name": "Equivalent Exchange",
+      "tier": 3
+    },
+    {
+      "name": "Critical Aid",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Extract",
+      "tier": 2
+    },
+    {
+      "name": "Black Rose",
+      "tier": 2
+    },
+    {
+      "name": "Poppy Field",
+      "tier": 2
+    },
+    {
+      "name": "Floor Spike",
+      "tier": 1
+    },
+    {
+      "name": "Bushel",
+      "tier": 1
+    },
+    {
+      "name": "Succulents",
+      "tier": 1,
+      "enchant": "Toxic",
+      "attributes": {
+        "HealAmount": 40
+      }
+    },
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    }
+  ]
+}

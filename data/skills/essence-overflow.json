@@ -1,0 +1,53 @@
+{
+  "name": "Essence Overflow",
+  "cardId": "db94a1da-532e-42e1-af25-5033b0fc8bcb",
+  "tier": 3,
+  "tags": [
+    "Mak",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "RegenReference"
+  ],
+  "text": [
+    "Your items have + Damage equal to your Regen"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "HealthRegen",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

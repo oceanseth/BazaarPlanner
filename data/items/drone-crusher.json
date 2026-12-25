@@ -1,0 +1,1156 @@
+{
+  "name": "Drone Crusher",
+  "cardId": "3c7807ef-0993-4b33-8a34-441f7cde0666",
+  "tier": 1,
+  "tags": [
+    "Stelle",
+    "Medium",
+    "Vehicle",
+    "Burn",
+    "Cooldown"
+  ],
+  "cooldown": 5,
+  "ammo": null,
+  "text": [
+    "Use and destroy adjacent small Drones",
+    "When your items are destroyed, transform them into small Drone(s) and Burn (4 » 8 » 12)",
+    "Your Drones' cooldowns are reduced by (0.5 » 1 » 1.5) second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use a Drone, Slow an item 1 second(s)",
+    "Icy": "When you use a Drone, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use a Drone, Haste an item 1 second(s)",
+    "Shielded": "When you use a Drone, Shield equal to 3 times this item's Burn",
+    "Restorative": "When you use a Drone, Heal equal to 3 times this item's Burn",
+    "Toxic": "When you use a Drone, Poison equal to half this item's Burn",
+    "Fiery": "This has double Burn",
+    "Shiny": "This has double Cooldown reduction",
+    "Deadly": "Your Drones have +40% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "When you use a Drone, deal Damage equal to 3 times this item's Burn",
+    "Mossy": "When you use a Drone, Regen equal to half this item's Burn"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_1": 500,
+          "Multicast": 1,
+          "CooldownMax": 5000,
+          "ForceUseTargets": 2,
+          "DisableTargets": 2,
+          "BurnApplyAmount": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_1": 1000,
+          "BurnApplyAmount": 8
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_1": 1500,
+          "BurnApplyAmount": 12
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "TransformDestroyed",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterQuery",
+                    "Constraints": {
+                      "type": "ConstraintAnd",
+                      "Constraints": [
+                        {
+                          "type": "ConstraintCardType",
+                          "Types": [
+                            "Item"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Drone"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintSize",
+                          "Sizes": [
+                            "Small"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTier",
+                          "Tiers": [
+                            "Legendary"
+                          ],
+                          "IsNot": true
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Reagent"
+                          ],
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": 1,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowPlayerDuplicates",
+                "AllowPlayerDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorInheritEnchantment",
+                "Inherits": false
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "TriggerTarget"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Medium"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "TransformDestroyed",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterQuery",
+                    "Constraints": {
+                      "type": "ConstraintAnd",
+                      "Constraints": [
+                        {
+                          "type": "ConstraintCardType",
+                          "Types": [
+                            "Item"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Drone"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintSize",
+                          "Sizes": [
+                            "Small"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Reagent"
+                          ],
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": 2,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowPlayerDuplicates",
+                "AllowPlayerDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorInheritEnchantment",
+                "Inherits": false
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "TriggerTarget"
+          }
+        }
+      },
+      "2": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "TransformDestroyed",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterQuery",
+                    "Constraints": {
+                      "type": "ConstraintAnd",
+                      "Constraints": [
+                        {
+                          "type": "ConstraintCardType",
+                          "Types": [
+                            "Item"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Drone"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintSize",
+                          "Sizes": [
+                            "Small"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Reagent"
+                          ],
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": 3,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowPlayerDuplicates",
+                "AllowPlayerDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorInheritEnchantment",
+                "Inherits": false
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "TriggerTarget"
+          }
+        }
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "And",
+          "Actions": [
+            {
+              "type": "Disable",
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Size",
+                      "Sizes": [
+                        "Small"
+                      ]
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "Priority": "Highest"
+      },
+      "4": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "ForceUse",
+          "Target": {
+            "type": "TriggerTarget",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Drone"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      "6": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "PlayerBurnApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    },
+    "auras": {
+      "5": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Drone"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "BurnApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 3,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "BurnApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 3,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "BurnApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 40,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "BurnApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 3,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 0
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeCardDestroyed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Tag",
+                      "Tags": [
+                        "Drone"
+                      ],
+                      "Operator": "Any"
+                    }
+                  },
+                  "Source": {
+                    "type": "Self"
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "BurnApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

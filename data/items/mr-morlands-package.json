@@ -1,0 +1,56 @@
+{
+  "name": "Mr. Morland's Package",
+  "cardId": "5e74250a-99dc-4025-a624-3a593528be3a",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Large",
+    "Package"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this to Mr. Morland, get an Enchanted large Property item and 1 XP"
+  ],
+  "enchants": {
+    "Deadly": "... and the item is guaranteed to be Deadly",
+    "Fiery": "... and the item is guaranteed to be Fiery",
+    "Heavy": "... and the item is guaranteed to be Heavy",
+    "Restorative": "... and the item is guaranteed to be Restorative",
+    "Shielded": "... and the item is guaranteed to be Shielded",
+    "Toxic": "... and the item is guaranteed to be Toxic",
+    "Mossy": "... and the item is guaranteed to be Mossy",
+    "Turbo": "... and the item is guaranteed to be Turbo",
+    "Obsidian": "... and the item is guaranteed to be Obsidian",
+    "Shiny": "... and the item is guaranteed to be Shiny",
+    "Icy": "... and the item is guaranteed to be Icy",
+    "Radiant": "... and the item is guaranteed to be Radiant"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Deadly": {},
+      "Fiery": {},
+      "Heavy": {},
+      "Restorative": {},
+      "Shielded": {},
+      "Toxic": {},
+      "Mossy": {},
+      "Turbo": {},
+      "Obsidian": {},
+      "Shiny": {},
+      "Icy": {},
+      "Radiant": {}
+    }
+  }
+}

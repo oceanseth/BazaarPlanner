@@ -1,0 +1,38 @@
+{
+  "id": "e8782aea-3511-4a9d-98d4-e25c62120547",
+  "name": "Sandwich Artist",
+  "day": 6,
+  "health": 1350,
+  "skills": [
+    {
+      "name": "Regenerative",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Bread",
+      "tier": 1
+    },
+    {
+      "name": "Salt",
+      "tier": 2
+    },
+    {
+      "name": "Butter",
+      "tier": 1
+    },
+    {
+      "name": "Giant Sub",
+      "tier": 2
+    },
+    {
+      "name": "Spice Rack",
+      "tier": 1
+    },
+    {
+      "name": "Baked Potato",
+      "tier": 1
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Static Acceleration",
+  "cardId": "32e45628-c864-4f99-a2e8-94efe6f37cdc",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Stelle",
+    "Mak",
+    "Vanessa",
+    "Jules",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "HasteReference",
+    "Crit"
+  ],
+  "text": [
+    "When you Haste, your items gain (1 » 2 » 3)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedHaste",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

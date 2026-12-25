@@ -1,0 +1,3197 @@
+{
+  "name": "Trapping Pit",
+  "cardId": "04a994d3-9aeb-4dde-8243-e954b55ada63",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Medium",
+    "Property",
+    "Weapon",
+    "Trap",
+    "Damage",
+    "Ammo"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "The first time an enemy uses an item of the same or lower tier as this, Destroy that item and deal (400 » 800) Damage"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "The first time an enemy uses an item of the same or lower tier as this, Slow their items 2 seconds",
+    "Icy": "The first time an enemy uses an item of the same or lower tier as this, Freeze their items 1 second(s)",
+    "Turbo": "The first time an enemy uses an item of the same or lower tier as this, Haste your items 2 seconds",
+    "Shielded": "The first time an enemy uses an item of the same or lower tier as this, Shield equal to this item's Damage",
+    "Restorative": "The first time an enemy uses an item of the same or lower tier as this, Heal equal to this item's Damage",
+    "Toxic": "The first time an enemy uses an item of the same or lower tier as this, Poison equal to 10% of this item's Damage",
+    "Fiery": "The first time an enemy uses an item of the same or lower tier as this, Burn equal to 10% of this item's Damage",
+    "Shiny": "This triggers the first two times an enemy uses an item",
+    "Deadly": "Your items have +25% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "This has double Damage",
+    "Mossy": "The first time an enemy uses an item of the same or lower tier as this, Regen equal to 10% of this item's Damage"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 0,
+          "DisableTargets": 1,
+          "DamageAmount": 400,
+          "Custom_1": 1
+        },
+        "abilities": [
+          "3",
+          "4",
+          "5"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "DamageAmount": 800
+        },
+        "abilities": [
+          "6",
+          "7",
+          "8"
+        ],
+        "auras": []
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Disable",
+          "Target": {
+            "type": "TriggerSource",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      },
+      "2": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
+      },
+      "3": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver",
+                "Gold"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Disable",
+          "Target": {
+            "type": "TriggerSource",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      },
+      "4": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver",
+                "Gold"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      },
+      "5": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver",
+                "Gold"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
+      },
+      "6": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver",
+                "Gold",
+                "Diamond"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Disable",
+          "Target": {
+            "type": "TriggerSource",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      },
+      "7": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver",
+                "Gold",
+                "Diamond"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Highest"
+      },
+      "8": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver",
+                "Gold",
+                "Diamond"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "abilities": {
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "attributes": {
+          "SlowAmount": 2000,
+          "SlowTargets": 10
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "attributes": {
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "attributes": {
+          "HasteTargets": 10,
+          "HasteAmount": 2000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e4": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e4": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e5": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e5": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "abilities": {
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Deadly": {
+        "abilities": {
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 25,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "abilities": {
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e2": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThan",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              },
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          },
+          "e3": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Gold"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          },
+          "e4": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold",
+                    "Diamond"
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Tier",
+                    "Tiers": [
+                      "Diamond"
+                    ]
+                  }
+                },
+                "Comparison": "GreaterThanOrEqual",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Immediate"
+          }
+        },
+        "auras": {
+          "e5": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

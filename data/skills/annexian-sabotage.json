@@ -1,0 +1,241 @@
+{
+  "name": "Annexian Sabotage",
+  "cardId": "63c3c74e-8a01-44cf-a629-2b12aa842264",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Items and skills have their Charge, Freeze, Slow, and Haste durations reduced by half"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ChargeAmount",
+          "Operation": "Multiply",
+          "Value": 0.5,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FreezeAmount",
+          "Operation": "Multiply",
+          "Value": 0.5,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "SlowAmount",
+          "Operation": "Multiply",
+          "Value": 0.5,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "3": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HasteAmount",
+          "Operation": "Multiply",
+          "Value": 0.5,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "4": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ChargeAmount",
+          "Operation": "Multiply",
+          "Value": 0.7071068,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 2
+          }
+        ]
+      },
+      "5": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FreezeAmount",
+          "Operation": "Multiply",
+          "Value": 0.7071068,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 2
+          }
+        ]
+      },
+      "6": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "SlowAmount",
+          "Operation": "Multiply",
+          "Value": 0.7071068,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 2
+          }
+        ]
+      },
+      "7": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HasteAmount",
+          "Operation": "Multiply",
+          "Value": 0.7071068,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "AllBoards"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 2
+          }
+        ]
+      }
+    }
+  }
+}

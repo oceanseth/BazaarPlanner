@@ -1,0 +1,495 @@
+{
+  "name": "Keychain",
+  "cardId": "6aa8be90-55f4-4fec-bd92-811e175657a1",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Small"
+  ],
+  "cooldown": "(8/7)",
+  "ammo": null,
+  "text": [
+    "Use another Property"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Use a Slow item",
+    "Icy": "Use a Freeze item",
+    "Turbo": "Use a Haste item",
+    "Shielded": "Use a Shield item",
+    "Restorative": "Use a Heal item",
+    "Toxic": "Use a Poison item",
+    "Fiery": "Use a Burn item",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "Your Properties have +30% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "Use a Weapon",
+    "Mossy": "Use a Regen item"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 8000,
+          "Multicast": 1,
+          "ForceUseTargets": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 7000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ForceUse",
+          "Target": {
+            "type": "Random",
+            "ExcludeSelf": true,
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Property"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Slow"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Freeze"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Haste"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Shield"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Heal"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Poison"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Burn"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 30,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Property"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ForceUse",
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Regen"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

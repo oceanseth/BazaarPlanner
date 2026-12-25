@@ -1,0 +1,94 @@
+{
+  "name": "Rapid Relief",
+  "cardId": "063df89c-4fe9-4e89-a0c4-a0af4dedc9bb",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Skill",
+    "HealReference",
+    "RegenReference",
+    "Cooldown"
+  ],
+  "text": [
+    "While your enemy has more Health than you, your Heal and Regen items' Cooldowns are reduced by (5 » 10 » 15)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Heal",
+                "Regen"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "Health",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Opponent"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

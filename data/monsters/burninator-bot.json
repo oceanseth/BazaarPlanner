@@ -1,0 +1,34 @@
+{
+  "id": "3836d71e-c6ea-4ef7-a9c7-ce698001e991",
+  "name": "Burninator Bot",
+  "day": 8,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Slow Burn",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Induction Aegis",
+      "tier": 2
+    },
+    {
+      "name": "Weakpoint Detector",
+      "tier": 2
+    },
+    {
+      "name": "Pylon",
+      "tier": 2
+    },
+    {
+      "name": "Thermal Lance",
+      "tier": 2
+    },
+    {
+      "name": "Flamethrower",
+      "tier": 2
+    }
+  ]
+}

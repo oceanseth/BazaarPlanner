@@ -1,0 +1,131 @@
+{
+  "name": "The Tome of Yyahan",
+  "cardId": "c35bd10f-8ada-44e5-b32e-427787e6f0b6",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Medium",
+    "Relic",
+    "Regen"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you transform a Reagent, permanently gain Regen (3 » 6 » 9) Regen",
+    "At the start of each day, get a Small Reagent"
+  ],
+  "enchants": {
+    "Golden": "At the start of each day, get a Truffle",
+    "Heavy": "At the start of each day, get a Mothmeal",
+    "Icy": "At the start of each day, get an Icicle",
+    "Turbo": "At the start of each day, get a Cloud Wisp",
+    "Shielded": "At the start of each day, get a Scrap",
+    "Restorative": "At the start of each day, get a Myrrh",
+    "Toxic": "At the start of each day, get a Hemlock",
+    "Fiery": "At the start of each day, get a Sulphur",
+    "Shiny": "At the start of each day, get a Distilled Sunlight",
+    "Deadly": "At the start of each day, get an Ionized Lightning",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "At the start of each day, get a Shard of Obsidian",
+    "Mossy": "At the start of each day, get a Moss"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardTransformed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Reagent"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "HealthRegen",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

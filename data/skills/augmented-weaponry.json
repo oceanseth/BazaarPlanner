@@ -1,0 +1,56 @@
+{
+  "name": "Augmented Weaponry",
+  "cardId": "4bcc9eeb-5fa9-4b1f-85b1-d3dfd198d38f",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Your items have +1 Damage. When you sell a Small item, this gains (1 » 2) bonus"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Ancient Technology",
+  "cardId": "ba317deb-c0b3-41b9-8b04-35a071316d9c",
+  "tier": 3,
+  "tags": [
+    "Dooley",
+    "Skill",
+    "Relic"
+  ],
+  "text": [
+    "Your leftmost Relic has +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Multicast",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Relic"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

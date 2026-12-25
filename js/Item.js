@@ -4,13 +4,14 @@ import { ItemFunction } from './ItemFunction.js';
 import { TextMatcher } from './TextMatcher.js';
 import { BazaarPatcher } from './BazaarPatcher.js';
 import { imageUrl } from './assetConfig.js';
+import { RuleEngine } from './rules/RuleEngine.js';
 
 export class Item {
     static hiddenTags = ['Damage', 'Crit'];
     static rarityLevels = ['Bronze', 'Silver', 'Gold', 'Diamond', 'Legendary'];
-    static possibleEnchants = ['Deadly', 'Ethereal', 'Fiery', 'Golden', 'Heavy', 'Icy', 'Mystical', 'Obsidian', 'Radiant', 'Restorative', 'Shielded', 'Shiny','Toxic', 'Turbo' ];
+    static possibleEnchants = ['Deadly', 'Ethereal', 'Fiery', 'Golden', 'Heavy', 'Icy', 'Mossy', 'Mystical', 'Obsidian', 'Radiant', 'Restorative', 'Shielded', 'Shiny','Toxic', 'Turbo' ];
     static possibleChangeAttributes = ['cooldown','damage','shield','burn','poison','heal','ammo','value','crit','regen','charge','lifesteal','slow','haste','freeze','income', 'flying','isFrozen'];
-    static characterTags = ['Dooley','Vanessa','Pygmalien','Mak','Stelle'];
+    static characterTags = ['Dooley','Vanessa','Pygmalien','Mak','Stelle','Jules','Karnok','TheDragons'];
     static sizeTags = ['Small','Medium','Large'];
     static allowedGainMap = {
         "crit": ["Weapon","Poison","Burn","Shield","Heal"]
@@ -28,6 +29,7 @@ export class Item {
         'Heavy': 'Slow',
         'Shiny': 'Multicast',
         'Golden': 'Golden',
+        'Mossy': 'Regen',
         'Radiant': 'Radiant',
     }
     static itemID = 0;
@@ -193,7 +195,8 @@ export class Item {
     }
 
     destroy(source=this) {
-        if(this.enchant=='Radiant') {return};
+        if(this.isDestroyed || RuleEngine.isImmune(this,'Destroy')) return;
+        RuleEngine.runNow({type:'BeforeCardDestroyed',subject:this,source,target:this,destroyed:this},this.board);
         this.isDestroyed = true;
         this.element.classList.add('destroyed');
         this.log((source?source.name:"") + " destroyed " + this.name);
@@ -204,12 +207,15 @@ export class Item {
         this.board.itemDestroyedTriggers.forEach(func => func(this,source));
         this.board.itemValuesChangedTriggers.forEach(func => func(this,source));
         source.board.player.destroyTriggers.forEach(func => func(this,source));
+        RuleEngine.emit(this.board,{type:'CardDisabled',subject:this,source,target:this,destroyed:this});
+        RuleEngine.emit(source.board,{type:'CardPerformedDestruction',source,target:this,targetPlayer:this.board.player,destroyed:this});
     }
     repair(source) {
         if(this.isDestroyed) {
             this.isDestroyed = false;
             this.element.classList.remove('destroyed');
             this.log((source?source.name:"") + " repaired " + this.name);
+            RuleEngine.emit(this.board,{type:'CardRepaired',subject:this,source,target:this});
         }
         this.board.itemRepairedTriggers.forEach(func => func(this,source));
         this.board.itemValuesChangedTriggers.forEach(func => func(this,source));
@@ -343,6 +349,8 @@ export class Item {
         this.resetFunctions = [];
         setupChangeListeners(this,Item.possibleChangeAttributes);
         this.enchantChangedFunctions.clear();
+        this.ruleState = null;
+        this.ruleAttrs = {};
         this.pendingCharges = [];
         if(this.tooltip) {
             this.tooltip.remove();
@@ -381,7 +389,8 @@ export class Item {
         this.resetEnchant();
         this.size = this.tags.includes('Small') ? 1 : this.tags.includes('Medium') ? 2 : 3;
         this.resetCooldown();
-        this.flyingChanged((newFlying)=>{
+        this.flyingChanged((newFlying,oldFlying)=>{
+            RuleEngine.flyingChanged(this,newFlying,oldFlying);
             if(newFlying) {
                 this.element.classList.add('flying');
                 if(!this.tags.includes('Flying')) {
@@ -492,6 +501,9 @@ export class Item {
         }
     }
     setup() {
+        // Cards from the game data carry their own rules. Everything below is for text only:
+        // community items, and cards whose text was edited on the site.
+        if(RuleEngine.install(this)) return;
         if(BazaarPatcher.customSetupFunctions.has(this.nameWithoutEnchant)) {
             BazaarPatcher.customSetupFunctions.get(this.nameWithoutEnchant)(this);
         }
@@ -748,6 +760,7 @@ export class Item {
     applyHaste(duration) {
         this.hasteTimeRemaining += duration * 1000; 
         this.board.hasHastedItem = 1;
+        RuleEngine.attributeChanged(this,'Haste',duration*1000);
     }
 
     applyHasteTo(item) {
@@ -765,29 +778,33 @@ export class Item {
         this.board.critPossible=false;
         this.board.hasteTriggers.forEach(func => func(item, this, duration*1000));
         this.board.critPossible=oldCritPossible;
+        RuleEngine.performed(this,'Haste',item,duration*1000);
     }
 
     applySlow(duration) {
         this.slowTimeRemaining += duration * 1000;    
         this.isSlowed = 1;
         this.board.hasSlowedItem = 1;
+        RuleEngine.attributeChanged(this,'Slow',duration*1000);
     }
 
     applySlowTo(item) {
-        if(item.enchant=='Radiant') {
-            this.log(this.name + " cannot slow " + item.name + " because it has the Radiant enchantment.");
+        if(RuleEngine.isImmune(item,'Slow')) {
+            this.log(this.name + " cannot slow " + item.name + " because it is immune.");
             return;
         }
         let duration = this.slow;
         if(this.hasDoubleSlowDuration) {    
             duration *= 2;
         }
+        duration *= RuleEngine.share(item,'Slow');
         item.applySlow(duration);
         this.log(this.name + " slowed " + item.name + " for " + duration + " seconds");
         const oldCritPossible = this.board.critPossible;
         this.board.critPossible=false;
         this.board.slowTriggers.forEach(func => func(item,this));
         this.board.critPossible=oldCritPossible;
+        RuleEngine.performed(this,'Slow',item,duration*1000);
     }
 
     applyChargeTo(item,source=this) {
@@ -802,6 +819,7 @@ export class Item {
         this.board.critPossible=false;
         this.board.reloadTriggers.forEach(func => func(this,source));
         this.board.critPossible=true;        
+        if(source) RuleEngine.performed(source,'Reload',this,this.maxAmmo);
     }
 
     updateProgressBar(progress) {
@@ -894,7 +912,11 @@ export class Item {
         }
     }
     use() {
-        if(this.maxAmmo) this.ammo--;
+        RuleEngine.runNow({type:'BeforeItemUsed',source:this},this.board);
+        if(this.maxAmmo) {
+            this.ammo--;
+            RuleEngine.attributeChanged(this,'Ammo',-1);
+        }
         if(this.multicast>0) {
             this.pendingMulticasts+=parseInt(this.multicast);    
         }        
@@ -903,9 +925,11 @@ export class Item {
 
     trigger() {
         this.triggerFunctions.forEach(func => func());
+        RuleEngine.fired(this);
         this.board.itemTriggered(this);
         this.adjacentItems.forEach(item => item.adjacentItemTriggered(this));
         this.battleStats.useCount++;
+        RuleEngine.flush(this.board.player.battle);
         /*
         if(this.pendingCharge) {
             if(this.pendingCharge >= this.cooldown) {
@@ -924,6 +948,7 @@ export class Item {
         if(this.cooldown>0 && this.crit && this.battleRandom(this.crit / 100)) {
             this.critCheck[this.effectiveBattleTime] = true;
             this.board.itemDidCrit(this);
+            RuleEngine.emit(this.board,{type:'CardCritted',source:this});
             return true;
         }
         this.critCheck[this.effectiveBattleTime] = false;
@@ -953,6 +978,7 @@ export class Item {
         if(this.battleStats.damage == undefined) this.battleStats.damage = 0;
         this.battleStats.damage += damage;
         this.board.damageTriggers.forEach(func => func({amount:damage,source:this,target}));
+        RuleEngine.performed(this,'Damage',target,damage);
     }
     applyShield({amount=this.shield, source=this}={}) {
         let doesCrit = this.doICrit();
@@ -967,6 +993,7 @@ export class Item {
         this.board.critPossible=oldCritPossible;
         if(this.battleStats.shield == undefined) this.battleStats.shield = 0;
         this.battleStats.shield += amount;
+        RuleEngine.performed(this,'Shield',this.board.player,amount);
     }
     applyBurn({burnAmount=this.burn, source=this,selfTarget=false}={}) {
         let doesCrit = this.doICrit();
@@ -982,6 +1009,7 @@ export class Item {
         this.board.critPossible=oldCritPossible;
         if(this.battleStats.burn == undefined) this.battleStats.burn = 0;
         this.battleStats.burn += burnAmount;
+        RuleEngine.performed(this,'Burn',target,burnAmount);
     }
     applyIncome({amount=this.income, source=this}={}) {
         this.board.player.income += amount;
@@ -999,6 +1027,7 @@ export class Item {
         if(this.battleStats.regen == undefined) this.battleStats.regen = 0;
         this.battleStats.regen += amount;
         this.board.regenTriggers.forEach(func => func({amount,source}));
+        RuleEngine.performed(this,'Regen',this.board.player,amount);
     }
     applyRegen(o) {
         this.applyRegeneration(o);
@@ -1014,13 +1043,15 @@ export class Item {
         this.board.player.heal({amount,source:this});
         if(this.battleStats.heal == undefined) this.battleStats.heal = 0;
         this.battleStats.heal += amount;
+        RuleEngine.performed(this,'Heal',this.board.player,amount);
     }
     
     applyFreeze(duration,source=null) {
         if(source!=null) { return source.applyFreezeTo(this,duration);}
-        if(this.enchant=='Radiant') return;
+        if(RuleEngine.isImmune(this,'Freeze')) return;
         if(this.isDestroyed) return;
         this.freezeTimeRemaining += duration*1000;
+        RuleEngine.attributeChanged(this,'Freeze',duration*1000);
         this.board.hasFrozenItem = 1;
         this.isFrozen = 1;
         this.element.classList.add('frozen');
@@ -1032,7 +1063,7 @@ export class Item {
         this.log(source.name + " applies flying to " + item.name + ".");
     }
     applyFreezeTo(item) {
-        if(item.enchant=='Radiant') {
+        if(RuleEngine.isImmune(item,'Freeze')) {
             this.log(this.name + "'s freeze was prevented by " + item.name + ".");
             return;
         }
@@ -1040,12 +1071,14 @@ export class Item {
         if(this.hasDoubleFreezeDuration) {
             duration*=2;
         }
+        duration *= RuleEngine.share(item,'Freeze');
         item.applyFreeze(duration);
         this.log(this.name + " froze " + item.name + " for " + duration + " seconds");
         const oldCritPossible = item.board.critPossible;
         item.board.critPossible=false;
         item.board.freezeTriggers.forEach(func => func(item,this));
         item.board.critPossible=oldCritPossible;
+        RuleEngine.performed(this,'Freeze',item,duration*1000);
     }
     removeFreeze(source) {
         if (this.freezeTimeRemaining <= 0) 
@@ -1083,6 +1116,7 @@ export class Item {
         this.board.critPossible=oldCritPossible;
         if(this.battleStats.poison == undefined) this.battleStats.poison = 0;
         this.battleStats.poison += amount;
+        RuleEngine.performed(this,'Poison',target,amount);
     }
     getWeaponTriggerFunction(text) {
         let match;
@@ -1835,7 +1869,7 @@ export class Item {
         
         switch(type.toLowerCase()) {
             case 'ammo':
-                if(!this.tags.includes("Ammo")) {
+                if(!this.tags.includes("Ammo") && !this.maxAmmo) {
                     this.log("Unable to add ammo to " + this.name + " because it doesn't have the Ammo tag");
                     return;
                 }
@@ -1844,6 +1878,7 @@ export class Item {
                     this.ammo = this.maxAmmo;
                 }
                 this.board.reloadTriggers.forEach(func => func(this,source));
+                if(source) RuleEngine.performed(source,'Reload',this,amount);
                 break;
             case 'maxammo':
             case 'max ammo':
@@ -6398,6 +6433,7 @@ if(!text) {
         this.enchant = enchant||this.pickRandom(Object.keys(this.enchants));       
         this.enchantIsTemporary = true;
         this.resetEnchant();
+        if(RuleEngine.installEnchant(this)) return;
         if(this.enchant!='Radiant') {
             this.setupTextFunctions(this.enchants[this.enchant]);
         }         

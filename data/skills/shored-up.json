@@ -1,0 +1,76 @@
+{
+  "name": "Shored Up",
+  "cardId": "7b6a982f-7196-4d3e-8674-825fddba80d2",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Charge",
+    "HealReference",
+    "RegenReference",
+    "ShieldReference"
+  ],
+  "text": [
+    "When you Heal or Regen, Charge a Shield item 1 second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedRegen",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

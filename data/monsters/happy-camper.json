@@ -1,0 +1,39 @@
+{
+  "id": "f6962ffe-efdf-4da2-9803-6671f42d9811",
+  "name": "Happy Camper",
+  "day": 1,
+  "health": 100,
+  "skills": [
+    {
+      "name": "Happy Camper",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 0
+    },
+    {
+      "name": "Portable Stove",
+      "tier": 0
+    },
+    {
+      "name": "Hunter's Axe",
+      "tier": 0
+    },
+    {
+      "name": "Trail Mix",
+      "tier": 0,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Skewer",
+      "tier": 0
+    },
+    {
+      "name": "Citrus",
+      "tier": 0
+    }
+  ]
+}

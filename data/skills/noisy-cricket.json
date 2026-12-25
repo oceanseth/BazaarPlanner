@@ -1,0 +1,78 @@
+{
+  "name": "Noisy Cricket",
+  "cardId": "c38468ba-2636-4818-a821-6fb7e73d7110",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Vanessa",
+    "Mak",
+    "Pygmalien",
+    "Stelle",
+    "Jules",
+    "TheDragons",
+    "Karnok",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "If you have at least 7 items, your items have +(20 » 30 » 40) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand"
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 7
+          }
+        ]
+      }
+    }
+  }
+}

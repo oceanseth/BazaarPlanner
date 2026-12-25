@@ -1,0 +1,36 @@
+{
+  "name": "Valley Fever",
+  "cardId": "83cf85fa-f486-4486-ba76-c28f4db60677",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Burn"
+  ],
+  "text": [
+    "At the start of each fight, Burn yourself 2"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "BurnApplyAmount": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerBurnApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

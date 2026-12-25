@@ -1,0 +1,38 @@
+{
+  "id": "946eb8b4-7712-4377-b2b8-50d826b37d2f",
+  "name": "Unibou",
+  "day": 7,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Lone Charge",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Unibou",
+      "tier": 1
+    },
+    {
+      "name": "Karst",
+      "tier": 1
+    },
+    {
+      "name": "Succulents",
+      "tier": 1
+    },
+    {
+      "name": "Bushel",
+      "tier": 1
+    },
+    {
+      "name": "Honey Jar",
+      "tier": 1
+    },
+    {
+      "name": "Snow Wisp",
+      "tier": 1
+    }
+  ]
+}

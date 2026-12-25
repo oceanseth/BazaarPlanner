@@ -1,0 +1,290 @@
+{
+  "name": "Potion Potion",
+  "cardId": "bef0a78b-b3b4-4e7b-85d3-7c42aca6379f",
+  "tier": 0,
+  "tags": [
+    "Mak",
+    "Medium",
+    "Potion",
+    "Ammo"
+  ],
+  "cooldown": 2,
+  "ammo": 1,
+  "text": [
+    "Transform into 2 Enchanted Potions from any Hero",
+    "At the start of each day, get a Catalyst"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant it with Golden if able",
+    "Heavy": "...and Enchant it with Heavy if able",
+    "Icy": "...and Enchant it with Icy if able",
+    "Turbo": "...and Enchant it with Turbo if able",
+    "Shielded": "...and Enchant it with Shielded if able",
+    "Restorative": "...and Enchant it with Restorative if able",
+    "Toxic": "...and Enchant it with Toxic if able",
+    "Fiery": "...and Enchant it with Fiery if able",
+    "Shiny": "...and Enchant it with Shiny if able",
+    "Deadly": "...and Enchant it with Deadly if able",
+    "Radiant": "...and Enchant it with Radiant if able",
+    "Obsidian": "...and Enchant it with Obsidian if able",
+    "Mossy": "...and Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 2000,
+          "Multicast": 1,
+          "AmmoMax": 1
+        }
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "Transform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterQuery",
+                    "Constraints": {
+                      "type": "ConstraintAnd",
+                      "Constraints": [
+                        {
+                          "type": "ConstraintCardType",
+                          "Types": [
+                            "Item"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintSize",
+                          "Sizes": [
+                            "Small"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Potion"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTier",
+                          "Tiers": [
+                            "Legendary"
+                          ],
+                          "IsNot": true
+                        },
+                        {
+                          "type": "ConstraintEnchantmentEligible",
+                          "Enchantments": [
+                            "Golden",
+                            "Heavy",
+                            "Icy",
+                            "Turbo",
+                            "Shielded",
+                            "Restorative",
+                            "Toxic",
+                            "Mossy",
+                            "Fiery",
+                            "Shiny",
+                            "Deadly",
+                            "Radiant",
+                            "Obsidian"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Reagent"
+                          ],
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": 2,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorInheritTier",
+                "Inherits": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "Transform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterQuery",
+                    "Constraints": {
+                      "type": "ConstraintAnd",
+                      "Constraints": [
+                        {
+                          "type": "ConstraintCardType",
+                          "Types": [
+                            "Item"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintSize",
+                          "Sizes": [
+                            "Small"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Potion"
+                          ]
+                        },
+                        {
+                          "type": "ConstraintTier",
+                          "Tiers": [
+                            "Legendary"
+                          ],
+                          "IsNot": true
+                        },
+                        {
+                          "type": "ConstraintTag",
+                          "Tags": [
+                            "Reagent"
+                          ],
+                          "IsNot": true
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": 2,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorInheritTier",
+                "Inherits": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "IsNot": true
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

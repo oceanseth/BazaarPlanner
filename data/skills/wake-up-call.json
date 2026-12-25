@@ -1,0 +1,70 @@
+{
+  "name": "Wake-Up Call",
+  "cardId": "5c6048f0-8cf1-4f37-8611-ba509a330660",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Haste",
+    "BurnReference",
+    "PoisonReference",
+    "FreezeReference"
+  ],
+  "text": [
+    "When you use a Small item, Haste a Burn, Poison or Freeze item for 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 1000,
+          "HasteTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Burn",
+                    "Poison",
+                    "Freeze"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

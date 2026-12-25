@@ -1,0 +1,46 @@
+{
+  "id": "4a4542cd-91d8-4463-84fc-c111fc7535ee",
+  "name": "Boilerroom Brawler",
+  "day": 4,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Time to Tinker",
+      "tier": 0
+    },
+    {
+      "name": "Flashy Mechanic",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Sharpening Stone",
+      "tier": 1
+    },
+    {
+      "name": "Wrench",
+      "tier": 2
+    },
+    {
+      "name": "Goggles",
+      "tier": 1
+    },
+    {
+      "name": "Toolbox",
+      "tier": 1
+    },
+    {
+      "name": "Multitool",
+      "tier": 1
+    },
+    {
+      "name": "Energy Potion",
+      "tier": 1
+    },
+    {
+      "name": "Crash Site Ticket",
+      "tier": 4
+    }
+  ]
+}

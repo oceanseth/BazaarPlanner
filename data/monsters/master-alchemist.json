@@ -1,0 +1,39 @@
+{
+  "id": "a871d83c-fbe0-4b38-b004-6cc598b31239",
+  "name": "Master Alchemist",
+  "day": 10,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Retool",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Mortar & Pestle",
+      "tier": 1
+    },
+    {
+      "name": "Refractor",
+      "tier": 1
+    },
+    {
+      "name": "Rainbow Potion",
+      "tier": 2
+    },
+    {
+      "name": "Cauldron",
+      "tier": 1
+    },
+    {
+      "name": "Rainbow Potion",
+      "tier": 2
+    },
+    {
+      "name": "Weather Glass",
+      "tier": 2
+    }
+  ],
+  "regen": 10
+}

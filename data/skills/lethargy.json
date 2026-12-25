@@ -1,0 +1,87 @@
+{
+  "name": "Lethargy",
+  "cardId": "81881146-f3ba-4092-9041-9f68cc30b732",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Jules",
+    "Vanessa",
+    "Mak",
+    "Pygmalien",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "All item Cooldowns are increased by (1 » 2 » 3) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1000
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3000
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Subtract",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Subtract",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        }
+      }
+    }
+  }
+}

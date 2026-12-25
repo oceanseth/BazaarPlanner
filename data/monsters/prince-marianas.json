@@ -1,0 +1,46 @@
+{
+  "id": "5253c1ef-af51-43ac-a307-4e707e5747a6",
+  "name": "Prince Marianas",
+  "day": 4,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Slowed Targets",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Coconut",
+      "tier": 3
+    },
+    {
+      "name": "Chum",
+      "tier": 1
+    },
+    {
+      "name": "Piranha",
+      "tier": 1
+    },
+    {
+      "name": "IllusoRay",
+      "tier": 0
+    },
+    {
+      "name": "Narwhal",
+      "tier": 1
+    },
+    {
+      "name": "Electric Eels",
+      "tier": 2
+    },
+    {
+      "name": "Citrus",
+      "tier": 3
+    }
+  ]
+}

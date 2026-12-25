@@ -1,0 +1,41 @@
+{
+  "name": "Machine Learning",
+  "cardId": "d1e825ba-653c-4993-8002-50c3933c5827",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Skill",
+    "Core"
+  ],
+  "text": [
+    "When you buy or upgrade this, upgrade your Cores"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1"
+        ],
+        "auras": []
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "035ace94-61e5-4343-8383-83044ea4e08e",
+  "name": "Haunted Kimono",
+  "day": 1,
+  "health": 100,
+  "skills": [
+    {
+      "name": "Haunting Flight",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Scrap",
+      "tier": 1
+    },
+    {
+      "name": "Silk Scarf",
+      "tier": 0
+    },
+    {
+      "name": "Scrap",
+      "tier": 0
+    }
+  ]
+}

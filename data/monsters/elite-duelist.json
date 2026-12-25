@@ -1,0 +1,54 @@
+{
+  "id": "338f3c4b-9238-41d2-a0e0-0d825cded307",
+  "name": "Elite Duelist",
+  "day": 9,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Big Ego",
+      "tier": 3
+    },
+    {
+      "name": "Strength",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Revolver",
+      "tier": 2
+    },
+    {
+      "name": "Powder Horn",
+      "tier": 1
+    },
+    {
+      "name": "Revolver",
+      "tier": 2
+    },
+    {
+      "name": "Shoe Blade",
+      "tier": 1
+    },
+    {
+      "name": "Butterfly Swords",
+      "tier": 1
+    },
+    {
+      "name": "Butterfly Swords",
+      "tier": 1
+    },
+    {
+      "name": "Spices",
+      "tier": 2
+    },
+    {
+      "name": "Holsters",
+      "tier": 3
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2
+    }
+  ]
+}

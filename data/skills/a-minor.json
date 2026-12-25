@@ -1,0 +1,66 @@
+{
+  "name": "A Minor",
+  "cardId": "a6a75fbb-864b-4875-815e-e00cf3fe40bd",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "Tempo",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Weapon item on an A Note, gain (1 » 2 » 3) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Tempo",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

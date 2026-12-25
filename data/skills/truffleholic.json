@@ -1,0 +1,27 @@
+{
+  "name": "Truffleholic",
+  "cardId": "cda0b592-db91-4840-8ab1-ae5c261205e6",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Property",
+    "Value",
+    "EconomyReference"
+  ],
+  "text": [
+    "When you sell a Property, get 1 Truffle(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

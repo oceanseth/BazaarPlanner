@@ -1,0 +1,70 @@
+{
+  "name": "Large Appetites",
+  "cardId": "19c967e5-f4c0-4c11-bb96-aa039369600a",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Health"
+  ],
+  "text": [
+    "If you have 5 or fewer items, you have +(500 » 1000 » 2000) Max Health"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 500
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2000
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "HealthMax",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand"
+            },
+            "Comparison": "LessThanOrEqual",
+            "Amount": 5
+          }
+        ]
+      }
+    }
+  }
+}

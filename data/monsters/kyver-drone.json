@@ -1,0 +1,34 @@
+{
+  "id": "bd0711a6-d9d9-4a47-8a18-8f991057f7dd",
+  "name": "Kyver Drone",
+  "day": 1,
+  "health": 75,
+  "skills": [
+    {
+      "name": "Trained",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Insect Wing",
+      "tier": 1
+    },
+    {
+      "name": "Stinger",
+      "tier": 0
+    },
+    {
+      "name": "Langxian",
+      "tier": 0
+    },
+    {
+      "name": "Honeycomb",
+      "tier": 0
+    },
+    {
+      "name": "Insect Wing",
+      "tier": 1
+    }
+  ]
+}

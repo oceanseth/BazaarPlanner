@@ -1,0 +1,98 @@
+{
+  "name": "Stunning Strike",
+  "cardId": "1e75f81b-f982-4642-b33d-497336784f9e",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Jules",
+    "Vanessa",
+    "Mak",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "CritReference",
+    "Freeze"
+  ],
+  "text": [
+    "The first time you Crit, Freeze an item (2 » 3 » 4) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "FreezeAmount": 2000,
+          "FreezeTargets": 1,
+          "Custom_0": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "FreezeAmount": 3000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FreezeAmount": 4000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardCritted",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardCritted",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Inspired by Jules: Stove",
+  "cardId": "0d4f9fa5-521c-4e05-8b2b-dc8b185b18eb",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "One of your slots becomes a Stove (The item here is Heated)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

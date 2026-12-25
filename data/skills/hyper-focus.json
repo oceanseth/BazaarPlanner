@@ -1,0 +1,57 @@
+{
+  "name": "Hyper Focus",
+  "cardId": "8e2f3e1c-bd00-4b58-b746-a6ae18f804c3",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "If you have only one Medium item, its Cooldown is reduced by 25%"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": 25,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Medium"
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Medium"
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

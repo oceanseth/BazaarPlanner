@@ -1,0 +1,57 @@
+{
+  "name": "Ancient Vengeance",
+  "cardId": "385d9634-f0ab-41f0-be0b-7b2eb280282f",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Relic",
+    "Weapon",
+    "Charge"
+  ],
+  "text": [
+    "When an enemy uses a Weapon, Charge a Relic 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Relic"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

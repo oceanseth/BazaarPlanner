@@ -1,0 +1,68 @@
+{
+  "name": "E Note",
+  "cardId": "df3583a9-c4da-46b6-a26c-4be5b5b1fc2b",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "HealReference",
+    "RegenReference",
+    "SpawnMusicNote"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, get an E Note if able",
+    "Then get an Enchanted small Heal or Regen item from any Hero"
+  ],
+  "enchants": {
+    "Golden": "... with Golden",
+    "Heavy": "... with Heavy",
+    "Icy": "... with Icy",
+    "Turbo": "... with Turbo",
+    "Shielded": "... with Shielded",
+    "Restorative": "... with Restorative",
+    "Toxic": "... with Toxic",
+    "Mossy": "... with Mossy",
+    "Fiery": "... with Fiery",
+    "Shiny": "... with Shiny",
+    "Deadly": "... with Deadly",
+    "Radiant": "... with Radiant",
+    "Obsidian": "... with Obsidian"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1,
+          "SellPrice": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Mossy": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {}
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "be111234-2b9f-4e30-b0d6-368c49780faa",
+  "name": "Mutant Baker",
+  "day": 3,
+  "health": 700,
+  "skills": [
+    {
+      "name": "The Right Tool",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Venomous Dose",
+      "tier": 1
+    },
+    {
+      "name": "Butter",
+      "tier": 1
+    },
+    {
+      "name": "Bread Knife",
+      "tier": 1
+    },
+    {
+      "name": "Bread",
+      "tier": 1,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Knife Sharpener",
+      "tier": 1
+    },
+    {
+      "name": "Rolling Pin",
+      "tier": 1
+    }
+  ]
+}

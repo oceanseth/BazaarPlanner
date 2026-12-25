@@ -1,0 +1,68 @@
+{
+  "name": "Reaching the Summit",
+  "cardId": "8a42ef6e-3a7e-41f4-a741-6a33839afe64",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Mak",
+    "Pygmalien",
+    "Karnok",
+    "Skill",
+    "FreezeReference",
+    "Crit"
+  ],
+  "text": [
+    "When you Freeze, your items gain (3 » 6)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

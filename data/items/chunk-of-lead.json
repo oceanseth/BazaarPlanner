@@ -1,0 +1,78 @@
+{
+  "name": "Chunk of Lead",
+  "cardId": "ef20ec33-7990-41b8-8d8e-47514b503612",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Reagent",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When this is transformed outside of combat, gain a Chunk of Gold"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant it with Golden if able",
+    "Heavy": "...and Enchant it with Heavy if able",
+    "Icy": "...and Enchant it with Icy if able",
+    "Turbo": "...and Enchant it with Turbo if able",
+    "Shielded": "...and Enchant it with Shielded if able",
+    "Restorative": "...and Enchant it with Restorative if able",
+    "Toxic": "...and Enchant it with Toxic if able",
+    "Fiery": "...and Enchant it with Fiery if able",
+    "Deadly": "...and Enchant it with Deadly if able",
+    "Radiant": "...and Enchant it with Radiant if able",
+    "Obsidian": "...and Enchant it with Obsidian if able",
+    "Mossy": "...and Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Silver": {
+        "attributes": {},
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {},
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {},
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

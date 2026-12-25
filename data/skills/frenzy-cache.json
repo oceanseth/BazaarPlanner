@@ -1,0 +1,64 @@
+{
+  "name": "Frenzy Cache",
+  "cardId": "90341289-583b-431b-a044-36cad1047ff1",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "RageReference",
+    "Ammo"
+  ],
+  "text": [
+    "When you Enrage, Reload (1 » 2 » 3 » 4) item(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "ReloadAmount": 99,
+          "ReloadTargets": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "ReloadTargets": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "ReloadTargets": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ReloadTargets": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Reload",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "AmmoMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

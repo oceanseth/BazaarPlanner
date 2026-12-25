@@ -1,0 +1,96 @@
+{
+  "name": "Teachable Moment",
+  "cardId": "d48611f7-c777-4825-bf38-cefd468775b5",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Health"
+  ],
+  "text": [
+    "You have +(25 » 50) Max Health for each Skill you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 25,
+          "Custom_1": 25,
+          "Custom_2": 0
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 50,
+          "Custom_1": 50
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfBoard",
+              "Conditions": {
+                "type": "Type",
+                "CardType": "Skill"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthMax",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

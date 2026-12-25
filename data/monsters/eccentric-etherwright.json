@@ -1,0 +1,38 @@
+{
+  "id": "325c88c3-9496-44bf-b900-4adf1f84bf2f",
+  "name": "Eccentric Etherwright",
+  "day": 2,
+  "health": 600,
+  "skills": [
+    {
+      "name": "Rigged",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Scrap",
+      "tier": 2
+    },
+    {
+      "name": "Force Field",
+      "tier": 1
+    },
+    {
+      "name": "Laser Pistol",
+      "tier": 1
+    },
+    {
+      "name": "Goggles",
+      "tier": 0
+    },
+    {
+      "name": "Barbed Wire",
+      "tier": 0
+    }
+  ]
+}

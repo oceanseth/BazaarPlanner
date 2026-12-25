@@ -1,0 +1,115 @@
+{
+  "name": "Heavy Mettle",
+  "cardId": "82d8a964-4068-44c0-a123-af96e5c350d4",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Dooley",
+    "Stelle",
+    "Jules",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "ShieldReference",
+    "Level"
+  ],
+  "text": [
+    "Your items have +Shield equal to (2 » 3 » 4) times your level"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 2,
+          "Custom_2": 0
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3,
+          "Custom_1": 3
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4,
+          "Custom_1": 4
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "Level",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

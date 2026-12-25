@@ -1,0 +1,24 @@
+{
+  "name": "Library Arsonist",
+  "cardId": "11a262fe-e1e7-4656-a07c-f6a3a1249352",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "TheDragons",
+    "Skill",
+    "BurnReference"
+  ],
+  "text": [
+    "You started the fire"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

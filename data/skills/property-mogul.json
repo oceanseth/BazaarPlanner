@@ -1,0 +1,33 @@
+{
+  "name": "Property Mogul",
+  "cardId": "61ffd0e3-a0fe-43d2-8112-85fc90580d71",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Property",
+    "Health"
+  ],
+  "text": [
+    "When you buy a Property, gain (50 » 100 » 150) Max Health"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 50
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 100
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 150
+        }
+      }
+    }
+  }
+}

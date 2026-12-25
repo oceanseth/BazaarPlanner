@@ -1,0 +1,874 @@
+{
+  "name": "Red Button",
+  "cardId": "8eb91c44-0e07-4e89-8cad-dfe99b8ef443",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Small",
+    "Tech",
+    "Charge"
+  ],
+  "cooldown": "(10/9/8)",
+  "ammo": null,
+  "text": [
+    "Charge adjacent Large items for half their Cooldown"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Slow an item 4 second(s)",
+    "Icy": "Freeze an item 1 second(s)",
+    "Turbo": "Haste an item 4 second(s)",
+    "Shielded": "Shield 110",
+    "Restorative": "Heal 110",
+    "Toxic": "Poison 11",
+    "Fiery": "Burn 11",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "Adjacent items gain 10% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "Deal 110 Damage",
+    "Mossy": "Regen 11"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 10000,
+          "Multicast": 1,
+          "ChargeAmount": 0,
+          "ChargeTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 9000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 8000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CooldownMax",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Large"
+                    ]
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "CooldownMax",
+                    "ComparisonOperator": "GreaterThan",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Id",
+                    "Id": "b607f75b-e245-4e4a-809e-899fcdd1e6e5"
+                  },
+                  {
+                    "type": "Id",
+                    "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+                  }
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 0
+          }
+        ],
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CooldownMax",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "RightCard",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Large"
+                    ]
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "CooldownMax",
+                    "ComparisonOperator": "GreaterThan",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Id",
+                    "Id": "b607f75b-e245-4e4a-809e-899fcdd1e6e5"
+                  },
+                  {
+                    "type": "Id",
+                    "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+                  }
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 0
+          }
+        ],
+        "Priority": "High"
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CooldownMax",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Large"
+                    ]
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "CooldownMax",
+                    "ComparisonOperator": "GreaterThan",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.25,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Id",
+                    "Id": "b607f75b-e245-4e4a-809e-899fcdd1e6e5"
+                  },
+                  {
+                    "type": "Id",
+                    "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+                  }
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "High"
+      },
+      "3": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CooldownMax",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "RightCard",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Large"
+                    ]
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "CooldownMax",
+                    "ComparisonOperator": "GreaterThan",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.25,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Or",
+                "Conditions": [
+                  {
+                    "type": "Id",
+                    "Id": "b607f75b-e245-4e4a-809e-899fcdd1e6e5"
+                  },
+                  {
+                    "type": "Id",
+                    "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+                  }
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "High"
+      },
+      "4": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CooldownMax",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Large"
+                    ]
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "CooldownMax",
+                    "ComparisonOperator": "GreaterThan",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.125,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "b607f75b-e245-4e4a-809e-899fcdd1e6e5"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "High"
+      },
+      "5": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CooldownMax",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "RightCard",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Large"
+                    ]
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "CooldownMax",
+                    "ComparisonOperator": "GreaterThan",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.125,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "b607f75b-e245-4e4a-809e-899fcdd1e6e5"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "AllBoards",
+              "Conditions": {
+                "type": "Id",
+                "Id": "63c3c74e-8a01-44cf-a629-2b12aa842264"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "High"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 4000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 4000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 110
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 110
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 11
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 11
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 10,
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 110
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 11
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

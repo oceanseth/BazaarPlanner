@@ -1,0 +1,40 @@
+{
+  "name": "Bonk",
+  "cardId": "e8770458-220a-45bd-bfef-d6045b152d29",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "Enemy Cooldowns are increased by 1 second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Subtract",
+          "Value": 1000,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

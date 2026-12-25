@@ -1,0 +1,56 @@
+{
+  "name": "Retool",
+  "cardId": "fb409226-bf38-4275-b775-7fab879a1d6f",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Tool",
+    "AmmoReference"
+  ],
+  "text": [
+    "When you use a Tool, Reload an adjacent item"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ReloadAmount": 99,
+          "ReloadTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Tool"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Reload",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "TriggerSourceNeighbors",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "AmmoMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Lowest"
+      }
+    }
+  }
+}

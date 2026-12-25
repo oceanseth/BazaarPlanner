@@ -1,0 +1,36 @@
+{
+  "name": "Insect Bite",
+  "cardId": "dfeaa982-9ed6-4aee-840e-628fa8b508bd",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Poison"
+  ],
+  "text": [
+    "At the start of each fight, Poison yourself 2"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "PoisonApplyAmount": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerPoisonApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

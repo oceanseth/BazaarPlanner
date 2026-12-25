@@ -1,0 +1,34 @@
+{
+  "id": "6c45b720-a58c-43ba-a66e-e0ecfb1b69e2",
+  "name": "Overbearing Teacher",
+  "day": 4,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Teachable Moment",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Raffle Ticket",
+      "tier": 1
+    },
+    {
+      "name": "Staff of the Wise",
+      "tier": 1
+    },
+    {
+      "name": "Grindstone",
+      "tier": 1
+    },
+    {
+      "name": "Book of Secrets",
+      "tier": 1
+    },
+    {
+      "name": "Fortune Cookie",
+      "tier": 1
+    }
+  ]
+}

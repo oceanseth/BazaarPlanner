@@ -1,0 +1,46 @@
+{
+  "id": "41c5f103-2d76-4a51-ae28-ee294490b071",
+  "name": "Ventriloquist",
+  "day": 2,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Free Ride",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Eagle Talisman",
+      "tier": 1
+    },
+    {
+      "name": "Honing Steel",
+      "tier": 0
+    },
+    {
+      "name": "Friendly Doll",
+      "tier": 1
+    },
+    {
+      "name": "Switchblade",
+      "tier": 0
+    },
+    {
+      "name": "Butterfly Swords",
+      "tier": 1
+    },
+    {
+      "name": "Old Sword",
+      "tier": 2
+    },
+    {
+      "name": "Sharpening Stone",
+      "tier": 2
+    },
+    {
+      "name": "Broken Shackles",
+      "tier": 1
+    }
+  ]
+}

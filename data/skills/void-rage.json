@@ -1,0 +1,49 @@
+{
+  "name": "Void Rage",
+  "cardId": "3b3b1f2b-7f43-440d-807b-61eea3a65cb0",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Haste",
+    "BurnReference"
+  ],
+  "text": [
+    "When you Burn, Haste an item for 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 1000,
+          "HasteTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

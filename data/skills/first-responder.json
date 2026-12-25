@@ -1,0 +1,68 @@
+{
+  "name": "First Responder",
+  "cardId": "4e2e23aa-a3d1-46b0-9d59-c06fb64bea2f",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "HealReference"
+  ],
+  "text": [
+    "Your leftmost Heal item has +(20 » 40 » 80 » 160) Heal"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 80
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 160
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Heal"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

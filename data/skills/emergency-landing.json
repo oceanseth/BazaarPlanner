@@ -1,0 +1,77 @@
+{
+  "name": "Emergency Landing",
+  "cardId": "3618e79d-de41-4c92-9ea5-55d1f79b8330",
+  "tier": 3,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Flying",
+    "FlyingReference"
+  ],
+  "text": [
+    "When all of your items are Flying, they all stop Flying"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardStartedFlying",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "FlyingStop",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 1
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Flying",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "GreaterThan",
+            "Amount": 0
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Flying",
+                "ComparisonOperator": "NotEqual",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 0
+          }
+        ]
+      }
+    }
+  }
+}

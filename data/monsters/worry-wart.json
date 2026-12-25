@@ -1,0 +1,38 @@
+{
+  "id": "51d0f501-2276-4b88-882b-6535ca6df1a8",
+  "name": "Worry Wart",
+  "day": 4,
+  "health": 650,
+  "skills": [
+    {
+      "name": "Slippery Fella",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Extract",
+      "tier": 1
+    },
+    {
+      "name": "Drowsdrop",
+      "tier": 0
+    },
+    {
+      "name": "Worry Wart",
+      "tier": 0
+    },
+    {
+      "name": "Warpaint",
+      "tier": 2
+    },
+    {
+      "name": "Frog Hollow",
+      "tier": 1
+    },
+    {
+      "name": "Extract",
+      "tier": 1
+    }
+  ]
+}

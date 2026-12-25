@@ -1,0 +1,80 @@
+{
+  "name": "Piggy Bank",
+  "cardId": "855cf2a5-930b-43db-b388-9f814f80a4fb",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Small",
+    "Toy",
+    "EconomyReference",
+    "Value",
+    "Gold"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, get Spare Change equal to its value",
+    "At the start of each hour, spend 2 Gold to permanently gain 1 value"
+  ],
+  "enchants": {
+    "Golden": "The buff is now free!",
+    "Shiny": "This has double value gain"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0,
+          "Custom_0": 1,
+          "Custom_1": 2
+        }
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Subtract",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      }
+    }
+  }
+}

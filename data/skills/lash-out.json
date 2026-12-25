@@ -1,0 +1,51 @@
+{
+  "name": "Lash Out",
+  "cardId": "239aeabb-0b0c-484d-a761-ee68ede3223c",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Poison"
+  ],
+  "text": [
+    "At the start of each fight, Poison (3 » 6 » 9 » 12)"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "PoisonApplyAmount": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "PoisonApplyAmount": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "PoisonApplyAmount": 9
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "PoisonApplyAmount": 12
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerPoisonApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    }
+  }
+}

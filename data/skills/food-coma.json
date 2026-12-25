@@ -1,0 +1,83 @@
+{
+  "name": "Food Coma",
+  "cardId": "778da878-7748-4782-b348-d5e8df792882",
+  "tier": 2,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Food",
+    "Slow",
+    "Regen"
+  ],
+  "text": [
+    "When you use a Food, Slow it for 1 second and Regen (3 » 6)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "SlowAmount": 1000,
+          "SlowTargets": 1,
+          "RegenApplyAmount": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 6
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "TriggerSource"
+          }
+        },
+        "Priority": "Low"
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

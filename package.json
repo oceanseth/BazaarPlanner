@@ -26,7 +26,11 @@
     "preview": "vite preview",
     "zipItemsWithTag": "node scripts/zipItemsWithTag.js",
     "generateEnchantOverlays": "node scripts/generateEnchantOverlays.js",
-    "testRunsLoad": "node scripts/testRunsLoad.js"
+    "testRunsLoad": "node scripts/testRunsLoad.js",
+    "data:fetch": "node scripts/fetch-bazaardb.mjs",
+    "data:import": "python scripts/import_game_data.py",
+    "data:build": "node scripts/build-data.mjs",
+    "data:update": "npm run data:fetch && npm run data:import && npm run data:build"
   },
   "keywords": [],
   "author": "",

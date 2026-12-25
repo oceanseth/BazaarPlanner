@@ -1,0 +1,46 @@
+{
+  "id": "e5e65711-035e-4e95-9017-4110aad06f9a",
+  "name": "Capital Punisher",
+  "day": 7,
+  "health": 1800,
+  "skills": [
+    {
+      "name": "Executioner's Mark",
+      "tier": 2
+    },
+    {
+      "name": "Keen Eye",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Eagle Talisman",
+      "tier": 2
+    },
+    {
+      "name": "Steel Bramble",
+      "tier": 2
+    },
+    {
+      "name": "Executioner's Cleaver",
+      "tier": 2
+    },
+    {
+      "name": "Swash Buckle",
+      "tier": 2
+    },
+    {
+      "name": "Tusked Helm",
+      "tier": 1
+    },
+    {
+      "name": "Sharpening Stone",
+      "tier": 2
+    },
+    {
+      "name": "Bear Claws",
+      "tier": 2
+    }
+  ]
+}

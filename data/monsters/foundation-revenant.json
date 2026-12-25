@@ -1,0 +1,50 @@
+{
+  "id": "fc3dee8e-aef5-41c9-95a8-d91ad54adede",
+  "name": "Foundation Revenant",
+  "day": 9,
+  "health": 3200,
+  "skills": [
+    {
+      "name": "Exposing Toxins",
+      "tier": 3
+    },
+    {
+      "name": "Purifying Flame",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Soul Ring",
+      "tier": 2
+    },
+    {
+      "name": "Emerald",
+      "tier": 2
+    },
+    {
+      "name": "Ouroboros Statue",
+      "tier": 3
+    },
+    {
+      "name": "Foundation Robe",
+      "tier": 4
+    },
+    {
+      "name": "Basilisk Fang",
+      "tier": 2
+    },
+    {
+      "name": "Ectoplasm",
+      "tier": 3
+    },
+    {
+      "name": "Thurible",
+      "tier": 2
+    },
+    {
+      "name": "Bandages",
+      "tier": 2
+    }
+  ]
+}

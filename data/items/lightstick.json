@@ -1,0 +1,563 @@
+{
+  "name": "Lightstick",
+  "cardId": "5c5bcb43-12a9-464d-8eb6-44707ae273dd",
+  "tier": 2,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "Toy",
+    "Ammo",
+    "Tempo",
+    "TempoReference"
+  ],
+  "cooldown": 3,
+  "ammo": 2,
+  "text": [
+    "Enchant a non-Enchanted item",
+    "Gain (1 » 2) Tempo for each Enchanted item you have"
+  ],
+  "enchants": {
+    "Heavy": "... with Heavy",
+    "Icy": "... with Icy",
+    "Turbo": "... with Turbo",
+    "Shielded": "... with Shielded",
+    "Restorative": "... with Restorative",
+    "Toxic": "... with Toxic",
+    "Mossy": "... with Mossy",
+    "Fiery": "... with Fiery",
+    "Shiny": "... with Shiny",
+    "Deadly": "... with Deadly",
+    "Radiant": "... with Radiant",
+    "Obsidian": "... with Obsidian"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 3000,
+          "Multicast": 1,
+          "AmmoMax": 2,
+          "EnchantTargets": 1,
+          "TempoApplyAmount": 0,
+          "Custom_0": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "EnchantRandom",
+          "Enchantments": [
+            {
+              "Enchantment": "Heavy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Icy",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Turbo",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shielded",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Restorative",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Toxic",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Mossy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Fiery",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shiny",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Deadly",
+              "Weight": 20
+            },
+            {
+              "Enchantment": "Radiant",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Obsidian",
+              "Weight": 10
+            }
+          ],
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HasEnchantment"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    },
+    "auras": {
+      "2": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "TempoApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "IsNot": true
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Heavy": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Heavy",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Icy": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Icy",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Turbo": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Turbo",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Shielded": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Shielded",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Restorative": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Restorative",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Toxic": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Toxic",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Mossy": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Mossy",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Fiery": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Fiery",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Shiny": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Shiny",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Deadly": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Deadly",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Radiant": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Radiant",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e0": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Obsidian",
+                  "Weight": 1
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "HasEnchantment"
+                }
+              }
+            },
+            "Priority": "High"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Inspired by Jules: Cooler",
+  "cardId": "82be7836-c1f8-4f07-b165-493f40d9d21b",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "One of your slots becomes a Cooler (The item here is Chilled)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "3e80e4e9-13e6-441c-b770-a82a0297ad47",
+  "name": "Terrorform",
+  "day": 9,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Passive Power",
+      "tier": 2
+    },
+    {
+      "name": "Flashy Reload",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Torpedo",
+      "tier": 2
+    },
+    {
+      "name": "Piranha",
+      "tier": 3
+    },
+    {
+      "name": "Shot Glasses",
+      "tier": 1
+    },
+    {
+      "name": "Elemental Depth Charge",
+      "tier": 2
+    },
+    {
+      "name": "Bottled Lightning",
+      "tier": 1
+    },
+    {
+      "name": "Mantis Shrimp",
+      "tier": 1
+    },
+    {
+      "name": "Biomerge Arm",
+      "tier": 2
+    }
+  ]
+}

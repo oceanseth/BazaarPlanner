@@ -1,0 +1,126 @@
+{
+  "name": "Pitchfork",
+  "cardId": "ce0ee6fc-ff37-488c-95e1-f975339dec75",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "Weapon",
+    "Tool",
+    "Damage",
+    "EconomyReference"
+  ],
+  "cooldown": 4,
+  "ammo": null,
+  "text": [
+    "Deal (20 » 40 » 80 » 160) Damage",
+    "At the start of each day, get a Truffle for each Property and Tool you have"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "DamageAmount": 20,
+          "Custom_0": 1,
+          "Custom_1": 0
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "DamageAmount": 40
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "DamageAmount": 80
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "DamageAmount": 160
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    },
+    "auras": {
+      "2": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHandAndStash",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Property",
+                  "Tool"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Deadly": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "2c059647-c6ca-49ae-ac76-80eadad3fb77",
+  "name": "Surly Mechanic",
+  "day": 9,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Give it a Whack",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Spark Plug",
+      "tier": 2
+    },
+    {
+      "name": "Experimental Garage",
+      "tier": 2
+    },
+    {
+      "name": "Chris Army Knife",
+      "tier": 2
+    },
+    {
+      "name": "Soldering Gun",
+      "tier": 2
+    },
+    {
+      "name": "Hacksaw",
+      "tier": 2
+    },
+    {
+      "name": "Power Drill",
+      "tier": 2
+    }
+  ]
+}

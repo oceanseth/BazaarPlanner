@@ -1,0 +1,46 @@
+{
+  "id": "6c84f0a7-4669-4eeb-bb0b-a0dce69e6a29",
+  "name": "Drone Operator",
+  "day": 5,
+  "health": 850,
+  "skills": [
+    {
+      "name": "Happy Accident",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Flame Jet Drone",
+      "tier": 1
+    },
+    {
+      "name": "Tugboat",
+      "tier": 1
+    },
+    {
+      "name": "Relay Drone",
+      "tier": 2
+    },
+    {
+      "name": "Angle Grinder Drone",
+      "tier": 1
+    },
+    {
+      "name": "Drone Crusher",
+      "tier": 1
+    },
+    {
+      "name": "Fireworks Drone",
+      "tier": 1
+    },
+    {
+      "name": "Boom Boom Bot",
+      "tier": 1
+    },
+    {
+      "name": "Targeting Drone",
+      "tier": 1
+    }
+  ]
+}

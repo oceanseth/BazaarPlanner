@@ -1,0 +1,646 @@
+{
+  "name": "Observatory",
+  "cardId": "458e19fa-9c19-420a-90cd-d7fb3943271c",
+  "tier": 1,
+  "tags": [
+    "Stelle",
+    "Large",
+    "Property",
+    "Charge",
+    "FlyingReference"
+  ],
+  "cooldown": "(8/7/6)",
+  "ammo": null,
+  "text": [
+    "Charge adjacent items 2 seconds",
+    "When you use a Flying item, Charge this 2 second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use an adjacent item or Flying item, Slow an item 1 second(s)",
+    "Icy": "When you use an adjacent item or Flying item, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use an adjacent item or Flying item, Haste an item 1 second(s)",
+    "Shielded": "When you use an adjacent item or Flying item, Shield 40",
+    "Restorative": "When you use an adjacent item or Flying item, Heal 40",
+    "Toxic": "When you use an adjacent item or Flying item, Poison 4",
+    "Fiery": "When you use an adjacent item or Flying item, Burn 4",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "Your items have +35% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "When you use an adjacent item or Flying item, deal 40 Damage",
+    "Mossy": "When you use an adjacent item or Flying item, Regen 4"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 8000,
+          "Multicast": 1,
+          "ChargeAmount": 2000,
+          "ChargeTargets": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 7000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 6000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low"
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 1
+            }
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 40
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 40
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 4
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 4
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 35,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 40
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Positional",
+                    "Origin": "Self",
+                    "TargetMode": "Neighbor",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "ItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 4
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

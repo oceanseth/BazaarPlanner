@@ -1,0 +1,50 @@
+{
+  "id": "de126a7a-a0bc-4a6f-96f0-442920104fcf",
+  "name": "Grandfather Klok",
+  "day": 5,
+  "health": 800,
+  "skills": [
+    {
+      "name": "Precision Tools",
+      "tier": 1
+    },
+    {
+      "name": "Time to Tinker",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Scrap",
+      "tier": 1
+    },
+    {
+      "name": "Multitool",
+      "tier": 1
+    },
+    {
+      "name": "Hands of Time",
+      "tier": 1
+    },
+    {
+      "name": "Rivet Gun",
+      "tier": 2
+    },
+    {
+      "name": "Cog",
+      "tier": 1
+    },
+    {
+      "name": "Atomic Clock",
+      "tier": 2
+    },
+    {
+      "name": "Precision Calipers",
+      "tier": 1
+    },
+    {
+      "name": "Crash Site Ticket",
+      "tier": 4
+    }
+  ]
+}

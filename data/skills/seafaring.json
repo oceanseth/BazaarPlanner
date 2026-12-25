@@ -1,0 +1,45 @@
+{
+  "name": "Seafaring",
+  "cardId": "d9bcaba0-0e56-4b62-aec4-d423f33a76cf",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Aquatic"
+  ],
+  "text": [
+    "Your small items are Aquatic"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Aquatic"
+          ],
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

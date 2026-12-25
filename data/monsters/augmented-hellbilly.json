@@ -1,0 +1,43 @@
+{
+  "id": "10504dc3-99cf-46be-b8ac-ea0be24c7b0b",
+  "name": "Augmented Hellbilly",
+  "day": 6,
+  "health": 1350,
+  "skills": [
+    {
+      "name": "Strength",
+      "tier": 2
+    },
+    {
+      "name": "Retro-Tech",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Pitchfork",
+      "tier": 1
+    },
+    {
+      "name": "Ganjo",
+      "tier": 2
+    },
+    {
+      "name": "Bionic Arm",
+      "tier": 1
+    },
+    {
+      "name": "Lens",
+      "tier": 1
+    },
+    {
+      "name": "Tesla Coil",
+      "tier": 1
+    },
+    {
+      "name": "Battery",
+      "tier": 1
+    }
+  ],
+  "dayEstimated": true
+}

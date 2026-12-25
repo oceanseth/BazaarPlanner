@@ -1,0 +1,42 @@
+{
+  "id": "76c8dc41-96c9-4c05-acb1-5eaab4ea8e17",
+  "name": "Car Conductor",
+  "day": 8,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Expert Pilot",
+      "tier": 2
+    },
+    {
+      "name": "Command Ship",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Goggles",
+      "tier": 1
+    },
+    {
+      "name": "Sirens",
+      "tier": 1
+    },
+    {
+      "name": "Race Carl",
+      "tier": 2
+    },
+    {
+      "name": "Captain's Wheel",
+      "tier": 2
+    },
+    {
+      "name": "Hydrogen Tank",
+      "tier": 2
+    },
+    {
+      "name": "Cog",
+      "tier": 1
+    }
+  ]
+}

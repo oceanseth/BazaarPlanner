@@ -1,0 +1,65 @@
+{
+  "name": "C Minor",
+  "cardId": "13bc0064-9ad2-4201-aa0b-59e18476f735",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "SlowReference",
+    "Tempo"
+  ],
+  "text": [
+    "When you use a Slow item on a C Note, gain (1 » 2 » 3) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Tempo",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

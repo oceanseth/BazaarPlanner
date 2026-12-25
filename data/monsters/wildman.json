@@ -1,0 +1,42 @@
+{
+  "id": "90aa768f-4a8d-4087-ad5a-5f44efe28e3a",
+  "name": "Wildman",
+  "day": 7,
+  "health": 1700,
+  "skills": [
+    {
+      "name": "Frontier Living",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Pelt",
+      "tier": 3
+    },
+    {
+      "name": "Battle Axe",
+      "tier": 1
+    },
+    {
+      "name": "Bear Mask",
+      "tier": 1
+    },
+    {
+      "name": "Hunting Knife",
+      "tier": 1
+    },
+    {
+      "name": "Bagpipes",
+      "tier": 0
+    },
+    {
+      "name": "Warpaint",
+      "tier": 2
+    },
+    {
+      "name": "Resistance Bands",
+      "tier": 1
+    }
+  ]
+}

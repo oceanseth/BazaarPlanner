@@ -1,0 +1,50 @@
+{
+  "id": "35d68424-87ba-4d8a-8776-8d8302a425f9",
+  "name": "Product Demonstrator",
+  "day": 3,
+  "health": 600,
+  "skills": [
+    {
+      "name": "Product Showcase",
+      "tier": 2
+    },
+    {
+      "name": "It Still Works",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 1
+    },
+    {
+      "name": "Eject Button",
+      "tier": 1
+    },
+    {
+      "name": "Ice Bomb",
+      "tier": 2
+    },
+    {
+      "name": "Ornithopter",
+      "tier": 1
+    },
+    {
+      "name": "Rocket Drone",
+      "tier": 1
+    },
+    {
+      "name": "Fire Bomb",
+      "tier": 1
+    },
+    {
+      "name": "Recycler Bot",
+      "tier": 1
+    },
+    {
+      "name": "Gunpowder",
+      "tier": 1
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "c69bf8e8-944c-4b42-b59e-8ad568e0d3f7",
+  "name": "Giant Mosquito",
+  "day": 3,
+  "health": 700,
+  "skills": [
+    {
+      "name": "Rush",
+      "tier": 0
+    },
+    {
+      "name": "Keen Eye",
+      "tier": 0
+    },
+    {
+      "name": "Trained",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Insect Wing",
+      "tier": 1
+    },
+    {
+      "name": "Stinger",
+      "tier": 1
+    },
+    {
+      "name": "Venom",
+      "tier": 1
+    },
+    {
+      "name": "Proboscis",
+      "tier": 1
+    },
+    {
+      "name": "Amber",
+      "tier": 1
+    },
+    {
+      "name": "Mothmeal",
+      "tier": 1
+    },
+    {
+      "name": "Flying Potion",
+      "tier": 1
+    },
+    {
+      "name": "Insect Wing",
+      "tier": 1
+    }
+  ]
+}

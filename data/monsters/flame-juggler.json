@@ -1,0 +1,42 @@
+{
+  "id": "cead2300-dce5-4c9c-82c4-e4c05d1923bf",
+  "name": "Flame Juggler",
+  "day": 4,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Burst of Flame",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 2
+    },
+    {
+      "name": "Lighter",
+      "tier": 2
+    },
+    {
+      "name": "Magma Core",
+      "tier": 2
+    },
+    {
+      "name": "Magma Core",
+      "tier": 2
+    },
+    {
+      "name": "Magma Core",
+      "tier": 1
+    },
+    {
+      "name": "Magma Core",
+      "tier": 1
+    },
+    {
+      "name": "Cinders",
+      "tier": 2
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "b988bbe5-35cf-445e-bea5-ec54b8daf54a",
+  "name": "Aleppa Tantius",
+  "day": 10,
+  "health": 2500,
+  "skills": [
+    {
+      "name": "Scramble Fighters",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Security Drone",
+      "tier": 1
+    },
+    {
+      "name": "Tantius Carrier",
+      "tier": 4
+    },
+    {
+      "name": "Rocket Drone",
+      "tier": 2
+    },
+    {
+      "name": "Caracara",
+      "tier": 1
+    },
+    {
+      "name": "Jetpack",
+      "tier": 1
+    },
+    {
+      "name": "Lightning Butterfly",
+      "tier": 2
+    }
+  ],
+  "dayEstimated": true
+}

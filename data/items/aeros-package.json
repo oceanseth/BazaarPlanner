@@ -1,0 +1,59 @@
+{
+  "name": "Aero's Package",
+  "cardId": "19f99c8c-0984-4024-a350-43665eff2380",
+  "tier": 0,
+  "tags": [
+    "Stelle",
+    "Medium",
+    "Package"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this to Aero, get an Enchanted medium Vehicle or Drone item and 1 XP"
+  ],
+  "enchants": {
+    "Deadly": "... and the item is guaranteed to be Deadly",
+    "Fiery": "... and the item is guaranteed to be Fiery",
+    "Heavy": "... and the item is guaranteed to be Heavy",
+    "Restorative": "... and the item is guaranteed to be Restorative",
+    "Shielded": "... and the item is guaranteed to be Shielded",
+    "Toxic": "... and the item is guaranteed to be Toxic",
+    "Mossy": "... and the item is guaranteed to be Mossy",
+    "Turbo": "... and the item is guaranteed to be Turbo",
+    "Obsidian": "... and the item is guaranteed to be Obsidian",
+    "Shiny": "... and the item is guaranteed to be Shiny",
+    "Icy": "... and the item is guaranteed to be Icy",
+    "Radiant": "... and the item is guaranteed to be Radiant"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Deadly": {},
+      "Fiery": {},
+      "Heavy": {},
+      "Restorative": {},
+      "Shielded": {},
+      "Toxic": {},
+      "Mossy": {},
+      "Turbo": {},
+      "Obsidian": {},
+      "Shiny": {},
+      "Icy": {},
+      "Radiant": {}
+    }
+  }
+}

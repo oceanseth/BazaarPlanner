@@ -1,0 +1,76 @@
+{
+  "name": "Time Eater",
+  "cardId": "cf56751a-0973-486f-aec4-c8b21227b648",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "At the start of each fight, the fastest enemy item has its cooldown increased by (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Subtract",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "TargetCount": 1,
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "AttributeLowest",
+                  "AttributeType": "CooldownMax"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

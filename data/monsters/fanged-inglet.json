@@ -1,0 +1,30 @@
+{
+  "id": "bb1e3506-3735-4669-be90-915a55a7ee05",
+  "name": "Fanged Inglet",
+  "day": 1,
+  "health": 100,
+  "skills": [
+    {
+      "name": "Deadly Eye",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Pelt",
+      "tier": 0
+    },
+    {
+      "name": "Fang",
+      "tier": 0
+    },
+    {
+      "name": "Fang",
+      "tier": 0
+    },
+    {
+      "name": "Pelt",
+      "tier": 0
+    }
+  ]
+}

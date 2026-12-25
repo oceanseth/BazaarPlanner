@@ -1,0 +1,55 @@
+{
+  "name": "Relax Bro",
+  "cardId": "544be6e9-ff3e-4cb6-9759-498ac2d24d71",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Regen"
+  ],
+  "text": [
+    "When you use a Small item, Regen (3 » 4)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RegenApplyAmount": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

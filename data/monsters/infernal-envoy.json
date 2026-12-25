@@ -1,0 +1,36 @@
+{
+  "id": "0f15f62d-67c4-4564-91a3-c78a05ddce1d",
+  "name": "Infernal Envoy",
+  "day": 5,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Vengeance",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Fire Claw",
+      "tier": 2,
+      "enchant": "Restorative"
+    },
+    {
+      "name": "Cinders",
+      "tier": 1
+    },
+    {
+      "name": "Sunlight Spear",
+      "tier": 2
+    },
+    {
+      "name": "Cinders",
+      "tier": 1
+    },
+    {
+      "name": "Fire Claw",
+      "tier": 2,
+      "enchant": "Restorative"
+    }
+  ]
+}

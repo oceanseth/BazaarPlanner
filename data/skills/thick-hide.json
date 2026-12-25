@@ -1,0 +1,49 @@
+{
+  "name": "Thick Hide",
+  "cardId": "7ab9d9a7-09b2-4dab-b821-eaaf0fb84523",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "SlowReference",
+    "Charge"
+  ],
+  "text": [
+    "When you Slow, Charge an item 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

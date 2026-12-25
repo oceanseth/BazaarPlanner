@@ -1,0 +1,50 @@
+{
+  "id": "7f95be65-d032-42d2-9e4b-ca2a579a380d",
+  "name": "Infernal",
+  "day": 6,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Burning Infernal",
+      "tier": 1
+    },
+    {
+      "name": "Tracer Fire",
+      "tier": 1
+    },
+    {
+      "name": "Strength",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 3
+    },
+    {
+      "name": "Fire Claw",
+      "tier": 2
+    },
+    {
+      "name": "Magma Core",
+      "tier": 1
+    },
+    {
+      "name": "Infernal Greatsword",
+      "tier": 4
+    },
+    {
+      "name": "Magma Core",
+      "tier": 1
+    },
+    {
+      "name": "Ruby",
+      "tier": 1
+    },
+    {
+      "name": "Cinders",
+      "tier": 3
+    }
+  ]
+}

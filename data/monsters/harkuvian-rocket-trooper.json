@@ -1,0 +1,46 @@
+{
+  "id": "59917a2d-3253-44f4-aaa4-ca30b512eb59",
+  "name": "Harkuvian Rocket Trooper",
+  "day": 5,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Flashy Reload",
+      "tier": 2
+    },
+    {
+      "name": "Keen Eye",
+      "tier": 1
+    },
+    {
+      "name": "Gunner",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Sparkler",
+      "tier": 1
+    },
+    {
+      "name": "Shadowed Cloak",
+      "tier": 2
+    },
+    {
+      "name": "Harkuvian Launcher",
+      "tier": 1
+    },
+    {
+      "name": "Rocket Boots",
+      "tier": 1
+    },
+    {
+      "name": "Goggles",
+      "tier": 2
+    },
+    {
+      "name": "Gunpowder",
+      "tier": 1
+    }
+  ]
+}

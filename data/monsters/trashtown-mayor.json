@@ -1,0 +1,49 @@
+{
+  "id": "9c167a0c-d348-4e09-8f6b-be0ac65d3cda",
+  "name": "Trashtown Mayor",
+  "day": 5,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Augmented Weaponry",
+      "tier": 2
+    },
+    {
+      "name": "Augmented Defenses",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Crash Site Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Sharpening Stone",
+      "tier": 1
+    },
+    {
+      "name": "Brass Knuckles",
+      "tier": 1,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Dog",
+      "tier": 2,
+      "attributes": {
+        "DamageAmount": 150
+      }
+    },
+    {
+      "name": "Temporary Shelter",
+      "tier": 2,
+      "attributes": {
+        "ShieldApplyAmount": 200
+      }
+    },
+    {
+      "name": "Pepper Spray",
+      "tier": 2
+    }
+  ]
+}

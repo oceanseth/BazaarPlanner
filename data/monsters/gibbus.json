@@ -1,0 +1,42 @@
+{
+  "id": "96c9ede1-34f3-442c-89d3-befbef196729",
+  "name": "Gibbus",
+  "day": 10,
+  "health": 4000,
+  "skills": [
+    {
+      "name": "Wax and Wane",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Moon Orb",
+      "tier": 3
+    },
+    {
+      "name": "Shot Glasses",
+      "tier": 2
+    },
+    {
+      "name": "Earrings",
+      "tier": 2
+    },
+    {
+      "name": "Weather Machine",
+      "tier": 2
+    },
+    {
+      "name": "Solar Drone",
+      "tier": 2
+    },
+    {
+      "name": "Steam Hose",
+      "tier": 1
+    },
+    {
+      "name": "Thrusters",
+      "tier": 2
+    }
+  ]
+}
