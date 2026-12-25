@@ -572,7 +572,7 @@ export class Item {
         this.board.critPossible=true;
     }
     static cleanName(name) {
-        return name.replace(/[ '"()\-_\.&]/g, '');
+        return name.replace(/[ '"()\-_\.&:]/g, '');
     }
     createElement() {
         const mergedSlot = document.createElement('div');
@@ -2672,11 +2672,13 @@ export class Item {
         this.startItemData.value = oldStartDataValue-initialValueFromRarity+newValueFromRarity;
     }
     get nameWithoutEnchant() {
-        return Item.stripEnchantFromName(this.name)[0];
+        return this.isSkill ? this.name : Item.stripEnchantFromName(this.name)[0];
     }
     static stripEnchantFromName(name) {
         const enchantPrefixes = new RegExp(`^(${Item.possibleEnchants.join('|')})\\s+`);
-        if (enchantPrefixes.test(name)) {
+        const isCard = n => !!globalThis.window?.items?.[n];
+        // "Heavy Crossbow" is an item of its own, not a Crossbow enchanted with Heavy.
+        if (enchantPrefixes.test(name) && !(isCard(name) && !isCard(name.replace(enchantPrefixes, '')))) {
             const match = enchantPrefixes.exec(name);
             return [name.replace(match[0], ''), match[1]];
         }

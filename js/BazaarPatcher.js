@@ -8,11 +8,13 @@ export class BazaarPatcher {
         // Names that saved boards still use.
         const aliases = {
             "Vanessa's Amulet": "Korxena Crest",
+            "C.O.R.A.": "C.O.R.A",
             "[Jungle Expedition] Temple Expedition Ticket": "Temple Expedition Ticket",
             "[Crash Site Expedition] Crash Site Expedition Ticket": "Crash Site Ticket",
         };
         for(const [oldName, name] of Object.entries(aliases)) {
-            if(items[name] && !items[oldName]) items[oldName] = items[name];
+            // Not enumerable, so the item lists only show the current name.
+            if(items[name] && !items[oldName]) Object.defineProperty(items, oldName, {value: items[name], enumerable: false});
         }
 
         //community items

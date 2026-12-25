@@ -237,7 +237,7 @@ export function loadFromUrl(hash) {
             });
             const newItem = new Item(newItemData, theBoard);
             newItem.enchant = enchant;
-            newItem.name = name;
+            newItem.name = enchant ? `${enchant} ${newItemData.name}` : newItemData.name; // the current name, if the item was renamed
             newItem.setIndex(startIndex);
             let i=1;
             while(itemWithoutBoardAndStartIndex["quest_"+i] != undefined) {

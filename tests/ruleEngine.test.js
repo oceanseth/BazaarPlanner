@@ -1,5 +1,5 @@
 // What each mechanic should do. Uses made-up cards, so a balance patch can't break these tests.
-const { arena, items, skills, RuleEngine } = await import('./helpers/arena.js');
+const { arena, items, skills, Item, RuleEngine } = await import('./helpers/arena.js');
 
 const SELF = { type: 'Self' };
 const enemy = { type: 'PlayerRelative', TargetMode: 'Opponent' };
@@ -165,6 +165,43 @@ test('a finished quest adds its reward, with values for the tier', () => {
     items.Shrine.rules.quests = [{ tiers: { Bronze: { attributes: { PoisonApplyAmount: 5 } }, Silver: { attributes: { PoisonApplyAmount: 10 } } }, abilities: { q1: { Trigger: fired, Action: { type: 'PlayerPoisonApply', Target: enemy } } } }];
     const a = arena({ items: [{ name: 'Shrine', tier: 1, quest_1: 3 }, { name: 'Shrine', tier: 1, quest_1: 2 }] }, tough).start().run(2);
     expect([a.item(0).battleStats.poison, a.item(1).battleStats.poison]).toEqual([10, undefined]);
+});
+
+test('cards whose names start like an enchantment keep their own rules', () => {
+    expect(Item.stripEnchantFromName('Heavy Crossbow')).toEqual(['Heavy Crossbow', '']);
+    expect(Item.stripEnchantFromName('Heavy Cutlass')).toEqual(['Cutlass', 'Heavy']);
+    const usesText = Object.keys(skills).filter(name => !arena({ items: ['Knife'], skills: [name] }).me.board.skills[0].itemProxy.ruleState);
+    expect(usesText).toEqual([]);
+});
+
+test('an enchantment condition without a name matches items that have none', () => {
+    const plain = { type: 'HasEnchantment' };
+    const boost = (n, Conditions) => ({ Action: add('DamageAmount', n, mine({ Conditions })) });
+    card('Loom', { auras: [boost(1, plain), boost(100, { ...plain, IsNot: true })] });
+    const a = arena({ items: ['Knife', { name: 'Knife', enchant: 'Radiant' }, 'Loom'] }, tough).start();
+    expect([a.item(0).damage, a.item(1).damage]).toEqual([11, 110]);
+});
+
+test('cards react to taking damage, being charged and transforming', () => {
+    const count = (type, Subject, extra) => ({ Trigger: { type, Subject, ...extra }, Action: add('Custom_1', 1) });
+    card('Bruise', { cooldown: 9, abilities: [count('PlayerDamaged', me)] });
+    card('Battery', { cooldown: 9, abilities: [count('CardCharged', mine({ ExcludeSelf: true }))] });
+    card('Charger', { cooldown: 2, attributes: { ChargeAmount: 1000 }, abilities: [{ Trigger: fired, Action: { type: 'Charge', Target: { type: 'Positional', TargetMode: 'LeftCard' } } }] });
+    card('Observer', { cooldown: 9, abilities: [count('CardAfterTransform', SELF, { Target: mine() })] });
+    const seen = i => i.ruleAttrs.Custom_1 ?? 0;
+    const a = arena({ items: ['Bruise', 'Battery', 'Observer', 'Dummy', 'Charger', 'Egg'], player: { maxHealth: 100000 } }, { items: ['Knife'], player: { maxHealth: 100000 } }).start().run(4.5);
+    expect(['Bruise', 'Battery', 'Observer'].map(n => seen(a.me.board.items.find(i => i.name === n)))).toEqual([2, 2, 1]);
+});
+
+test('a card that saves you can destroy itself', () => {
+    const unused = [{ type: 'CardCount', Subject: { ...SELF, Conditions: { type: 'Attribute', Attribute: 'Custom_0', ComparisonOperator: 'Equal', ComparisonValue: 0 } }, Comparison: 'Equal', Amount: 1 }];
+    card('Charm', { attributes: { HealAmount: 50, Custom_0: 0 }, abilities: [
+        { Trigger: { type: 'PlayerDied', Subject: me }, Action: { type: 'PlayerReviveHeal', Target: me }, Prerequisites: unused },
+        { Trigger: { type: 'PlayerDied', Subject: me }, Action: add('Custom_0', 1), Priority: 'Immediate' },
+        { Trigger: { type: 'CardPerformedHeal', Subject: SELF }, Action: { type: 'Disable', Target: SELF }, Prerequisites: unused, Priority: 'Low' },
+    ] });
+    const a = arena({ items: ['Charm'], player: { maxHealth: 100 } }, { items: [{ name: 'Knife', tier: 1 }], player: { maxHealth: 100000 } }).start().run(10.5);
+    expect([a.me.health, a.item(0).isDestroyed]).toEqual([50, true]);
 });
 
 test('edited text wins over the rules', () => {

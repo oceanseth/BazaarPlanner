@@ -233,7 +233,8 @@ const CONDITIONS = {
     Tag: matchTags,
     HiddenTag: matchTags,
     CanCrit: card => attr(card, 'CooldownMax') > 0 && CRITTABLE.some(t => hasTag(card, t)),
-    HasEnchantment: (card, c) => (c.Enchantment ? card.enchant === c.Enchantment : !!card.enchant),
+    // With no enchantment named, this matches items that have none.
+    HasEnchantment: (card, c) => (c.Enchantment ? card.enchant === c.Enchantment : !card.enchant),
     EnchantmentEligible: (card, c) => !card.enchant && !!card.enchants?.[c.Enchantment],
     Id: (card, c) => card.cardId === c.Id,
     PlayerHero: (card, c, ctx) => hasTag(card, ctx.card.board?.player?.hero) === !!c.IsSameAsPlayerHero,
@@ -488,6 +489,7 @@ function commit(o, { values, tags, added = [] }) {
         setLive(o, name, values[name]);
         // Extra Max Ammo arrives loaded, extra Max Health arrives healed.
         const gained = values[name] - before;
+        if (name === 'CooldownMax' && !isPlayer(o)) attributeChanged(o, name, gained);
         if (name === 'AmmoMax') o.ammo = Math.max(0, Math.min(o.maxAmmo, o.ammo + Math.max(0, gained)));
         if (name === 'HealthMax') o.health = Math.min(o.maxHealth, o.health + Math.max(0, gained));
     }
@@ -523,7 +525,8 @@ function triggered(trigger, event, ctx) {
             ? resolvePlayers(target, ctx).includes(who)
             : resolve(target, ctx).includes(who);
     };
-    return involves(trigger.Subject, subjectOf(event))
+    // This trigger names the card that is listening as its Subject; the Target is what changed.
+    return (trigger.type === 'CardAfterTransform' || involves(trigger.Subject, subjectOf(event)))
         && involves(trigger.Source, event.source)
         && involves(trigger.Target, isPlayer(event.target ?? {}) || !/^Player/.test(trigger.Target?.type ?? '') ? event.target : event.targetPlayer);
 }
@@ -775,7 +778,11 @@ const ACTIONS = {
     },
     Charge: (a, ctx) => {
         const seconds = amountOf(a, ctx, 'ChargeAmount') / 1000;
-        for (const c of chosen(a, ctx, 'ChargeTargets')) if (c.cooldown > 0) c.pendingCharges.push({ seconds, source: ctx.card });
+        for (const c of chosen(a, ctx, 'ChargeTargets')) {
+            if (!(c.cooldown > 0)) continue;
+            c.pendingCharges.push({ seconds, source: ctx.card });
+            emit(c.board, { type: 'CardCharged', subject: c, source: ctx.card, target: c, amount: seconds * 1000 });
+        }
     },
     Haste: (a, ctx) => chosen(a, ctx, 'HasteTargets').forEach(c => ctx.card.applyHasteTo(c)),
     Slow: (a, ctx) => chosen(a, ctx, 'SlowTargets').forEach(c => c.cooldown > 0 && ctx.card.applySlowTo(c)),
@@ -967,7 +974,7 @@ function transform(card, query, ctx, copyOf) {
     (board.ruleTransforms ??= []).push({ card, copies });
     copies.forEach(copy => {
         board.transformTriggers.forEach(f => f(card, copy));
-        emit(board, { type: 'CardTransformed', subject: copy, source: ctx.card, target: copy });
+        for (const type of ['CardTransformed', 'CardAfterTransform']) emit(board, { type, subject: copy, source: ctx.card, target: copy });
     });
 }
 
@@ -1073,6 +1080,16 @@ function resetPlayer(player) {
     });
 }
 
+/** "The first time you would be defeated, Heal and destroy this": both halves share one once-per-fight check. */
+function died(player) {
+    const { board } = player;
+    const event = { type: 'PlayerDied', subject: player };
+    const found = respondersTo(event, listeners(event, board));
+    const after = found.filter(r => r.ability.Action.type === 'PlayerReviveHeal')
+        .flatMap(({ ctx: { card } }) => respondersTo({ type: 'CardPerformedHeal', source: card, target: player, targetPlayer: player }, [card]));
+    for (const r of [...found, ...after]) run(r.ability, r.ctx);
+}
+
 /** Call after a board's cards are set up. */
 function attach(board) {
     const player = board.player;
@@ -1082,7 +1099,7 @@ function attach(board) {
             if (now !== before) emit(board, { type: 'PlayerAttributeChanged', subject: player, attribute, amount: now - before });
         }, 'rules');
     }
-    player.dieTriggers?.set('rules', () => runNow({ type: 'PlayerDied', subject: player }, board));
+    player.dieTriggers?.set('rules', () => died(player));
     player.usesTempo = cardsOf(board).some(c => c.tags.includes('Tempo') || c.tags.includes('TempoReference'));
     refresh(board);
 }

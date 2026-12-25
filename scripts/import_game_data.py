@@ -38,6 +38,7 @@ import statistics
 import sys
 import tempfile
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 from typing import Any, Optional
 
@@ -661,6 +662,18 @@ def as_text(d: Any) -> str:
     return d.decode("utf-8") if isinstance(d, bytes) else d
 
 
+def stamp_page() -> None:
+    """Sets the "last updated" date in the site's header."""
+    page = ROOT / "index.html"
+    html = page.read_bytes().decode("utf-8")
+    today = f"{date.today():%b} {date.today().day}"
+    new, n = re.subn(r'title="Last Updated: [^"]*">[^<]*<', f'title="Last Updated: {today}, {date.today().year}">{today}<', html)
+    if n == 1:
+        page.write_bytes(new.encode("utf-8"))
+    else:
+        print("Couldn't find the last updated date in index.html")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)
@@ -734,6 +747,8 @@ def main() -> None:
     unresolved = [f"{r['name']}: {t}" for r in items + skills
                   for t in [*r["text"], *r.get("enchants", {}).values(), *r.get("quests", {}).values()]
                   if "\0" in t or "{" in t]
+    if args.out == ROOT / "data":
+        stamp_page()
     print(f"{len(items)} items, {len(skills)} skills, {len(records)} monsters -> {args.out}")
     if notes:
         print(f"{len(notes)} cards changed since the game file was written. Start the game, then run this again to get their rules:")

@@ -129,6 +129,7 @@ export class Player {
             if(damageMultiplier>1) damageMultiplier = 1;
         }
         damage = damage*damageMultiplier;
+        if(damage>0) RuleEngine.emit(this.board,{type:'PlayerDamaged',subject:this,amount:damage});
         if(ignoreShield || this.shield <= 0) {
             this.health -= damage;
             return damage;

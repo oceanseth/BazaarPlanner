@@ -29,6 +29,7 @@
     "testRunsLoad": "node scripts/testRunsLoad.js",
     "data:fetch": "node scripts/fetch-bazaardb.mjs",
     "data:import": "python scripts/import_game_data.py",
+    "data:art": "python scripts/import_art.py",
     "data:build": "node scripts/build-data.mjs",
     "data:update": "npm run data:fetch && npm run data:import && npm run data:build"
   },
