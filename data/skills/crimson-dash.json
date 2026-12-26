@@ -1,0 +1,60 @@
+{
+  "name": "Crimson Dash",
+  "cardId": "42a673e6-f6cd-45ea-89e2-d37614271016",
+  "tier": 3,
+  "tags": [
+    "Mak",
+    "Skill",
+    "Weapon",
+    "Cooldown"
+  ],
+  "text": [
+    "Your Lifesteal Weapons' Cooldowns are reduced by 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 1000
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "Lifesteal",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

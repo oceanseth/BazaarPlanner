@@ -1,0 +1,85 @@
+{
+  "name": "Hatchet",
+  "cardId": "349fc81f-2b3a-4d39-beaa-6a0d5105a19a",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Small",
+    "Weapon",
+    "Tool",
+    "Damage",
+    "EconomyReference"
+  ],
+  "cooldown": 4,
+  "ammo": null,
+  "text": [
+    "Deal (6 » 12 » 24 » 48) Damage",
+    "When you defeat a Monster with this, get a Truffle"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "DamageAmount": 6
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "DamageAmount": 12
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "DamageAmount": 24
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "DamageAmount": 48
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Deadly": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

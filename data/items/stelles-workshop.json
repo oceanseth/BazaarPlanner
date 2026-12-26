@@ -1,0 +1,580 @@
+{
+  "name": "Stelle's Workshop",
+  "cardId": "58928d1a-27ef-43be-89e2-81e627dae954",
+  "tier": 2,
+  "tags": [
+    "Stelle",
+    "Large",
+    "Property",
+    "Tool",
+    "Cooldown",
+    "Charge"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "Your Tools' Cooldowns are reduced by 1 second(s)",
+    "When you use a Tool, Charge (1 » 2) Vehicle(s) or Drone(s) 1 second"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use a Tool, Slow an item 1 second(s)",
+    "Icy": "When you use a Tool, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use a Tool, Haste an item 1 second(s)",
+    "Shielded": "When you use a Tool, Shield 30",
+    "Restorative": "When you use a Tool, Heal 30",
+    "Toxic": "When you use a Tool, Poison 3",
+    "Fiery": "When you use a Tool, Burn 3",
+    "Shiny": "This has double Charge and cooldown reduction",
+    "Deadly": "Your Tools have +50% Crit Chance",
+    "Radiant": "Your Tools are affected by Freeze and Slow for half as long",
+    "Obsidian": "When you use a Tool, deal 30 Damage",
+    "Mossy": "When you use a Tool, Regen 3"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1000,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ChargeTargets": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Tool"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Vehicle",
+                    "Drone"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 30
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 30
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 3
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 3
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ChargeAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Tool"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 30
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Tool"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 3
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

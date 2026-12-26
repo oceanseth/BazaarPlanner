@@ -1,0 +1,539 @@
+{
+  "name": "Black Lipstick",
+  "cardId": "7d8bcfd8-4f9a-42f0-9104-93f64139a7e7",
+  "tier": 0,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "Apparel",
+    "Tempo"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each fight, gain (4 » 6 » 8 » 10) Tempo."
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "At the start of each fight, Slow an item 3 second(s)",
+    "Icy": "At the start of each fight, Freeze an item 2 second(s)",
+    "Turbo": "At the start of each fight, Haste an item 3 second(s)",
+    "Shielded": "At the start of each fight, Shield equal to 5 times this item's Tempo gain",
+    "Restorative": "At the start of each fight, Heal equal to 5 times this item's Tempo gain",
+    "Toxic": "At the start of each fight, Poison equal to this item's Tempo gain",
+    "Fiery": "At the start of each fight, Burn equal to this item's Tempo gain",
+    "Shiny": "This has double Tempo gain",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "At the start of each fight, deal Damage equal to 5 times this item's Tempo gain",
+    "Mossy": "At the start of each fight, Regen equal to this item's Tempo gain",
+    "Deadly": "Your Tempo items have +30% Crit Chance"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "TempoApplyAmount": 4
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "TempoApplyAmount": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "TempoApplyAmount": 8
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "TempoApplyAmount": 10
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 3000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 2000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 3000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "TempoApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "TempoApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "TempoApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "TempoApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "TempoApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "TempoReference"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "TempoApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 0
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "TempoApplyAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 30,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HiddenTag",
+                      "Tags": [
+                        "Tempo",
+                        "TempoReference"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      }
+    }
+  }
+}

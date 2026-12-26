@@ -1,0 +1,29 @@
+{
+  "name": "The Dragons' Fan",
+  "cardId": "c5541759-7bcb-4892-8fa5-b4c865eef40d",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Karnok",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from The Dragons",
+    "Items from The Dragons cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

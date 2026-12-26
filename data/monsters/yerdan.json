@@ -1,0 +1,41 @@
+{
+  "id": "a44c3d18-8968-4956-b3a2-5cbf3b4c12c2",
+  "name": "Yerdan",
+  "day": 9,
+  "health": 2750,
+  "skills": [
+    {
+      "name": "Relax Bro",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Tournament Arena",
+      "tier": 3
+    },
+    {
+      "name": "Piggles Launcher",
+      "tier": 2,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Yo-Yo",
+      "tier": 3
+    },
+    {
+      "name": "Premium Red Piggles",
+      "tier": 3,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Premium Green Piggles",
+      "tier": 3,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Streaming Setup",
+      "tier": 2
+    }
+  ]
+}

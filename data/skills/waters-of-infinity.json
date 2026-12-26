@@ -1,0 +1,93 @@
+{
+  "name": "Waters of Infinity",
+  "cardId": "a59bc243-7c8b-447a-8ab7-968f662b1c50",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Regen"
+  ],
+  "text": [
+    "You have (10 » 20 » 30) Regen for each non-Weapon item you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "RegenApplyAmount": 0,
+          "Custom_0": 10,
+          "Custom_1": 10,
+          "Custom_2": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20,
+          "Custom_1": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 30,
+          "Custom_1": 30
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "RegenApplyAmount",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "HealthRegen",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RegenApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "None"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

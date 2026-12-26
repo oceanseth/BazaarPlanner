@@ -1,0 +1,42 @@
+{
+  "id": "45de3316-8847-4321-ba1c-83a808bad369",
+  "name": "Frost Street Champion",
+  "day": 10,
+  "health": 3675,
+  "skills": [
+    {
+      "name": "Blizzard",
+      "tier": 2
+    },
+    {
+      "name": "Invigorating Cold",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Iceberg",
+      "tier": 3
+    },
+    {
+      "name": "Rimestone Amulet",
+      "tier": 4
+    },
+    {
+      "name": "Frozen Bludgeon",
+      "tier": 2
+    },
+    {
+      "name": "Sapphire",
+      "tier": 1
+    },
+    {
+      "name": "Nitrogen Hammer",
+      "tier": 2
+    },
+    {
+      "name": "Snowflake",
+      "tier": 3
+    }
+  ]
+}

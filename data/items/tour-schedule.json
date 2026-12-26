@@ -1,0 +1,181 @@
+{
+  "name": "Tour Schedule",
+  "cardId": "b4e92058-ea77-43a6-af6b-858fd73e5750",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Medium",
+    "Quest"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you complete a quest on any item, gain a Skill from another Hero"
+  ],
+  "enchants": {
+    "Golden": "At the start of each day, an item permanently gains 3 value",
+    "Heavy": "At the start of each day, an item permanently gains 0.2 Slow duration",
+    "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
+    "Turbo": "At the start of each day, an item permanently gains 0.2 Haste duration",
+    "Shielded": "At the start of each day, an item permanently gains 20 Shield",
+    "Restorative": "At the start of each day, an item permanently gains 20 Heal",
+    "Toxic": "At the start of each day, an item permanently gains 2 Poison",
+    "Fiery": "At the start of each day, an item permanently gains 2 Burn",
+    "Shiny": "Gain a second skill",
+    "Deadly": "At the start of each day, an item permanently gains 20% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "At the start of each day, an item permanently gains 20 Damage",
+    "Mossy": "At the start of each day, an item permanently gains 2 Regen"
+  },
+  "quests": {
+    "Visit or Fight a Gold-tier Encounter (1)": "When you sell this, upgrade your leftmost item of a lower tier",
+    "Visit or Fight a Diamond-tier Encounter (1)": "When you sell this, get an Enchanted item from another Hero",
+    "Visit or Fight a Legendary-tier Encounter (1)": "When you sell this, get 2 XP"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_2": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "quests": [
+      {},
+      {},
+      {}
+    ],
+    "enchants": {
+      "Golden": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      },
+      "Heavy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {},
+      "Deadly": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "CritReference"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

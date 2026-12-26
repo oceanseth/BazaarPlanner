@@ -1,0 +1,123 @@
+{
+  "name": "Quality over Quantity",
+  "cardId": "a3695c78-63e4-45a9-a2b9-9b2827325527",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Mak",
+    "Karnok",
+    "Stelle",
+    "Skill",
+    "Weapon",
+    "Lifesteal",
+    "Crit"
+  ],
+  "text": [
+    "If you have exactly one Weapon, it has Lifesteal and (5 » 10)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Lifesteal",
+          "Operation": "Add",
+          "Value": 100,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

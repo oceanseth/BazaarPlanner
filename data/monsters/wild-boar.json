@@ -1,0 +1,34 @@
+{
+  "id": "850d92a9-d1c5-4334-b046-4f2a1025b28d",
+  "name": "Wild Boar",
+  "day": 4,
+  "health": 650,
+  "skills": [
+    {
+      "name": "Feeding Frenzy",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Wildroot Amulet",
+      "tier": 1
+    },
+    {
+      "name": "Blueberry Pie",
+      "tier": 1
+    },
+    {
+      "name": "Wild Boar",
+      "tier": 1
+    },
+    {
+      "name": "Basket",
+      "tier": 1
+    },
+    {
+      "name": "Truffles",
+      "tier": 2
+    }
+  ]
+}

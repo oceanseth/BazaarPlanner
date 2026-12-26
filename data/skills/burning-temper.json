@@ -1,0 +1,85 @@
+{
+  "name": "Burning Temper",
+  "cardId": "13282f20-bc0e-400f-9c2f-13faf6abe13a",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "BurnReference",
+    "RageReference"
+  ],
+  "text": [
+    "While you are Enraged, your Burn items have +(5 » 10 » 15 » 20) Burn"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Enraged",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

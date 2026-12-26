@@ -1,0 +1,36 @@
+{
+  "name": "Red Envelope",
+  "cardId": "5ff845f5-6cb5-40b8-957f-8a6ae47c3962",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "EconomyReference"
+  ],
+  "text": [
+    "When you level up, get an Enchanted Spare Change"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

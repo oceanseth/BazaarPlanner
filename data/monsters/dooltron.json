@@ -1,0 +1,46 @@
+{
+  "id": "25f54463-2cca-419a-b0e8-8f5297896992",
+  "name": "Dooltron",
+  "day": 10,
+  "health": 3600,
+  "skills": [
+    {
+      "name": "Nanobot Construction",
+      "tier": 2
+    },
+    {
+      "name": "Electrified Hull",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "BLU-B33TL3",
+      "tier": 2
+    },
+    {
+      "name": "GRN-W4SP",
+      "tier": 2
+    },
+    {
+      "name": "BLK-SP1D3R",
+      "tier": 2
+    },
+    {
+      "name": "RED-F1R3FLY",
+      "tier": 2
+    },
+    {
+      "name": "YLW-M4NT1S",
+      "tier": 2
+    },
+    {
+      "name": "Z-Sword",
+      "tier": 2
+    },
+    {
+      "name": "Dooltron",
+      "tier": 2
+    }
+  ]
+}

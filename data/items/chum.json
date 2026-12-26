@@ -1,0 +1,129 @@
+{
+  "name": "Chum",
+  "cardId": "c7435ab5-dd8b-4c78-a5a4-6b2795dacaf3",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Small",
+    "Aquatic",
+    "Food",
+    "Crit"
+  ],
+  "cooldown": 4,
+  "ammo": null,
+  "text": [
+    "Your Aquatic and Food items gain (3 » 6 » 9 » 12)% Crit Chance",
+    "When you buy or upgrade this, get a Piranha"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Shiny": "...and Enchant the item with Shiny if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Radiant": "...and Enchant the item with Radiant if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "Custom_0": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 12
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Aquatic"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Food"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

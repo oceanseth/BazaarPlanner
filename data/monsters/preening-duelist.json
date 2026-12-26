@@ -1,0 +1,42 @@
+{
+  "id": "ae118438-c54d-4129-98d1-b576e4a4d380",
+  "name": "Preening Duelist",
+  "day": 5,
+  "health": 650,
+  "skills": [
+    {
+      "name": "All Talk",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Reroll Token",
+      "tier": 3
+    },
+    {
+      "name": "Powder Horn",
+      "tier": 1
+    },
+    {
+      "name": "Revolver",
+      "tier": 1
+    },
+    {
+      "name": "Cannonball",
+      "tier": 1
+    },
+    {
+      "name": "Pistol Sword",
+      "tier": 2
+    },
+    {
+      "name": "Throwing Knives",
+      "tier": 2
+    },
+    {
+      "name": "Gunpowder",
+      "tier": 1
+    }
+  ]
+}

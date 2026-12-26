@@ -1,0 +1,152 @@
+{
+  "name": "Fortissimo",
+  "cardId": "cdb79ec7-7ce0-4151-b68a-c34ee53480dc",
+  "tier": 0,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Tempo",
+    "TempoReference"
+  ],
+  "text": [
+    "The first time an enemy falls below half Health each fight, gain (5 » 10 » 15 » 20) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 0,
+          "TempoApplyAmount": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "TempoApplyAmount": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "TempoApplyAmount": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "TempoApplyAmount": 20
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Opponent",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Opponent"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Opponent",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Opponent"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

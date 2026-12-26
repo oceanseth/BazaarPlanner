@@ -1,0 +1,93 @@
+{
+  "name": "Final Rage",
+  "cardId": "03533207-fccd-4363-a873-d324c91cabf1",
+  "tier": 3,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "RageReference",
+    "Cooldown"
+  ],
+  "text": [
+    "While you are Enraged, your rightmost item has its cooldown reduced by 2 second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2000,
+          "Custom_1": 2
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Enraged",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

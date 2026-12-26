@@ -11,9 +11,12 @@ export default {
     // An array of regexp pattern strings that are matched against all test paths
     testPathIgnorePatterns: [
         "/node_modules/",
-        "/import-lambda/"
+        "/import-lambda/",
+        "/.cache/"
     ],
     
+    modulePathIgnorePatterns: ["<rootDir>/.cache/"],
+
     // Automatically clear mock calls and instances between every test
     clearMocks: true,
     

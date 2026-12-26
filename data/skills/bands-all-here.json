@@ -1,0 +1,733 @@
+{
+  "name": "Band's All Here",
+  "cardId": "86fc344d-ee22-459d-b0f0-288fef2b051e",
+  "tier": 0,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Friend",
+    "Instrument",
+    "Tempo"
+  ],
+  "text": [
+    "At the start of each fight, gain (1 » 2 » 3 » 4) Tempo for each Instrument and Friend pair you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 0,
+          "Custom_2": 0,
+          "TempoApplyAmount": 0
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 2
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 2
+          }
+        ]
+      },
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 3
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 3
+          }
+        ]
+      },
+      "3": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 4
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 4
+          }
+        ]
+      },
+      "4": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 5
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 5
+          }
+        ]
+      },
+      "5": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 6
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 6
+          }
+        ]
+      },
+      "6": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 7
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 7
+          }
+        ]
+      },
+      "7": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 8
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 8
+          }
+        ]
+      },
+      "8": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 9
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 9
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Instrument"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 10
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Type",
+                    "CardType": "Item"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Friend"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 10
+          }
+        ]
+      },
+      "10": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "TempoApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "11": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Master Salesman",
+  "cardId": "b3c7f45e-23f3-44c8-adca-3ca99376e848",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Value"
+  ],
+  "text": [
+    "Your items have double value during combat"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "SellPrice",
+          "Operation": "Multiply",
+          "Value": 2,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "WorksIn": "CombatOnly"
+      }
+    }
+  }
+}

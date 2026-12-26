@@ -1,0 +1,169 @@
+{
+  "name": "Living Flame",
+  "cardId": "ab4d7a85-3eb2-43e8-aa11-f94581f5690f",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "BurnReference",
+    "Cooldown"
+  ],
+  "text": [
+    "The first time you fall below half Health, your Burn items' Cooldowns are halved"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0,
+          "Custom_1": 50
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

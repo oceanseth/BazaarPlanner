@@ -1,0 +1,42 @@
+{
+  "name": "Big Ego",
+  "cardId": "035a7356-9021-4ba9-8c87-6a88181660ea",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "Lifesteal"
+  ],
+  "text": [
+    "Your Weapons have Lifesteal"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Lifesteal",
+          "Operation": "Add",
+          "Value": 100,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

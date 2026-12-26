@@ -1,0 +1,46 @@
+{
+  "id": "c472b821-e68b-4567-b7e1-3e63f67936b3",
+  "name": "Mod Squad",
+  "day": 5,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Beautiful Friendship",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Raffle Ticket",
+      "tier": 2
+    },
+    {
+      "name": "First Aiden",
+      "tier": 1
+    },
+    {
+      "name": "Event Poster",
+      "tier": 2
+    },
+    {
+      "name": "Chris Army Knife",
+      "tier": 1
+    },
+    {
+      "name": "Bill Dozer",
+      "tier": 2
+    },
+    {
+      "name": "Bomb Squad",
+      "tier": 1
+    },
+    {
+      "name": "Char Cole",
+      "tier": 1
+    },
+    {
+      "name": "Crypto",
+      "tier": 2
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { Board } from './Board.js';
+import { RuleEngine } from './rules/RuleEngine.js';
 export class Battle {
     static id=0;
     static sandstormStartTime = 35000;
@@ -55,6 +56,7 @@ export class Battle {
         allItems.forEach(item => item.updateTriggerValuesElement());
         allBoards.forEach(board => board.updateHealthElement());
         allBoards.forEach(board => board.player.updateBattle(timeDiff));
+        RuleEngine.flush(this);
     }
 
     
@@ -87,6 +89,7 @@ export class Battle {
         this.sandstormTriggers.clear();
         this.battleInterval = null; // Clear the interval reference
         this.numTicks = 0;
+        RuleEngine.resetBattle(this);
         
         
         this.players.forEach(player => {
@@ -134,9 +137,11 @@ export class Battle {
         this.combatLogEntries = [];
         this.log("Battle started. Seed: " + this.battleSeed);
         
-        this.players.forEach(player => player.board.startBattle());
-        
         this.battleTimeDiff = 0;
+        this.players.forEach(player => player.board.startBattle());
+        RuleEngine.emit(this.players[0].board,{type:'FightStarted'});
+        RuleEngine.flush(this);
+
         this.battleInterval = setInterval(this.battleFunction, this.battleIntervalSpeed/this.battleIntervalSpeedMultiplier);
 
         // Update button
@@ -225,6 +230,7 @@ export class Battle {
             return;
         }
         this.battleTimeDiff += this.battleIntervalSpeed;
+        RuleEngine.tick(this);
         
         if(this.sandstormStartedTime==0 && this.battleTimeDiff >= Battle.sandstormStartTime ) {
             this.startSandstorm();
@@ -245,6 +251,7 @@ export class Battle {
         this.sandstormStartedTime = this.battleTimeDiff;
         this.sandstormTriggers.forEach(f=>f());
         this.log("The Sandstorm Begins!");
+        RuleEngine.emit(this.players[0].board,{type:'Sandstorm'});
     }
     battleRandom = (evaluateMe=false) =>{
         if (!this.battleRNG) {

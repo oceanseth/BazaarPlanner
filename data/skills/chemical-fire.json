@@ -1,0 +1,91 @@
+{
+  "name": "Chemical Fire",
+  "cardId": "3715da61-af37-49c6-aa7d-68804484b685",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Vanessa",
+    "Karnok",
+    "Skill",
+    "PoisonReference",
+    "BurnReference"
+  ],
+  "text": [
+    "Your items have +(2 » 4 » 6) Burn",
+    "Your items have +(2 » 4 » 6) Poison"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 4,
+          "Custom_1": 4
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6,
+          "Custom_1": 6
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PoisonApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Poison"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

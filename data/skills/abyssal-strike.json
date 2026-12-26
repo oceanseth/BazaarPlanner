@@ -1,0 +1,142 @@
+{
+  "name": "Abyssal Strike",
+  "cardId": "dab89eb6-be1a-4651-a4d8-44c2d2716569",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Aquatic"
+  ],
+  "text": [
+    "The first time you fall below half Health each fight, use your Aquatic items"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "ForceUse",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Aquatic"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

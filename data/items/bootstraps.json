@@ -1,0 +1,384 @@
+{
+  "name": "Bootstraps",
+  "cardId": "9c97827a-f6c3-4abd-b7c1-bc1b37cc82f0",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "Apparel",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "Every 50 you spend, upgrade an item of a lower tier"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Shiny": "...and Enchant the item with Shiny if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Radiant": "...and Enchant the item with Radiant if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 50,
+          "Custom_1": 0,
+          "Custom_2": 0,
+          "Custom_3": 0,
+          "UpgradeTargets": 1
+        },
+        "abilities": [
+          "0",
+          "2",
+          "4"
+        ],
+        "auras": [
+          "5",
+          "6"
+        ]
+      },
+      "Diamond": {
+        "attributes": {},
+        "abilities": [
+          "0",
+          "3",
+          "4"
+        ],
+        "auras": [
+          "5",
+          "6"
+        ]
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Gold",
+          "ChangeType": "Loss"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "AttributeChange",
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Gold",
+          "ChangeType": "Loss"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "Upgrade",
+          "InheritEnchantment": true,
+          "Target": {
+            "type": "Random",
+            "ExcludeSelf": true,
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_1",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": 50
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Tier",
+                "Tiers": [
+                  "Silver"
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "2": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Gold",
+          "ChangeType": "Loss"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "Upgrade",
+          "InheritEnchantment": true,
+          "Target": {
+            "type": "Random",
+            "ExcludeSelf": true,
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_1",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": 50
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Tier",
+                "Tiers": [
+                  "Gold"
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "3": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Gold",
+          "ChangeType": "Loss"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "Upgrade",
+          "InheritEnchantment": true,
+          "Target": {
+            "type": "Random",
+            "ExcludeSelf": true,
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_1",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": 50
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Tier",
+                "Tiers": [
+                  "Diamond"
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "4": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Gold",
+          "ChangeType": "Loss"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 50,
+          "AttributeType": "Custom_1",
+          "Operation": "Subtract",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_1",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": 50
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
+      }
+    },
+    "auras": {
+      "5": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "6": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

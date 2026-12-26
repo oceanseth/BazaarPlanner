@@ -1,0 +1,38 @@
+{
+  "id": "8cac11e0-0550-42be-bbfc-b18697e3369f",
+  "name": "Soda Swiller",
+  "day": 2,
+  "health": 300,
+  "skills": [
+    {
+      "name": "So Refreshing",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Spare Change",
+      "tier": 1
+    },
+    {
+      "name": "Energy Shot",
+      "tier": 1
+    },
+    {
+      "name": "Soda Machine",
+      "tier": 0
+    },
+    {
+      "name": "Birthday Cake",
+      "tier": 1
+    },
+    {
+      "name": "Bubble Gum",
+      "tier": 1
+    },
+    {
+      "name": "Coupon",
+      "tier": 2
+    }
+  ]
+}

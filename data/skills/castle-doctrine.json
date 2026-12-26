@@ -1,0 +1,130 @@
+{
+  "name": "Castle Doctrine",
+  "cardId": "c751b1b8-7128-4e06-8974-de5abca47634",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Property",
+    "Rage",
+    "RageReference"
+  ],
+  "text": [
+    "The first time any item is used each fight, for each Property you have, gain (15 » 30) Rage"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RageApplyAmount": 15,
+          "Custom_1": 0
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RageApplyAmount": 30
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "AllHands",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "ReferenceValue": {
+            "type": "CardAttribute",
+            "AttributeType": "RageApplyAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardCount",
+                "Target": {
+                  "type": "Section",
+                  "TargetSection": "SelfHand",
+                  "Conditions": {
+                    "type": "Tag",
+                    "Tags": [
+                      "Property"
+                    ],
+                    "Operator": "Any"
+                  }
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_1",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "AllHands",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_1",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

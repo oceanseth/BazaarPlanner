@@ -1,0 +1,39 @@
+{
+  "id": "6547a38e-d27f-4443-84bb-db8e04bae467",
+  "name": "Overwhelmed Student",
+  "day": 3,
+  "health": 300,
+  "skills": [
+    {
+      "name": "Crash Out",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Solar Drone",
+      "tier": 1
+    },
+    {
+      "name": "Drafting Table",
+      "tier": 1
+    },
+    {
+      "name": "Quill and Ink",
+      "tier": 0,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Coffee",
+      "tier": 1
+    },
+    {
+      "name": "Toaster",
+      "tier": 0
+    },
+    {
+      "name": "Fortune Cookie",
+      "tier": 1
+    }
+  ]
+}

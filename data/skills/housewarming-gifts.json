@@ -1,0 +1,27 @@
+{
+  "name": "Housewarming Gifts",
+  "cardId": "c149f8da-b64e-46f4-bf80-f6f4cae88fbc",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Property"
+  ],
+  "text": [
+    "When you sell a Property, get (1 » 2) Chocolate Bar and (1 » 2) Spare Change"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    }
+  }
+}

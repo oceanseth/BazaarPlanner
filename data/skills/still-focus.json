@@ -1,0 +1,57 @@
+{
+  "name": "Still Focus",
+  "cardId": "38eb79ab-a415-4a8b-ab61-5a7370397b59",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "RageReference",
+    "Charge"
+  ],
+  "text": [
+    "When you stop being Enraged, Charge your non-Weapons (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnrageEnded",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "None"
+            }
+          }
+        },
+        "Priority": "Highest",
+        "WorksIn": "CombatOnly"
+      }
+    }
+  }
+}

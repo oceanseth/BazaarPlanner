@@ -1,0 +1,480 @@
+{
+  "name": "Powder Horn",
+  "cardId": "03e4c71d-5317-4c35-a0fb-5348356edc03",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Small",
+    "Tool",
+    "AmmoReference"
+  ],
+  "cooldown": 3,
+  "ammo": null,
+  "text": [
+    "Reload the item to the right (1 » 2 » 3 » 4) Ammo"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use the Ammo item to the right, Slow an item 2 second(s)",
+    "Icy": "When you use the Ammo item to the right, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use the Ammo item to the right, Haste an item 2 second(s)",
+    "Shielded": "When you use the Ammo item to the right, Shield 10",
+    "Restorative": "When you use the Ammo item to the right, Heal 10",
+    "Toxic": "When you use the Ammo item to the right, Poison 1",
+    "Fiery": "When you use the Ammo item to the right, Burn 1",
+    "Shiny": "The Ammo item to the right has +1 Multicast",
+    "Deadly": "The Ammo item to the right has +30% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "When you use the Ammo item to the right, deal 10 Damage",
+    "Mossy": "When you use the Ammo item to the right, Regen 1"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 3000,
+          "Multicast": 1,
+          "ReloadAmount": 1,
+          "ReloadTargets": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "ReloadAmount": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "ReloadAmount": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ReloadAmount": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Reload",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "AmmoMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Lowest"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 2000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 2000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 10
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 10
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 1
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 1
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 30,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "AmmoMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 10
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 1
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

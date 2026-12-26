@@ -1,0 +1,65 @@
+{
+  "name": "E Minor",
+  "cardId": "d0918f4b-be51-462f-8007-226f460ee926",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "HealReference",
+    "RegenReference",
+    "Tempo"
+  ],
+  "text": [
+    "When you use a Heal or Regen item on an E Note, gain (1 » 2 » 3) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Tempo",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

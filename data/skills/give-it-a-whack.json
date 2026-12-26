@@ -1,0 +1,56 @@
+{
+  "name": "Give it a Whack",
+  "cardId": "32573ba4-0fd4-49fd-b217-d772efbd0745",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Tool",
+    "Charge"
+  ],
+  "text": [
+    "When you use a Tool, charge an adjacent item 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Tool"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Positional",
+            "Origin": "TriggerSource",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

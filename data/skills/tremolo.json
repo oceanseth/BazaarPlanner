@@ -1,0 +1,110 @@
+{
+  "name": "Tremolo",
+  "cardId": "a4f757c6-4042-4a57-ba20-62e520c5a461",
+  "tier": 0,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "BurnReference",
+    "Tempo"
+  ],
+  "text": [
+    "The first time you use a Burn item, gain (2 » 4 » 6 » 8) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 0,
+          "TempoApplyAmount": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "TempoApplyAmount": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "TempoApplyAmount": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "TempoApplyAmount": 8
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

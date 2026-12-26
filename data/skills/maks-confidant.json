@@ -1,0 +1,29 @@
+{
+  "name": "Mak's Confidant",
+  "cardId": "3bc339db-f463-4390-bf2e-31f2a5008b3f",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from Mak",
+    "Items from Mak cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

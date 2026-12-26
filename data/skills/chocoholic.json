@@ -1,0 +1,27 @@
+{
+  "name": "Chocoholic",
+  "cardId": "b2cc190c-ddbd-487c-b99a-ed21150b6c10",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Health"
+  ],
+  "text": [
+    "When you sell a Medium or Large item, get (1 » 2) Chocolate Bar(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    }
+  }
+}

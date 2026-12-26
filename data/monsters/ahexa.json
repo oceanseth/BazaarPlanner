@@ -1,0 +1,29 @@
+{
+  "id": "b511bd4d-5ad6-4f54-bc74-89622da4d956",
+  "name": "Ahexa",
+  "day": 4,
+  "health": 900,
+  "skills": [],
+  "items": [
+    {
+      "name": "Crypto",
+      "tier": 1
+    },
+    {
+      "name": "Rapid Injection System",
+      "tier": 1
+    },
+    {
+      "name": "Solar Farm",
+      "tier": 1
+    },
+    {
+      "name": "Virus",
+      "tier": 1
+    },
+    {
+      "name": "Crypto",
+      "tier": 1
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Ammo Stash",
+  "cardId": "52f43602-8404-4a38-9d16-b1845489851c",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Ammo"
+  ],
+  "text": [
+    "Your leftmost Ammo item has +(1 » 2 » 3 » 4) Max Ammo"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "AmmoMax",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "AmmoMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

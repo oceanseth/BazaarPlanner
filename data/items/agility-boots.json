@@ -1,0 +1,94 @@
+{
+  "name": "Agility Boots",
+  "cardId": "f98213d6-2c40-45a7-ac35-f5eca615d9cd",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Apparel",
+    "Crit",
+    "CritReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "Adjacent items have +(3 » 6 » 9 » 12)% Crit Chance",
+    "When you sell this, your items permanently gain (1 » 2 » 3 » 4)% Crit Chance"
+  ],
+  "enchants": {
+    "Shiny": "This has double Crit Chance bonus"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3,
+          "Custom_1": 9
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4,
+          "Custom_1": 12
+        }
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Shiny": {
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      }
+    }
+  }
+}

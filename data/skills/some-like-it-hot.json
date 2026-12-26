@@ -1,0 +1,42 @@
+{
+  "name": "Some Like It Hot",
+  "cardId": "b1b9ff21-32ac-436a-bd3c-120563b26bea",
+  "tier": 3,
+  "tags": [
+    "Jules",
+    "Skill",
+    "HeatedReference"
+  ],
+  "text": [
+    "Your Heated items are immune to Freeze"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 16
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentFreezeReduction",
+          "Operation": "Add",
+          "Value": 100,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Heated",
+              "ComparisonOperator": "NotEqual",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

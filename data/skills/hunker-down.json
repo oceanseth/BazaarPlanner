@@ -1,0 +1,58 @@
+{
+  "name": "Hunker Down",
+  "cardId": "369a6704-2727-4cea-be27-01b76c82df45",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "When the Sandstorm starts you take (25 » 50 » 75)% less Damage for the rest of the fight"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 25
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 50
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 75
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "Sandstorm"
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "PercentDamageReduction",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

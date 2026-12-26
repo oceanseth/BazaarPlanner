@@ -1,0 +1,52 @@
+{
+  "id": "f9e17ce4-c82d-44c2-8406-ad33277a3b1c",
+  "name": "Sergeant Suds",
+  "day": 7,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Clean Storefront",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Bar of Soap",
+      "tier": 2
+    },
+    {
+      "name": "Hogwash",
+      "tier": 2
+    },
+    {
+      "name": "Bar of Soap",
+      "tier": 1,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Bar of Soap",
+      "tier": 1,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Bar of Soap",
+      "tier": 1,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Bar of Soap",
+      "tier": 1,
+      "enchant": "Mossy"
+    },
+    {
+      "name": "Bar of Soap",
+      "tier": 1,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Bar of Soap",
+      "tier": 1,
+      "enchant": "Turbo"
+    }
+  ]
+}

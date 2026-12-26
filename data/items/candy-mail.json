@@ -1,0 +1,41 @@
+{
+  "name": "Candy Mail",
+  "cardId": "9b499211-2c75-4781-a0e2-a0dab7d5dc5a",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Medium",
+    "Food",
+    "ShieldReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the end of a fight with this, adjacent items permanently gain (20 » 40 » 60 » 80) Shield and permanently Destroy this"
+  ],
+  "enchants": {},
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 60
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 80
+        }
+      }
+    }
+  }
+}

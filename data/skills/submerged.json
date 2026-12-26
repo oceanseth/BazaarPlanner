@@ -1,0 +1,126 @@
+{
+  "name": "Submerged",
+  "cardId": "338b9fbe-0131-4d89-8661-13aa2dd0c9a1",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Weapon",
+    "Aquatic",
+    "DamageReference",
+    "ShieldReference"
+  ],
+  "text": [
+    "Your items have +(5 » 10 » 15) Damage and (5 » 10 » 15) Shield for each Aquatic item you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 5,
+          "Custom_1": 5
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10,
+          "Custom_1": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15,
+          "Custom_1": 15
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Aquatic"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Aquatic"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

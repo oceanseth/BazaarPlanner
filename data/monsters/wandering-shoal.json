@@ -1,0 +1,48 @@
+{
+  "id": "a04b33a7-eb29-456a-9a7c-63dd8553b872",
+  "name": "Wandering Shoal",
+  "day": 8,
+  "health": 2550,
+  "skills": [
+    {
+      "name": "Thick Hide",
+      "tier": 3
+    },
+    {
+      "name": "Improved Toxins",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Electric Eels",
+      "tier": 2
+    },
+    {
+      "name": "Catfish",
+      "tier": 2
+    },
+    {
+      "name": "Jellyfish",
+      "tier": 2
+    },
+    {
+      "name": "Piranha",
+      "tier": 2,
+      "enchant": "Turbo"
+    },
+    {
+      "name": "Amber",
+      "tier": 2
+    },
+    {
+      "name": "Seaweed",
+      "tier": 2,
+      "enchant": "Heavy"
+    },
+    {
+      "name": "Pufferfish",
+      "tier": 2
+    }
+  ]
+}

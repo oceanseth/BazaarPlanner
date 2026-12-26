@@ -1,0 +1,29 @@
+{
+  "name": "Stelle's Supplier",
+  "cardId": "aff2654a-a1d4-4c04-8438-4e3f18e136cd",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Mak",
+    "Jules",
+    "Karnok",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from Stelle",
+    "Items from Stelle cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

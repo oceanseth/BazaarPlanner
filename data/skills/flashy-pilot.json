@@ -1,0 +1,76 @@
+{
+  "name": "Flashy Pilot",
+  "cardId": "a03e4ce6-4480-4edc-b612-8e1f6700cc26",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Stelle",
+    "Skill",
+    "Vehicle",
+    "Crit"
+  ],
+  "text": [
+    "When you use a Vehicle, your items gain (3 » 6 » 9)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Vehicle"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

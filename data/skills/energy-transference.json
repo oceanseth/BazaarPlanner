@@ -1,0 +1,52 @@
+{
+  "name": "Energy Transference",
+  "cardId": "5ce84084-380c-4d9d-94ab-cfbfaa1d0bc2",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Charge"
+  ],
+  "text": [
+    "When you Destroy an item, Charge an item (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "ChargeTargets": 1,
+          "ChargeAmount": 1000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedDestruction",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

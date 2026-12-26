@@ -1,0 +1,34 @@
+{
+  "name": "Honorary Dragons",
+  "cardId": "a7c6f539-745b-4989-b564-af5d0f750b67",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Dragon"
+  ],
+  "text": [
+    "Your items are Dragons"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Dragon"
+          ],
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        }
+      }
+    }
+  }
+}

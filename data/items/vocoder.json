@@ -1,0 +1,441 @@
+{
+  "name": "Vocoder",
+  "cardId": "98aa3e24-d793-408b-b20b-8ce98cd4708b",
+  "tier": 0,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "Tool",
+    "Tech",
+    "Haste",
+    "TempoReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you spend Tempo, Haste an item (1 » 2 » 3 » 4) second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you spend Tempo, Slow 1 item 1 second(s)",
+    "Icy": "When you spend Tempo, Freeze an item 0.5 second(s)",
+    "Turbo": "This has double Haste",
+    "Shielded": "When you spend Tempo, Shield 20",
+    "Restorative": "When you spend Tempo, Heal 20",
+    "Toxic": "When you spend Tempo, Poison 2",
+    "Fiery": "When you spend Tempo, Burn 2",
+    "Shiny": "When you spend Tempo, Haste an item (1 » 2 » 3 » 4) second(s)",
+    "Deadly": "Your items have +20% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "When you spend Tempo, deal 20 Damage",
+    "Mossy": "When you spend Tempo, Regen 2"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "HasteAmount": 1000,
+          "HasteTargets": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "HasteAmount": 2000
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "HasteAmount": 3000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 4000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          },
+          "AttributeType": "Tempo",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 20
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 20
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 2
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 2
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 20,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "CanCrit"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 20
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Tempo",
+              "ChangeType": "Loss"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 2
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Pop-Up Shop",
+  "cardId": "4d8b7111-c324-4558-af3c-d7c8df61618d",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Toy",
+    "Apparel",
+    "Cooldown"
+  ],
+  "text": [
+    "Your Toys' and Apparel Cooldowns are reduced by (5 » 10)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Toy",
+                "Apparel"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

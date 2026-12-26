@@ -1,0 +1,141 @@
+{
+  "name": "Sharpshooter",
+  "cardId": "3865bde8-45b8-49d6-8945-0453c24251a9",
+  "tier": 3,
+  "tags": [
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Dooley",
+    "Vanessa",
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "Crit"
+  ],
+  "text": [
+    "Your leftmost and rightmost Weapons have +10% Crit Chance",
+    "If you only have one Weapon, it has double Crit Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageCrit",
+          "Operation": "Add",
+          "Value": 100,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

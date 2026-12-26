@@ -1,0 +1,350 @@
+{
+  "name": "Mirror",
+  "cardId": "3172cda6-0ebd-4663-a6d6-f72a3d7c4b2c",
+  "tier": 2,
+  "tags": [
+    "Mak",
+    "Medium",
+    "Relic"
+  ],
+  "cooldown": 3,
+  "ammo": null,
+  "text": [
+    "Transform into a copy of the item to the left if able"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant it with Golden if able",
+    "Heavy": "...and Enchant it with Heavy if able",
+    "Icy": "...and Enchant it with Icy if able",
+    "Turbo": "...and Enchant it with Turbo if able",
+    "Shielded": "...and Enchant it with Shielded if able",
+    "Restorative": "...and Enchant it with Restorative if able",
+    "Toxic": "...and Enchant it with Toxic if able",
+    "Fiery": "...and Enchant it with Fiery if able",
+    "Shiny": "...and Enchant it with Shiny if able",
+    "Deadly": "...and Enchant it with Deadly if able",
+    "Radiant": "...and Enchant it with Radiant if able",
+    "Obsidian": "...and Enchant it with Obsidian if able",
+    "Mossy": "...and Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 3000,
+          "Multicast": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "MirrorTransform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterTarget",
+                    "Target": {
+                      "type": "Positional",
+                      "Origin": "Self",
+                      "TargetMode": "LeftCard",
+                      "Conditions": {
+                        "type": "And",
+                        "Conditions": [
+                          {
+                            "type": "Size",
+                            "Sizes": [
+                              "Medium"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "Limit": 1,
+                "RandomWeight": 95
+              }
+            ],
+            "SelectionMethod": "Random",
+            "Limit": 1,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Medium"
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "MirrorTransform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterTarget",
+                    "Target": {
+                      "type": "Positional",
+                      "Origin": "Self",
+                      "TargetMode": "LeftCard",
+                      "Conditions": {
+                        "type": "And",
+                        "Conditions": [
+                          {
+                            "type": "Size",
+                            "Sizes": [
+                              "Medium"
+                            ]
+                          },
+                          {
+                            "type": "Attribute",
+                            "Attribute": "Tiny",
+                            "ComparisonOperator": "Equal",
+                            "ComparisonValue": 0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "Limit": 1,
+                "RandomWeight": 95
+              }
+            ],
+            "SelectionMethod": "Random",
+            "Limit": 1,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "Size",
+                    "Sizes": [
+                      "Medium"
+                    ]
+                  },
+                  {
+                    "type": "Attribute",
+                    "Attribute": "Tiny",
+                    "ComparisonOperator": "Equal",
+                    "ComparisonValue": 0
+                  }
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "2": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "MirrorTransform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterTarget",
+                    "Target": {
+                      "type": "Positional",
+                      "Origin": "Self",
+                      "TargetMode": "LeftCard",
+                      "Conditions": {
+                        "type": "And",
+                        "Conditions": [
+                          {
+                            "type": "Size",
+                            "Sizes": [
+                              "Small"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "Limit": 1,
+                "RandomWeight": 95
+              }
+            ],
+            "SelectionMethod": "Random",
+            "Limit": 1,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Small"
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          },
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

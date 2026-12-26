@@ -1,0 +1,87 @@
+{
+  "name": "Sharpened Steel",
+  "cardId": "813b4dd8-3fd3-4824-be6e-bce2b1f175a3",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "Crit",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Weapon, adjacent items gain (3 » 6 » 9 » 12)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 12
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "TriggerSource",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

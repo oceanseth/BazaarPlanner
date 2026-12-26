@@ -1,0 +1,79 @@
+{
+  "name": "Improvised Weaponry",
+  "cardId": "3510040e-9d43-4e2a-867e-96cc6740a139",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Mak",
+    "Jules",
+    "Karnok",
+    "TheDragons",
+    "Stelle",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "CritReference"
+  ],
+  "text": [
+    "When you Crit, your items gain (5 » 10 » 15) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardCritted",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

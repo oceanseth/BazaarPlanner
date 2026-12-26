@@ -1,0 +1,38 @@
+{
+  "id": "8eb6cf35-27ab-4726-b9f7-05133a4b94b8",
+  "name": "Hellbilly",
+  "day": 4,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Left-Handed",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Med Kit",
+      "tier": 2
+    },
+    {
+      "name": "Haladie",
+      "tier": 1
+    },
+    {
+      "name": "Ganjo",
+      "tier": 1
+    },
+    {
+      "name": "Double Barrel",
+      "tier": 1
+    },
+    {
+      "name": "Scrap",
+      "tier": 3
+    },
+    {
+      "name": "Crash Site Ticket",
+      "tier": 4
+    }
+  ]
+}

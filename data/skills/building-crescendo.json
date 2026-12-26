@@ -1,0 +1,69 @@
+{
+  "name": "Building Crescendo",
+  "cardId": "3735516a-1517-40fe-b158-9ccee3758fef",
+  "tier": 2,
+  "tags": [
+    "Jules",
+    "Vanessa",
+    "Dooley",
+    "Stelle",
+    "Mak",
+    "Karnok",
+    "Pygmalien",
+    "TheDragons",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "When you use an item, your items gain (1 » 2)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

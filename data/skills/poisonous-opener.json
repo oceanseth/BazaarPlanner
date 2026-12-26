@@ -1,0 +1,106 @@
+{
+  "name": "Poisonous Opener",
+  "cardId": "9d7c0a60-c957-4513-81d8-2ba957b58fb1",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Mak",
+    "Skill",
+    "Poison"
+  ],
+  "text": [
+    "The first time you use a large item, Poison (20 » 40 » 60)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "PoisonApplyAmount": 20,
+          "Custom_0": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "PoisonApplyAmount": 40
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "PoisonApplyAmount": 60
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerPoisonApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

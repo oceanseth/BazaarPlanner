@@ -1,0 +1,55 @@
+{
+  "id": "224ba8a9-3781-4403-8bfc-527b4e64b8aa",
+  "name": "Viper Tyrant",
+  "day": 7,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Poison Tyrant",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Gland",
+      "tier": 1
+    },
+    {
+      "name": "Extract",
+      "tier": 1
+    },
+    {
+      "name": "Venom",
+      "tier": 1
+    },
+    {
+      "name": "Fang",
+      "tier": 1,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Basilisk Fang",
+      "tier": 2
+    },
+    {
+      "name": "Venom",
+      "tier": 1
+    },
+    {
+      "name": "Copper Ed",
+      "tier": 2
+    },
+    {
+      "name": "Noxious Potion",
+      "tier": 0
+    },
+    {
+      "name": "Extract",
+      "tier": 1
+    },
+    {
+      "name": "Gland",
+      "tier": 1
+    }
+  ]
+}

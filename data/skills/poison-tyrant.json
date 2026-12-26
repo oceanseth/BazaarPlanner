@@ -1,0 +1,50 @@
+{
+  "name": "Poison Tyrant",
+  "cardId": "b89ebdeb-1954-47c8-97fe-8cc3008f2a25",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Regen",
+    "PoisonReference"
+  ],
+  "text": [
+    "When you Poison, Regen (2 » 4)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RegenApplyAmount": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

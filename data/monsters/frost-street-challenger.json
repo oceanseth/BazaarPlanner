@@ -1,0 +1,34 @@
+{
+  "id": "55046a2f-f81e-4720-aefa-e74b14a06dad",
+  "name": "Frost Street Challenger",
+  "day": 3,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Snowstorm",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Icicle",
+      "tier": 1
+    },
+    {
+      "name": "Weights",
+      "tier": 0
+    },
+    {
+      "name": "Handaxe",
+      "tier": 1
+    },
+    {
+      "name": "Frozen Bludgeon",
+      "tier": 1
+    },
+    {
+      "name": "Snow Globe",
+      "tier": 1
+    }
+  ]
+}

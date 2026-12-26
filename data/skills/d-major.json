@@ -1,0 +1,20 @@
+{
+  "name": "D Major",
+  "cardId": "91749ebb-8785-4e39-adcc-be6034578319",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "ShieldReference"
+  ],
+  "text": [
+    "Shield items on D Notes have +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

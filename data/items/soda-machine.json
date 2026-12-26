@@ -1,0 +1,59 @@
+{
+  "name": "Soda Machine",
+  "cardId": "16005305-bce3-4cae-8c90-8b6560def112",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Medium",
+    "Property"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each hour, get a Beverage (Temporary Buffs)"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Shiny": "At the start of each hour, get an additional Beverage",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

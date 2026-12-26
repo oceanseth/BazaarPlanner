@@ -1,0 +1,59 @@
+{
+  "name": "Raffle Ticket",
+  "cardId": "3174b74a-9e67-4db7-ba98-0d4935b2586d",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Loot"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, get a random Enchanted Small item from any Hero"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0
+        }
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Deadly": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

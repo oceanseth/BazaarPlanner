@@ -1,0 +1,176 @@
+{
+  "name": "Expert Pilot",
+  "cardId": "5fca38e0-2144-422d-b9bd-85a3cd443215",
+  "tier": 0,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Vehicle",
+    "Weapon",
+    "Drone",
+    "DamageReference",
+    "ShieldReference"
+  ],
+  "text": [
+    "Your Vehicles and Drones have +(10 » 20 » 40 » 80) Damage and (10 » 20 » 40 » 80) Shield"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10,
+          "Custom_1": 10,
+          "Custom_2": 0
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20,
+          "Custom_1": 20
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 40,
+          "Custom_1": 40
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 80,
+          "Custom_1": 80
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": false
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Vehicle",
+                    "Drone"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": false
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Vehicle",
+                    "Drone"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

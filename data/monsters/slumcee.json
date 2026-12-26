@@ -1,0 +1,39 @@
+{
+  "id": "eccecbd7-1695-49a8-b82b-6e9e974c634a",
+  "name": "Slumcee",
+  "day": 5,
+  "health": 1550,
+  "skills": [
+    {
+      "name": "Virtuoso",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Pyrotechnics",
+      "tier": 2
+    },
+    {
+      "name": "Boom Mic",
+      "tier": 1,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Keytar",
+      "tier": 1
+    },
+    {
+      "name": "Chord Blaster",
+      "tier": 2
+    },
+    {
+      "name": "Visor",
+      "tier": 2
+    },
+    {
+      "name": "Rings",
+      "tier": 2
+    }
+  ]
+}

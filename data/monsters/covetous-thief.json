@@ -1,0 +1,38 @@
+{
+  "id": "66245d12-d5eb-4c08-9185-6ddaf626bbd3",
+  "name": "Covetous Thief",
+  "day": 2,
+  "health": 300,
+  "skills": [
+    {
+      "name": "Pickpocket",
+      "tier": 0
+    },
+    {
+      "name": "Keen Eye",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Safe",
+      "tier": 0
+    },
+    {
+      "name": "Shadowed Cloak",
+      "tier": 0
+    },
+    {
+      "name": "Concealed Dagger",
+      "tier": 0
+    },
+    {
+      "name": "Covetous Raven",
+      "tier": 0
+    },
+    {
+      "name": "Raffle Ticket",
+      "tier": 1
+    }
+  ]
+}

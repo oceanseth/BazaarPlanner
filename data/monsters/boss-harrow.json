@@ -1,0 +1,50 @@
+{
+  "id": "4ccdd72f-cfce-4ea6-9bda-caabd5b0fbf8",
+  "name": "Boss Harrow",
+  "day": 10,
+  "health": 2800,
+  "skills": [
+    {
+      "name": "Assault Focus",
+      "tier": 2
+    },
+    {
+      "name": "Strength",
+      "tier": 2
+    },
+    {
+      "name": "Keen Eye",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Weakpoint Detector",
+      "tier": 2
+    },
+    {
+      "name": "The Boss",
+      "tier": 4
+    },
+    {
+      "name": "Handaxe",
+      "tier": 1
+    },
+    {
+      "name": "Grappling Hook",
+      "tier": 1
+    },
+    {
+      "name": "Jitte",
+      "tier": 2
+    },
+    {
+      "name": "Katana",
+      "tier": 1
+    },
+    {
+      "name": "Bayonet",
+      "tier": 1
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Unwavering",
+  "cardId": "56450d16-bc69-43fd-bb89-4aff071cda29",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Shield"
+  ],
+  "text": [
+    "When you use an item, Shield (20 » 40)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "ShieldApplyAmount": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ShieldApplyAmount": 40
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "PlayerShieldApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Vital Reserve",
+  "cardId": "b6936741-8ec9-42f1-a6ec-d76061141f7d",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Mak",
+    "Jules",
+    "Skill",
+    "RegenReference"
+  ],
+  "text": [
+    "Your rightmost Regen item has +(2 » 4 » 6 » 8) Regen"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 8
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RegenApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Regen"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

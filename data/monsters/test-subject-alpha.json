@@ -1,0 +1,42 @@
+{
+  "id": "fd862d85-66cd-431f-a85a-07742cbc2e1b",
+  "name": "Test Subject Alpha",
+  "day": 10,
+  "health": 3050,
+  "skills": [
+    {
+      "name": "Toxic Fuel",
+      "tier": 2
+    },
+    {
+      "name": "Vital Reserve",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Venomous Dose",
+      "tier": 2
+    },
+    {
+      "name": "Fungal Spores",
+      "tier": 2
+    },
+    {
+      "name": "Rapid Injection System",
+      "tier": 2
+    },
+    {
+      "name": "Barbed Claws",
+      "tier": 2
+    },
+    {
+      "name": "Test Subject Alpha",
+      "tier": 2
+    },
+    {
+      "name": "Infused Bracers",
+      "tier": 2
+    }
+  ]
+}

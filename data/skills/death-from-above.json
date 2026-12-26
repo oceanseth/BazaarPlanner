@@ -1,0 +1,88 @@
+{
+  "name": "Death from Above",
+  "cardId": "ee9a5e52-4fe9-4999-9329-6aafe24a129e",
+  "tier": 1,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Flying",
+    "FlyingReference",
+    "RageReference",
+    "Charge"
+  ],
+  "text": [
+    "When you Enrage, (1 » 2 » 3) of your items start Flying, then Charge your Flying items 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 10,
+          "FlyingTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "FlyingTargets": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FlyingTargets": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

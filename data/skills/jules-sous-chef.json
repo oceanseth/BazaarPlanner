@@ -1,0 +1,29 @@
+{
+  "name": "Jules' Sous Chef",
+  "cardId": "2e70face-81e0-4d1e-8c03-3bcc3efc2625",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Mak",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from Jules",
+    "Items from Jules cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

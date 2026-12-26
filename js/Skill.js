@@ -55,7 +55,7 @@ export class Skill {
             console.log("Skill not found: " + name);
             return null;
         }
-        const skillData = skills[name];
+        const skillData = structuredClone(skills[name]);
         skillData.name = name;
         return new Skill(skillData, board);
     }
@@ -84,7 +84,7 @@ export class Skill {
         return this._myBoard;
     }
     clone(newBoard) {
-        const skillData = skills[this.name];
+        const skillData = structuredClone(skills[this.name]);
         skillData.tier = this.tier;
         skillData.name = this.name;
         skillData.text = this.text;
@@ -147,9 +147,9 @@ export class Skill {
 
         this.editor.querySelector('#editor-apply-text').onclick = () => {
             this.text = this.editor.querySelector('#editor-text').value
-                .split('.')
-                .filter(s => s.trim())
-                .map(s => s.trim() + '.');
+                .split('\n')
+                .map(s => s.trim())
+                .filter(Boolean);
             this.itemProxy.startItemData.text = this.text;
             this.editor.style.display = 'none';
             this.board.player.battle.resetBattle();

@@ -1,0 +1,76 @@
+{
+  "name": "Moth to a Flame",
+  "cardId": "529f2133-0d39-4827-9788-2b90c5356b7e",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Mak",
+    "TheDragons",
+    "Karnok",
+    "Skill",
+    "Regen",
+    "BurnReference"
+  ],
+  "text": [
+    "You have +Regen equal to half the Burn on an enemy"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 0
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "RegenApplyAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthRegen",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RegenApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "Burn",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Opponent"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

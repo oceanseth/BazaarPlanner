@@ -1,0 +1,154 @@
+{
+  "name": "Quicksilver",
+  "cardId": "4fb9fa4a-6250-4132-a7cb-9a4b874b0bdc",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Small"
+  ],
+  "cooldown": 3,
+  "ammo": null,
+  "text": [
+    "Transform into a copy of another Small, non-Legendary item you have",
+    "When you buy or upgrade this, get a Catalyst"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant it with Golden if able",
+    "Heavy": "...and Enchant it with Heavy if able",
+    "Icy": "...and Enchant it with Icy if able",
+    "Turbo": "...and Enchant it with Turbo if able",
+    "Shielded": "...and Enchant it with Shielded if able",
+    "Restorative": "...and Enchant it with Restorative if able",
+    "Toxic": "...and Enchant it with Toxic if able",
+    "Fiery": "...and Enchant it with Fiery if able",
+    "Shiny": "...and Enchant it with Shiny if able",
+    "Deadly": "...and Enchant it with Deadly if able",
+    "Radiant": "...and Enchant it with Radiant if able",
+    "Obsidian": "...and Enchant it with Obsidian if able",
+    "Mossy": "...and Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 3000,
+          "Multicast": 1
+        }
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "MirrorTransform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterTarget",
+                    "Target": {
+                      "type": "Random",
+                      "TargetSection": "SelfHand",
+                      "Conditions": {
+                        "type": "And",
+                        "Conditions": [
+                          {
+                            "type": "Id",
+                            "Id": "4fb9fa4a-6250-4132-a7cb-9a4b874b0bdc",
+                            "IsNot": true
+                          },
+                          {
+                            "type": "Size",
+                            "Sizes": [
+                              "Small"
+                            ]
+                          },
+                          {
+                            "type": "Tier",
+                            "Tiers": [
+                              "Legendary"
+                            ],
+                            "IsNot": true
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "Limit": 1,
+                "RandomWeight": 95
+              }
+            ],
+            "SelectionMethod": "Random",
+            "Limit": 1,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Random",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Small"
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

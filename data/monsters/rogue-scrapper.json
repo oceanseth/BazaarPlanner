@@ -1,0 +1,38 @@
+{
+  "id": "1eabe08b-2949-407d-b22d-c6e579e0cd14",
+  "name": "Rogue Scrapper",
+  "day": 2,
+  "health": 300,
+  "skills": [
+    {
+      "name": "Rust",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Scrap",
+      "tier": 1
+    },
+    {
+      "name": "Gearnola Bar",
+      "tier": 1
+    },
+    {
+      "name": "Junkyard Club",
+      "tier": 1
+    },
+    {
+      "name": "Junkyard Repairbot",
+      "tier": 1
+    },
+    {
+      "name": "Barbed Wire",
+      "tier": 0
+    },
+    {
+      "name": "Med Kit",
+      "tier": 2
+    }
+  ]
+}

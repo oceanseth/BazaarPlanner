@@ -1,0 +1,73 @@
+{
+  "name": "Knife Tricks",
+  "cardId": "b3c4ed70-958a-42e5-b4d4-16b27c03ac54",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "Cooldown",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Weapon, reduce its Cooldown by 4%"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "TriggerSource"
+          }
+        }
+      }
+    }
+  }
+}

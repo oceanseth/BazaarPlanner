@@ -1,0 +1,120 @@
+{
+  "name": "Hypnotic Drain",
+  "cardId": "09f668a1-82f6-42d5-94fa-88af3568edd8",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "Freeze",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Weapon with Lifesteal, Freeze a Smaller item 2 second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "FreezeAmount": 2000,
+          "FreezeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Medium"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "Lifesteal",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small"
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "Lifesteal",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small",
+                "Medium"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

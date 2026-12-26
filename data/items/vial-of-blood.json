@@ -1,0 +1,73 @@
+{
+  "name": "Vial of Blood",
+  "cardId": "08bb5055-bd8d-4f86-bff6-24f8cb47f509",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Small",
+    "Loot",
+    "Experience"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, gain (1 » 2 » 4) XP"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Shiny": "This has double experience bonus"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

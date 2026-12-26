@@ -1,0 +1,71 @@
+{
+  "name": "Target Acquisition",
+  "cardId": "1e65b121-c928-4147-8a76-34a495e7bbb2",
+  "tier": 0,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "Your Flying items have +(5 » 10 » 15 » 20)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 1
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

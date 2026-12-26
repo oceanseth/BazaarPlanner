@@ -1,0 +1,78 @@
+{
+  "name": "Loaded Fury",
+  "cardId": "a80d8cc7-3472-45cb-ac33-11fe7e583e42",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Weapon",
+    "Ammo",
+    "DamageReference"
+  ],
+  "text": [
+    "Your items have +(2 » 4) Damage for each ammo on your items"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttributeAggregate",
+            "AttributeType": "Ammo",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

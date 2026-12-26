@@ -1,0 +1,42 @@
+{
+  "id": "4b69c9fd-cf2d-4197-9b06-0327a5849041",
+  "name": "Stew",
+  "day": 8,
+  "health": 1700,
+  "skills": [
+    {
+      "name": "Anything to Win",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Dragon's Breath Mints",
+      "tier": 1
+    },
+    {
+      "name": "Black Pepper",
+      "tier": 2
+    },
+    {
+      "name": "Oven Mitts",
+      "tier": 1
+    },
+    {
+      "name": "Cauldron",
+      "tier": 1
+    },
+    {
+      "name": "Pickled Peppers",
+      "tier": 2
+    },
+    {
+      "name": "Hot Sauce",
+      "tier": 2
+    },
+    {
+      "name": "Scorchpepper",
+      "tier": 1
+    }
+  ]
+}

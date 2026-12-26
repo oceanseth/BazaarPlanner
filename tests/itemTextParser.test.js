@@ -119,8 +119,15 @@ describe('Item Text Parser Tests', () => {
         console.log = originalConsoleLog;
     });
 
+    // Cards with rules never use the text parser; the all*.test.js files put those through real fights.
+    test('every card has rules or text', () => {
+        const empty = [...Object.values(items), ...Object.values(skills)].filter(c => !c.rules && !c.text?.length);
+        expect(empty.map(c => c.name)).toEqual([]);
+    });
+
     // Test each item individually
     Object.entries(items).forEach(([itemName, itemData]) => {
+        if(itemData.rules) return;
         if(ItemFunction.doNothingItemNames.includes(itemName)) return;
         if(ItemFunction.items.get(itemName)) return;
         
@@ -272,6 +279,7 @@ describe('Item Text Parser Tests', () => {
 
     // Test each skill individually
     Object.entries(skills).forEach(([skillName, skillData]) => {
+        if(skillData.rules) return;
         if(ItemFunction.items.get(skillName)) return;
         
         test(`Skill: ${skillName} should parse all text patterns without errors`, () => {

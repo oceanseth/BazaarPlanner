@@ -1,0 +1,73 @@
+{
+  "name": "Walk-in Clinic",
+  "cardId": "65a77e2d-6c13-46c2-ae28-c521502a8be3",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Mak",
+    "Jules",
+    "Skill",
+    "RegenReference"
+  ],
+  "text": [
+    "Your leftmost Regen item has +(2 » 4 » 6 » 8) Regen"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 8
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RegenApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Regen"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

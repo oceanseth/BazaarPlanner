@@ -1,0 +1,46 @@
+{
+  "id": "1e1f7b6d-746b-44d5-9906-fff137c75ef1",
+  "name": "Trash Titan",
+  "day": 10,
+  "health": 2750,
+  "skills": [
+    {
+      "name": "Juggler",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Venom",
+      "tier": 1
+    },
+    {
+      "name": "Emerald",
+      "tier": 1
+    },
+    {
+      "name": "Catalyst",
+      "tier": 2
+    },
+    {
+      "name": "Junkyard Lance",
+      "tier": 3
+    },
+    {
+      "name": "Hemlock",
+      "tier": 0
+    },
+    {
+      "name": "Ectoplasm",
+      "tier": 3
+    },
+    {
+      "name": "Ectoplasm",
+      "tier": 3
+    },
+    {
+      "name": "Venomander",
+      "tier": 2
+    }
+  ]
+}

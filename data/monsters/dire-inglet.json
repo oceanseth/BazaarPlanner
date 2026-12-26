@@ -1,0 +1,48 @@
+{
+  "id": "78139f32-94b1-4dc6-9ef0-374c3c8863a7",
+  "name": "Dire Inglet",
+  "day": 6,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Aggressive",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Pelt",
+      "tier": 2
+    },
+    {
+      "name": "Broken Shackles",
+      "tier": 1
+    },
+    {
+      "name": "Claws",
+      "tier": 1
+    },
+    {
+      "name": "Fang",
+      "tier": 1,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Fang",
+      "tier": 1,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Claws",
+      "tier": 1
+    },
+    {
+      "name": "Eagle Talisman",
+      "tier": 1
+    },
+    {
+      "name": "Pelt",
+      "tier": 2
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "D Note",
+  "cardId": "bcad7f87-a591-4d4d-9d65-c2fed1994280",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "ShieldReference",
+    "SpawnMusicNote"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, get a D Note if able",
+    "Then get an Enchanted small Shield item from any Hero"
+  ],
+  "enchants": {
+    "Golden": "... with Golden",
+    "Heavy": "... with Heavy",
+    "Icy": "... with Icy",
+    "Turbo": "... with Turbo",
+    "Shielded": "... with Shielded",
+    "Restorative": "... with Restorative",
+    "Toxic": "... with Toxic",
+    "Mossy": "... with Mossy",
+    "Fiery": "... with Fiery",
+    "Shiny": "... with Shiny",
+    "Deadly": "... with Deadly",
+    "Radiant": "... with Radiant",
+    "Obsidian": "... with Obsidian"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1,
+          "SellPrice": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Mossy": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {}
+    }
+  }
+}

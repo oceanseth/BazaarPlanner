@@ -1,0 +1,39 @@
+{
+  "name": "Arbitrage",
+  "cardId": "113091ab-c543-4745-9dc4-18ab1cdfb3b8",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Mak",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "EconomyReference"
+  ],
+  "text": [
+    "Your rerolls cost (1 » 2 » 3) less Gold"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    }
+  }
+}

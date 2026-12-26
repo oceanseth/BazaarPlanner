@@ -1,0 +1,60 @@
+{
+  "name": "Playing with Fire",
+  "cardId": "4eebf47e-9472-4d53-86f6-998e8401791c",
+  "tier": 3,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Toy",
+    "BurnReference"
+  ],
+  "text": [
+    "At the start of each fight, enchant your rightmost non-Enchanted Toy with Fiery"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "EnchantTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "Enchant",
+          "Enchantment": "Fiery",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HasEnchantment"
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Toy"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

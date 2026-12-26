@@ -1,0 +1,527 @@
+{
+  "name": "Holsters",
+  "cardId": "2aab9da1-bfd1-4f3f-8cda-69f3c909158b",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Small",
+    "Apparel",
+    "Tool",
+    "Haste"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each fight, Haste your Small items 2 second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "At the start of each fight, Slow an enemy item 1 second(s)",
+    "Icy": "At the start of each fight, Freeze an item 0.5 second(s)",
+    "Turbo": "This Hastes for twice as long",
+    "Shielded": "At the start of each fight, Shield equal to 10% of your Max Health",
+    "Restorative": "At the start of each fight, gain 10% Max Health",
+    "Toxic": "At the start of each fight, Poison 10",
+    "Fiery": "At the start of each fight, Burn 10",
+    "Deadly": "Your Small items have +30% Crit Chance",
+    "Shiny": "This Hastes twice",
+    "Radiant": "At the start of each fight, your other Small items become immune to Freeze, Slow and Destroy 6 seconds",
+    "Obsidian": "At the start of each fight, deal Damage equal to 10% of your Max Health",
+    "Mossy": "At the start of each fight, Regen 10"
+  },
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HasteAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerModifyAttribute",
+              "AttributeType": "HealthMax",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HealthReference"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 10
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 10
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 30,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Size",
+                      "Sizes": [
+                        "Small"
+                      ]
+                    },
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Shiny": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Size",
+                      "Sizes": [
+                        "Small"
+                      ]
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Radiant": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 100,
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Duration": {
+                "type": "CombatDuration",
+                "DurationInMs": 6000
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Size",
+                      "Sizes": [
+                        "Small"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 100,
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Duration": {
+                "type": "CombatDuration",
+                "DurationInMs": 6000
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Size",
+                      "Sizes": [
+                        "Small"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e3": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "DestroyImmunity",
+              "Operation": "Add",
+              "Duration": {
+                "type": "CombatDuration",
+                "DurationInMs": 6000
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Size",
+                      "Sizes": [
+                        "Small"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 0
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "FightStarted"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 10
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

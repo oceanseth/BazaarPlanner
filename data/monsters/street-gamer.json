@@ -1,0 +1,42 @@
+{
+  "id": "4101117c-9cb0-480e-bfac-814da069ec80",
+  "name": "Street Gamer",
+  "day": 3,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Small Refresh",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Rin Chibi",
+      "tier": 1
+    },
+    {
+      "name": "Red Piggles R",
+      "tier": 1
+    },
+    {
+      "name": "Premium Red Piggles",
+      "tier": 1
+    },
+    {
+      "name": "Piggles",
+      "tier": 1
+    },
+    {
+      "name": "Piggles Protectors",
+      "tier": 1
+    },
+    {
+      "name": "Yellow Piggles L",
+      "tier": 1
+    },
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    }
+  ]
+}

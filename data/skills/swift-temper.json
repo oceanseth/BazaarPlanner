@@ -1,0 +1,53 @@
+{
+  "name": "Swift Temper",
+  "cardId": "8816d65b-eb4e-41e7-830e-42a0e35a1e2d",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "RageReference",
+    "Haste"
+  ],
+  "text": [
+    "When you Enrage, Haste your items (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "HasteAmount": 1000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

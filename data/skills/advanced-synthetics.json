@@ -1,0 +1,178 @@
+{
+  "name": "Advanced Synthetics",
+  "cardId": "663ca415-c46a-46d1-8f63-c04080fb6a30",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Stelle",
+    "Skill",
+    "Level"
+  ],
+  "text": [
+    "When you Level Up or upgrade this, upgrade a lower tier item"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "UpgradeTargets": 1
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {},
+        "abilities": [
+          "1"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {},
+        "abilities": [
+          "2"
+        ],
+        "auras": []
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "Or",
+          "Triggers": [
+            {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Level",
+              "ChangeType": "Gain"
+            },
+            {
+              "type": "CardPurchased",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            {
+              "type": "CardUpgraded",
+              "Subject": {
+                "type": "Self"
+              },
+              "ExcludeFusion": true
+            }
+          ]
+        },
+        "Action": {
+          "type": "Upgrade",
+          "InheritEnchantment": true,
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze"
+              ]
+            }
+          }
+        },
+        "Priority": "Low"
+      },
+      "1": {
+        "Trigger": {
+          "type": "Or",
+          "Triggers": [
+            {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Level",
+              "ChangeType": "Gain"
+            },
+            {
+              "type": "CardPurchased",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            {
+              "type": "CardUpgraded",
+              "Subject": {
+                "type": "Self"
+              },
+              "ExcludeFusion": true
+            }
+          ]
+        },
+        "Action": {
+          "type": "Upgrade",
+          "InheritEnchantment": true,
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver"
+              ]
+            }
+          }
+        },
+        "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "Or",
+          "Triggers": [
+            {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Level",
+              "ChangeType": "Gain"
+            },
+            {
+              "type": "CardPurchased",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            {
+              "type": "CardUpgraded",
+              "Subject": {
+                "type": "Self"
+              },
+              "ExcludeFusion": true
+            }
+          ]
+        },
+        "Action": {
+          "type": "Upgrade",
+          "InheritEnchantment": true,
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Tier",
+              "Tiers": [
+                "Bronze",
+                "Silver",
+                "Gold"
+              ]
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Heavy Firepower",
+  "cardId": "e634860d-fec5-43c1-a6ca-a349450ae9c8",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Vanessa",
+    "Mak",
+    "Pygmalien",
+    "Stelle",
+    "Jules",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "If you have 5 or fewer items, your items have +(25 » 50 » 75) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 25
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 50
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 75
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand"
+            },
+            "Comparison": "LessThanOrEqual",
+            "Amount": 5
+          }
+        ]
+      }
+    }
+  }
+}

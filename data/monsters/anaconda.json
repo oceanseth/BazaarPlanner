@@ -1,0 +1,36 @@
+{
+  "id": "852c1d17-e82f-49b6-ade5-59328d5b2e99",
+  "name": "Anaconda",
+  "day": 9,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Honed In",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Anaconda",
+      "tier": 2
+    },
+    {
+      "name": "Hidden Lake",
+      "tier": 2
+    },
+    {
+      "name": "Fang",
+      "tier": 2,
+      "enchant": "Shiny"
+    },
+    {
+      "name": "Fang",
+      "tier": 2,
+      "enchant": "Shiny"
+    },
+    {
+      "name": "Assault Sigil",
+      "tier": 2
+    }
+  ]
+}

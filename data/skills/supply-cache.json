@@ -1,0 +1,35 @@
+{
+  "name": "Supply Cache",
+  "cardId": "546166b0-03bf-42e9-8370-9ad05d1f00c8",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Pygmalien",
+    "TheDragons",
+    "Karnok",
+    "Skill"
+  ],
+  "text": [
+    "At the start of each day, get a Loot item"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "96349563-bfb5-46ef-8dff-dbf1ff0d4196",
+  "name": "Eight Arm Davvy",
+  "day": 10,
+  "health": 8888,
+  "skills": [
+    {
+      "name": "Arms Race",
+      "tier": 3
+    },
+    {
+      "name": "Hyper Focus",
+      "tier": 3
+    },
+    {
+      "name": "Strength",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    },
+    {
+      "name": "Octopus",
+      "tier": 4,
+      "attributes": {
+        "DamageAmount": 50
+      }
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    },
+    {
+      "name": "Cutlass",
+      "tier": 2,
+      "attributes": {
+        "Tiny": 1
+      }
+    }
+  ]
+}

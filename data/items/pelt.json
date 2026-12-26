@@ -1,0 +1,112 @@
+{
+  "name": "Pelt",
+  "cardId": "fb41fdef-d83b-4674-8cb3-9a224aa8f84a",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Loot"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "Sells for Gold"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 5 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 5 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
+    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 5 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "SellPrice": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "SellPrice": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "SellPrice": 8
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Deadly": {},
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {}
+    }
+  }
+}

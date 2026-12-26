@@ -1,0 +1,111 @@
+{
+  "name": "Primal Energy",
+  "cardId": "a98aea6f-c1ee-4986-b6a1-7e6a5529199a",
+  "tier": 0,
+  "tags": [
+    "Dooley",
+    "Skill",
+    "Relic",
+    "Dinosaur",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Your leftmost Weapon is a Relic and your Dinosaurs and Relics have +(5 » 10 » 20 » 40) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Dinosaur"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Relic"
+          ],
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

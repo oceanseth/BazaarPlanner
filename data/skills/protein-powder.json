@@ -1,0 +1,38 @@
+{
+  "name": "Protein Powder",
+  "cardId": "5f63004e-26dd-460d-b359-38a84ffa66c1",
+  "tier": 0,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Food",
+    "Health"
+  ],
+  "text": [
+    "When you buy Food, gain (10 » 20 » 30 » 40) Max Health"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "Scrap Metal",
+  "cardId": "a167bf66-e29e-43d2-b30e-a480600c992d",
+  "tier": 2,
+  "tags": [
+    "Dooley",
+    "Medium",
+    "Cooldown",
+    "Quest"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, reduce your leftmost item's Cooldown by (3 » 6)%"
+  ],
+  "enchants": {
+    "Heavy": "When you sell this, your leftmost Slow item gains 1 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.5 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 1 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 25 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 25 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 5 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 5 Burn",
+    "Shiny": "This has double Cooldown reduction",
+    "Deadly": "When you sell this, your leftmost item gains 10% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 25 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 5 Regen"
+  },
+  "quests": {
+    "Buy 6 Tool or Tech items": "When you sell this, upgrade your leftmost item"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      }
+    },
+    "quests": [
+      {}
+    ],
+    "enchants": {
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {},
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {}
+    }
+  }
+}

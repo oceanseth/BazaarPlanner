@@ -1,0 +1,120 @@
+{
+  "name": "Loupe",
+  "cardId": "234ae6aa-b94b-456d-a2fb-f0cbcaa9c655",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Small",
+    "Tool",
+    "Value"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "Your Small items have +(1 » 2) value"
+  ],
+  "enchants": {
+    "Golden": "Your Small items have +1 value",
+    "Shiny": "Your Small items have +1 value"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "SellPrice",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Small"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHandAndStash",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHandAndStash",
+                "Conditions": {
+                  "type": "Size",
+                  "Sizes": [
+                    "Small"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      }
+    }
+  }
+}

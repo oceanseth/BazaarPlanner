@@ -1,0 +1,50 @@
+{
+  "id": "20863550-960f-4713-99eb-2ff2e4cfb3ef",
+  "name": "Morguloth",
+  "day": 10,
+  "health": 4700,
+  "skills": [
+    {
+      "name": "Jack of All Trades",
+      "tier": 2
+    },
+    {
+      "name": "Strength",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Cleaver",
+      "tier": 2
+    },
+    {
+      "name": "Box Cutter",
+      "tier": 3
+    },
+    {
+      "name": "Handaxe",
+      "tier": 3
+    },
+    {
+      "name": "Haladie",
+      "tier": 2
+    },
+    {
+      "name": "Chris Army Knife",
+      "tier": 2
+    },
+    {
+      "name": "Ritual Dagger",
+      "tier": 2
+    },
+    {
+      "name": "Sword of Swords",
+      "tier": 4
+    },
+    {
+      "name": "Lockbox",
+      "tier": 3
+    }
+  ]
+}

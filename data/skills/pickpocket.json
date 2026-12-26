@@ -1,0 +1,61 @@
+{
+  "name": "Pickpocket",
+  "cardId": "c5936035-d32a-4d82-8dfc-44deb993b5ea",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Gold"
+  ],
+  "text": [
+    "At the start of each fight, gain (1 » 2 » 3 » 4) Gold"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "Gold",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

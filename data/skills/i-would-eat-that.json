@@ -1,0 +1,62 @@
+{
+  "name": "I Would Eat That",
+  "cardId": "e8d23247-5164-4096-a4cc-db5bb2a5277d",
+  "tier": 2,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Food",
+    "Cooldown"
+  ],
+  "text": [
+    "Your leftmost item is a Food and has its cooldown reduced by (3 » 6)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Food"
+          ],
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard"
+          }
+        }
+      }
+    }
+  }
+}

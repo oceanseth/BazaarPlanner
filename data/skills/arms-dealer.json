@@ -1,0 +1,41 @@
+{
+  "name": "Arms Dealer",
+  "cardId": "560a532c-73f4-4edd-b197-0127e2ca4cc9",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "Health"
+  ],
+  "text": [
+    "When you buy a Weapon, gain (10 » 20 » 30 » 40) Max Health"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "25a7a800-1c64-4728-a4fe-eb5a3f3394a0",
+  "name": "Joyful Jack",
+  "day": 7,
+  "health": 1700,
+  "skills": [
+    {
+      "name": "Equivalent Exchange",
+      "tier": 3
+    },
+    {
+      "name": "Farm to Table",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Extract",
+      "tier": 2
+    },
+    {
+      "name": "Floor Spike",
+      "tier": 2
+    },
+    {
+      "name": "Poppy Field",
+      "tier": 2
+    },
+    {
+      "name": "Skewer",
+      "tier": 1
+    },
+    {
+      "name": "Pumpkin",
+      "tier": 1,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Black Rose",
+      "tier": 2,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    }
+  ]
+}

@@ -1,0 +1,644 @@
+{
+  "name": "Laboratory",
+  "cardId": "2289a804-892a-4e0a-bfb5-a73bba94dbb9",
+  "tier": 2,
+  "tags": [
+    "Mak",
+    "Large",
+    "Property",
+    "Charge"
+  ],
+  "cooldown": 4,
+  "ammo": null,
+  "text": [
+    "Enchant another non-Enchanted item",
+    "Charge your other Relics and Enchanted items (1 » 1.5) second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use a Relic or Enchanted item, Slow an item 1 second(s)",
+    "Icy": "When you use a Relic or Enchanted item, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use a Relic or Enchanted item, Haste an item 1 second(s)",
+    "Shielded": "When you use a Relic or Enchanted item, Shield 10",
+    "Restorative": "When you use a Relic or Enchanted item, Heal 10",
+    "Toxic": "When you use a Relic or Enchanted item, Poison 1",
+    "Fiery": "When you use a Relic or Enchanted item, Burn 1",
+    "Shiny": "This has double Charge",
+    "Deadly": "Your Relics and Enchanted items have +50% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "When you use a Relic or Enchanted item, deal 10 Damage",
+    "Mossy": "When you use a Relic or Enchanted item, Regen 1"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 10,
+          "EnchantTargets": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 1500
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "EnchantRandom",
+          "Enchantments": [
+            {
+              "Enchantment": "Heavy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Icy",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Turbo",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shielded",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Restorative",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Toxic",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Mossy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Fiery",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shiny",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Deadly",
+              "Weight": 20
+            },
+            {
+              "Enchantment": "Radiant",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Obsidian",
+              "Weight": 10
+            }
+          ],
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Random",
+            "ExcludeSelf": true,
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HasEnchantment"
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Relic"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 10
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 10
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 1
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 1
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ChargeAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HasEnchantment",
+                          "IsNot": true
+                        },
+                        {
+                          "type": "Tag",
+                          "Tags": [
+                            "Relic"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 10
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true,
+                "Conditions": {
+                  "type": "Or",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Relic"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 1
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

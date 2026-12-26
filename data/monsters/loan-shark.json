@@ -1,0 +1,41 @@
+{
+  "id": "d50543f3-132c-4c43-9230-50a5e96087d9",
+  "name": "Loan Shark",
+  "day": 6,
+  "health": 1550,
+  "skills": [
+    {
+      "name": "Power Broker",
+      "tier": 1
+    },
+    {
+      "name": "Crashing Waves",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Sharkray",
+      "tier": 2
+    },
+    {
+      "name": "Sharkclaws",
+      "tier": 1
+    },
+    {
+      "name": "Sharkclaws",
+      "tier": 1
+    },
+    {
+      "name": "ATM",
+      "tier": 1
+    },
+    {
+      "name": "Cash Cannon",
+      "tier": 2,
+      "attributes": {
+        "DamageAmount": 50
+      }
+    }
+  ]
+}

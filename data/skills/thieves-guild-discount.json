@@ -1,0 +1,23 @@
+{
+  "name": "Thieves Guild Discount",
+  "cardId": "ad417c8e-fe6f-4b98-879b-447c8aafc37f",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Merchant"
+  ],
+  "text": [
+    "When you visit a Merchant, the first item you purchase is free"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0,
+          "Custom_1": 0
+        }
+      }
+    }
+  }
+}

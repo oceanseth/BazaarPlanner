@@ -1,0 +1,97 @@
+{
+  "name": "Rate Limiter",
+  "cardId": "b607f75b-e245-4e4a-809e-899fcdd1e6e5",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "All Charge effects are reduced by half"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 50,
+          "Custom_1": 50
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ChargeAmount",
+          "Operation": "Multiply",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.01,
+              "ShouldRound": false
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ChargeAmount",
+          "Operation": "Multiply",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.01,
+              "ShouldRound": false
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "OpponentBoard"
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

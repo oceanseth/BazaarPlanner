@@ -1,0 +1,104 @@
+{
+  "name": "Rust",
+  "cardId": "aa603f52-3788-40c2-bb99-53e92a69b3f5",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Slow"
+  ],
+  "text": [
+    "The first time you use an item, Slow an item (3 » 4 » 5 » 6) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SlowAmount": 3000,
+          "SlowTargets": 1,
+          "Custom_0": 0
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "SlowAmount": 4000
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "SlowAmount": 5000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "SlowAmount": 6000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "Slow",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { updateUrlState } from './utils.js';
 import { setupChangeListeners } from './utils.js';
 import { loadFromUrl } from './utils.js';
 import { imageUrl } from './assetConfig.js';
+import { RuleEngine } from './rules/RuleEngine.js';
 import LZString from 'lz-string';
 
 class Board {
@@ -338,7 +339,8 @@ class Board {
         this.mediumItemTriggers = [];
         this.smallItemTriggers = [];
         this.uniqueTypeTagCache = [];
-        
+        RuleEngine.undoTransforms(this);
+
         this.resetItems();
         if(this.player?.battle) {
             this.player.battle.battleTimeDiff = 0;
@@ -360,6 +362,7 @@ class Board {
     }
     setup() {
         this.setupItems();
+        RuleEngine.attach(this);
         this.updateIncomeElement();
         this.player.health = this.player.maxHealth;
         this.updateHealthElement();
@@ -583,6 +586,7 @@ class Board {
         const clone = new Board("cloned-"+this.boardId,newPlayer);
         clone.items = this.items.map(item => item.clone(clone));
         clone.skills = this.skills.map(skill => skill.clone(clone));
+        clone.ruleStash = this.backpack?.items; // some cards count what's in the stash
         //clone.reset();
         return clone;
     }
@@ -1357,6 +1361,8 @@ class Board {
             Item.possibleChangeAttributes.forEach(attr => {
                 if(item[attr]) itemData[attr] = item[attr];
             });
+            // Values only this monster's copy of the item has, in the game's own terms (see RuleEngine).
+            if(item.attributes) itemData.attributes = item.attributes;
             let newItem = new Item(itemData, this);
             newItem.setIndex(startIndex);
             startIndex += newItem.size;

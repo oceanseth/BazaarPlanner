@@ -1,0 +1,70 @@
+{
+  "name": "Lone Charge",
+  "cardId": "522e0f7e-67f6-4646-ba1d-f51c3b40d8e1",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Rage"
+  ],
+  "text": [
+    "If you have only one Friend, when you use it, gain (20 » 30) Rage"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RageApplyAmount": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RageApplyAmount": 30
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Friend"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Friend"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

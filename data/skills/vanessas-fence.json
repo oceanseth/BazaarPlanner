@@ -1,0 +1,29 @@
+{
+  "name": "Vanessa's Fence",
+  "cardId": "afe451fd-7726-4ed6-9ad9-48d917a12012",
+  "tier": 3,
+  "tags": [
+    "Pygmalien",
+    "Dooley",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from Vanessa",
+    "Items from Vanessa cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

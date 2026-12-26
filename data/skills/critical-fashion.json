@@ -1,0 +1,74 @@
+{
+  "name": "Critical Fashion",
+  "cardId": "f9ab4e52-9035-4280-8a01-98c6ed2ce9fe",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "TheDragons",
+    "Skill",
+    "Apparel",
+    "Crit"
+  ],
+  "text": [
+    "Your Apparel have +(5 » 10 » 15 » 20)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Apparel"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

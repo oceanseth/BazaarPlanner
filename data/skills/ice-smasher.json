@@ -1,0 +1,99 @@
+{
+  "name": "Ice Smasher",
+  "cardId": "015bc348-773e-4009-87ff-231452431bba",
+  "tier": 3,
+  "tags": [
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Dooley",
+    "Vanessa",
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Your leftmost item is affected by Freeze for half as long",
+    "If you have exactly one Weapon, all your items are affected by Freeze for half as long instead"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentFreezeReduction",
+          "Operation": "Add",
+          "Value": 50,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentFreezeReduction",
+          "Operation": "Add",
+          "Value": 50,
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Comparison": "NotEqual",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Depleted Device",
+  "cardId": "021639c0-4a9c-49d8-8254-6376994823e2",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Medium",
+    "Tech",
+    "Unsellable"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "This device is no longer functioning",
+    "This cannot be destroyed or sold"
+  ],
+  "enchants": {},
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "SellPrice": 0
+        }
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DestroyImmunity",
+          "Operation": "Add",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerAbsolute",
+              "TargetMode": "Player",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Custom_13",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

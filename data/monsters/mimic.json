@@ -1,0 +1,69 @@
+{
+  "id": "193c4970-1f8e-4c52-8b58-42d11eb8ee03",
+  "name": "Mimic",
+  "day": 10,
+  "health": 3500,
+  "skills": [
+    {
+      "name": "Ravenous",
+      "tier": 4
+    },
+    {
+      "name": "Strength",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Heavy"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Icy"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Shiny"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Shiny"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Icy"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Heavy"
+    }
+  ],
+  "dayEstimated": true
+}

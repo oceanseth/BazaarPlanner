@@ -1,0 +1,38 @@
+{
+  "id": "74173ad7-8fea-442d-a7ec-ba0b604629c9",
+  "name": "Bloodreef Captain",
+  "day": 9,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Full Arsenal",
+      "tier": 2
+    },
+    {
+      "name": "Heavy Firepower",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Crow's Nest",
+      "tier": 2
+    },
+    {
+      "name": "Pesky Pete",
+      "tier": 2
+    },
+    {
+      "name": "Captain's Wheel",
+      "tier": 2
+    },
+    {
+      "name": "Pop Snappers",
+      "tier": 1
+    },
+    {
+      "name": "Flagship",
+      "tier": 2
+    }
+  ]
+}

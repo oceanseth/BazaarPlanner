@@ -1,0 +1,40 @@
+{
+  "id": "54bd46ca-2dec-4fbf-bae9-4cfff1c80043",
+  "name": "Kyver Commander",
+  "day": 5,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Counterstrike",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Insect Wing",
+      "tier": 2
+    },
+    {
+      "name": "Junkyard Lance",
+      "tier": 1
+    },
+    {
+      "name": "Busy Bee",
+      "tier": 3,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Busy Bee",
+      "tier": 3,
+      "enchant": "Deadly"
+    },
+    {
+      "name": "Honeycomb",
+      "tier": 2
+    },
+    {
+      "name": "Insect Wing",
+      "tier": 2
+    }
+  ]
+}

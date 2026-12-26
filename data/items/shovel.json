@@ -1,0 +1,88 @@
+{
+  "name": "Shovel",
+  "cardId": "7d55da10-108e-43b6-bf86-4893f5b9060d",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Medium",
+    "Weapon",
+    "Tool",
+    "Damage"
+  ],
+  "cooldown": 5,
+  "ammo": null,
+  "text": [
+    "Deal (50 » 100 » 200 » 400) Damage",
+    "At the start of each day, get a Small item from any hero"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Shiny": "...and Enchant the item with Shiny if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Radiant": "...and Enchant the item with Radiant if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "DamageAmount": 50
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "DamageAmount": 100
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "DamageAmount": 200
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "DamageAmount": 400
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Disco",
+  "cardId": "89f6bc92-a2f9-477d-8acc-43903a58afc3",
+  "tier": 0,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Tempo"
+  ],
+  "text": [
+    "When you Enchant an item in combat, gain (2 » 3 » 4 » 5) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "TempoApplyAmount": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "TempoApplyAmount": 3
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "TempoApplyAmount": 4
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "TempoApplyAmount": 5
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardEnchanted",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "WorksIn": "CombatOnly"
+      }
+    }
+  }
+}

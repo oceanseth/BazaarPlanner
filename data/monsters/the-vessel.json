@@ -1,0 +1,39 @@
+{
+  "id": "4ef60802-3b84-482a-8ba5-640534a94c64",
+  "name": "The Vessel",
+  "day": 7,
+  "health": 1500,
+  "skills": [
+    {
+      "name": "Energy Transference",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Boosted Saucer",
+      "tier": 1
+    },
+    {
+      "name": "Warp Drive",
+      "tier": 2
+    },
+    {
+      "name": "Tractor Beam",
+      "tier": 1
+    },
+    {
+      "name": "Abducted Cow",
+      "tier": 2
+    },
+    {
+      "name": "Learning Crystal",
+      "tier": 3
+    },
+    {
+      "name": "Galactic Translator",
+      "tier": 3
+    }
+  ],
+  "dayEstimated": true
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Circle of Life",
+  "cardId": "9ec041be-6f89-4e95-963d-1deb7460e1d0",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Karnok",
+    "Skill",
+    "Weapon",
+    "Lifesteal"
+  ],
+  "text": [
+    "Your leftmost Weapon has lifesteal"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Lifesteal",
+          "Operation": "Add",
+          "Value": 100,
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

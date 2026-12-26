@@ -1,0 +1,50 @@
+{
+  "id": "69af3106-78fd-4a74-b150-ec41442cdbba",
+  "name": "Lich",
+  "day": 6,
+  "health": 1800,
+  "skills": [
+    {
+      "name": "Chilling Touch",
+      "tier": 1
+    },
+    {
+      "name": "Petrifying Gaze",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Cauldron",
+      "tier": 1
+    },
+    {
+      "name": "Ectoplasm",
+      "tier": 1
+    },
+    {
+      "name": "Icicle",
+      "tier": 1
+    },
+    {
+      "name": "Necronomicon",
+      "tier": 4
+    },
+    {
+      "name": "Icicle",
+      "tier": 1
+    },
+    {
+      "name": "Wand",
+      "tier": 2
+    },
+    {
+      "name": "Emerald",
+      "tier": 1
+    },
+    {
+      "name": "Soul Ring",
+      "tier": 2
+    }
+  ]
+}

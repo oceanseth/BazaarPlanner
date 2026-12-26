@@ -1,0 +1,46 @@
+{
+  "id": "962bf2b2-fc1b-4ad3-9526-15d76d3bb0de",
+  "name": "Foundation Weeper",
+  "day": 6,
+  "health": 1350,
+  "skills": [
+    {
+      "name": "Exposing Toxins",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Extract",
+      "tier": 1
+    },
+    {
+      "name": "Bandages",
+      "tier": 1
+    },
+    {
+      "name": "Ouroboros Statue",
+      "tier": 1
+    },
+    {
+      "name": "Death Caps",
+      "tier": 1
+    },
+    {
+      "name": "Thurible",
+      "tier": 1
+    },
+    {
+      "name": "Ectoplasm",
+      "tier": 1
+    },
+    {
+      "name": "Bandages",
+      "tier": 1
+    },
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    }
+  ]
+}

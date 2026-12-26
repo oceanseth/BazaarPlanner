@@ -1,0 +1,198 @@
+{
+  "name": "Globe",
+  "cardId": "07df297d-e116-42a4-9596-4af674764d1b",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "Tool",
+    "Health"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each day, permanently gain (100 » 200 » 300) Max Health"
+  ],
+  "enchants": {
+    "Golden": "At the start of each day, an item permanently gains 3 value",
+    "Heavy": "At the start of each day, an item permanently gains 0.2 Slow duration",
+    "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
+    "Turbo": "At the start of each day, an item permanently gains 0.2 Haste duration",
+    "Shielded": "At the start of each day, an item permanently gains 20 Shield",
+    "Restorative": "At the start of each day, an item permanently gains 20 Heal",
+    "Toxic": "At the start of each day, an item permanently gains 2 Poison",
+    "Fiery": "At the start of each day, an item permanently gains 2 Burn",
+    "Shiny": "This has double Max Health gain",
+    "Deadly": "At the start of each day, an item permanently gains 20% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "At the start of each day, an item permanently gains 20 Damage",
+    "Mossy": "At the start of each day, an item permanently gains 2 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 100
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 200
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 300
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      },
+      "Heavy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "CritReference"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

@@ -62,10 +62,7 @@ global.Item = Item;
 const CONDITIONAL_TEXT = "While an enemy item is Slowed, this has +100% Crit Chance.";
 
 describe('Cutlass: While an enemy item is Slowed, this has +100% Crit Chance', () => {
-    test('items.js still carries the text this test covers', () => {
-        expect(items['Cutlass'].text).toContain(CONDITIONAL_TEXT);
-    });
-
+    // Cutlass no longer has this text, but the parser still handles it for edited items.
     test('crit chance only applies while an enemy item is Slowed', () => {
         const cutlass = new Item(items['Cutlass'], myBoard);
         const baseCrit = cutlass.crit || 0;

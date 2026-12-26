@@ -1,0 +1,32 @@
+{
+  "name": "Scavenger",
+  "cardId": "ee6059b6-f960-4ede-a65d-ad97cf4393b7",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "When you Level Up, get a small item from another Hero"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

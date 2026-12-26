@@ -1,0 +1,42 @@
+{
+  "id": "b93f5b44-ba9f-4196-a94e-c5de17ab5c5d",
+  "name": "Boarrior",
+  "day": 2,
+  "health": 350,
+  "skills": [
+    {
+      "name": "Frontal Shielding",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Scrap",
+      "tier": 1
+    },
+    {
+      "name": "Tusked Helm",
+      "tier": 0
+    },
+    {
+      "name": "Old Sword",
+      "tier": 1
+    },
+    {
+      "name": "Hatchet",
+      "tier": 1
+    },
+    {
+      "name": "Lumboars",
+      "tier": 0
+    },
+    {
+      "name": "Crash Site Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Sharpening Stone",
+      "tier": 1
+    }
+  ]
+}

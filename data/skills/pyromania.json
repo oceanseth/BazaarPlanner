@@ -1,0 +1,56 @@
+{
+  "name": "Pyromania",
+  "cardId": "5de1aaae-adb9-48a4-81fc-aff714956656",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Burn"
+  ],
+  "text": [
+    "When you use a Large item, Burn (10 » 20 » 30)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "BurnApplyAmount": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "BurnApplyAmount": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "BurnApplyAmount": 30
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerBurnApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Renovation",
+  "cardId": "ec327a59-8fde-444f-b29b-73b22c248c4e",
+  "tier": 3,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Property",
+    "Level"
+  ],
+  "text": [
+    "When you buy this or level up, upgrade a Property"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "UpgradeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "Or",
+          "Triggers": [
+            {
+              "type": "PlayerAttributeChanged",
+              "Subject": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              },
+              "AttributeType": "Level",
+              "ChangeType": "Gain"
+            },
+            {
+              "type": "CardSelected"
+            }
+          ]
+        },
+        "Action": {
+          "type": "Upgrade",
+          "InheritEnchantment": true,
+          "Target": {
+            "type": "Random",
+            "TargetSection": "AbsolutePlayerHandAndStash",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tier",
+                  "Tiers": [
+                    "Bronze",
+                    "Silver",
+                    "Gold"
+                  ]
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Property"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

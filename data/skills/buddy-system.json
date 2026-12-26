@@ -1,0 +1,42 @@
+{
+  "name": "Buddy System",
+  "cardId": "fa2dfc79-67be-4307-95d9-b4279ab58900",
+  "tier": 3,
+  "tags": [
+    "Dooley",
+    "Skill",
+    "Core",
+    "Friend"
+  ],
+  "text": [
+    "Your Cores are Friends"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Friend"
+          ],
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Core"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

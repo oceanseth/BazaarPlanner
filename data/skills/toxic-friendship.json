@@ -1,0 +1,53 @@
+{
+  "name": "Toxic Friendship",
+  "cardId": "570a7c19-0dab-459f-b545-6ade12a69312",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Friend",
+    "Poison"
+  ],
+  "text": [
+    "When you use a Friend, Poison (2 » 4)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "PoisonApplyAmount": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "PoisonApplyAmount": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Friend"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerPoisonApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    }
+  }
+}

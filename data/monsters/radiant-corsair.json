@@ -1,0 +1,43 @@
+{
+  "id": "608eb88e-c6d8-41c3-ac88-c20aeb185664",
+  "name": "Radiant Corsair",
+  "day": 7,
+  "health": 3200,
+  "skills": [
+    {
+      "name": "Fiery Rebirth",
+      "tier": 4
+    },
+    {
+      "name": "Right-Handed",
+      "tier": 2
+    },
+    {
+      "name": "Final Flame",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Grappling Hook",
+      "tier": 2
+    },
+    {
+      "name": "Anchor",
+      "tier": 2
+    },
+    {
+      "name": "Dock Lines",
+      "tier": 2
+    },
+    {
+      "name": "Katana",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Lighthouse",
+      "tier": 3
+    }
+  ]
+}

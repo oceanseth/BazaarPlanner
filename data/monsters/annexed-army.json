@@ -1,0 +1,46 @@
+{
+  "id": "921d3a60-82d7-445f-8ff0-0d4bccdc6c1e",
+  "name": "Annexed Army",
+  "day": 10,
+  "health": 3600,
+  "skills": [
+    {
+      "name": "Covering Fire",
+      "tier": 3
+    },
+    {
+      "name": "Deadly Eye",
+      "tier": 3
+    },
+    {
+      "name": "Annexian Sabotage",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Shotgun",
+      "tier": 2
+    },
+    {
+      "name": "Integrated HUD",
+      "tier": 3
+    },
+    {
+      "name": "Cyber-Sai",
+      "tier": 2
+    },
+    {
+      "name": "Utility Belt",
+      "tier": 2
+    },
+    {
+      "name": "Gatling Gun",
+      "tier": 3
+    },
+    {
+      "name": "Laser Pistol",
+      "tier": 2
+    }
+  ]
+}

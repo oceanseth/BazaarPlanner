@@ -1,0 +1,46 @@
+{
+  "id": "2b68a81d-ea7e-401b-a374-77529470383f",
+  "name": "Tortuga",
+  "day": 10,
+  "health": 3050,
+  "skills": [
+    {
+      "name": "Friendzone",
+      "tier": 2
+    },
+    {
+      "name": "Warm Hugs",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Tortuga",
+      "tier": 2
+    },
+    {
+      "name": "Pesky Pete",
+      "tier": 2
+    },
+    {
+      "name": "Zoarcid",
+      "tier": 2
+    },
+    {
+      "name": "Catfish",
+      "tier": 2
+    },
+    {
+      "name": "Pufferfish",
+      "tier": 2
+    },
+    {
+      "name": "Jellyfish",
+      "tier": 2
+    },
+    {
+      "name": "Old Saltclaw",
+      "tier": 2
+    }
+  ]
+}

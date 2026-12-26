@@ -1,0 +1,177 @@
+{
+  "name": "Lucky Clover",
+  "cardId": "bf232612-7129-43ec-9a1d-bcd83509a9fb",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "Merchant items have a (10 » 20 » 40 » 80)% chance to upgrade to a higher tier"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you sell this, your leftmost Slow item gains 1 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.5 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 1 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 25 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 25 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 5 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 5 Burn",
+    "Deadly": "When you sell this, your leftmost item gains 10% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 25 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 5 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 0,
+          "Custom_1": 7,
+          "Custom_2": 9,
+          "Custom_3": 10
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_1": 15,
+          "Custom_2": 19,
+          "Custom_3": 20
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_1": 32,
+          "Custom_2": 38,
+          "Custom_3": 40
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_1": 64,
+          "Custom_2": 76,
+          "Custom_3": 80
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_3",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Deadly": {},
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {}
+    }
+  }
+}

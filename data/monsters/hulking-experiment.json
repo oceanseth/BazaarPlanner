@@ -1,0 +1,51 @@
+{
+  "id": "492c7f84-3cb2-40bb-8a55-29355143bee2",
+  "name": "Hulking Experiment",
+  "day": 10,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Adaptive Ordinance",
+      "tier": 1
+    },
+    {
+      "name": "Parting Shot",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Athanor",
+      "tier": 2
+    },
+    {
+      "name": "Bottled Lightning",
+      "tier": 1
+    },
+    {
+      "name": "Energy Potion",
+      "tier": 2
+    },
+    {
+      "name": "Fire Potion",
+      "tier": 1
+    },
+    {
+      "name": "Rainbow Potion",
+      "tier": 2
+    },
+    {
+      "name": "Noxious Potion",
+      "tier": 1
+    },
+    {
+      "name": "Noxious Potion",
+      "tier": 1
+    },
+    {
+      "name": "Rainbow Potion",
+      "tier": 2
+    }
+  ],
+  "regen": 20
+}

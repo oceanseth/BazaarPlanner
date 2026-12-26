@@ -1,0 +1,20 @@
+{
+  "name": "C Major",
+  "cardId": "be26a0b9-1f46-4de7-bc47-b13a4f216197",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "SlowReference"
+  ],
+  "text": [
+    "Slow items on C Notes have +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Catalytic Converter",
+  "cardId": "2aca51d6-c6c8-43d5-98d0-88741d996378",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Skill"
+  ],
+  "text": [
+    "When you buy or upgrade a skill, get a Catalyst"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

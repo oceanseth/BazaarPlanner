@@ -1,0 +1,48 @@
+{
+  "id": "4ce6d441-4aed-455b-b83f-0b057b462515",
+  "name": "Mythkeeper",
+  "day": 8,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Siphoned Shield",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Wand",
+      "tier": 2
+    },
+    {
+      "name": "Robe",
+      "tier": 1
+    },
+    {
+      "name": "Zoot Flute",
+      "tier": 2
+    },
+    {
+      "name": "Forgotten God",
+      "tier": 2
+    },
+    {
+      "name": "Incense",
+      "tier": 2
+    },
+    {
+      "name": "Ectoplasm",
+      "tier": 2,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Fungal Spores",
+      "tier": 2
+    },
+    {
+      "name": "Venomous Dose",
+      "tier": 2
+    }
+  ],
+  "dayEstimated": true
+}

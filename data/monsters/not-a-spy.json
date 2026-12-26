@@ -1,0 +1,48 @@
+{
+  "id": "4a6fcebd-0957-448a-8903-fe4a370a9f38",
+  "name": "Not a Spy",
+  "day": 6,
+  "health": 1350,
+  "skills": [
+    {
+      "name": "Just Looking",
+      "tier": 2
+    },
+    {
+      "name": "Flashy Reload",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Spyglass",
+      "tier": 2
+    },
+    {
+      "name": "Wrist Blade",
+      "tier": 1
+    },
+    {
+      "name": "Hunting Rifle",
+      "tier": 1,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Wrist Warrior",
+      "tier": 1
+    },
+    {
+      "name": "Revolver",
+      "tier": 1,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Lag-bolt",
+      "tier": 2
+    },
+    {
+      "name": "Dart Launcher",
+      "tier": 1
+    }
+  ]
+}
