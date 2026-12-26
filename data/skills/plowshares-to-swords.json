@@ -1,0 +1,82 @@
+{
+  "name": "Plowshares to Swords",
+  "cardId": "99e9d968-218c-405a-9d82-5692190dfd3d",
+  "tier": 1,
+  "tags": [
+    "Jules",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "Tool"
+  ],
+  "text": [
+    "When you use a Tool, your Weapons gain (3 » 6 » 9) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Tool"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

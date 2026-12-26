@@ -1,0 +1,82 @@
+{
+  "name": "Toxic Weapons",
+  "cardId": "202e4917-e744-41bf-965a-81edcded9d5f",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Dooley",
+    "Vanessa",
+    "Karnok",
+    "Skill",
+    "Weapon",
+    "PoisonReference"
+  ],
+  "text": [
+    "Your items have +(2 » 3 » 4) Poison for each Weapon you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PoisonApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Poison"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

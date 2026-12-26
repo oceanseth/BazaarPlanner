@@ -1,0 +1,38 @@
+{
+  "id": "9e637cb7-18cf-460d-9c50-5401ee4be521",
+  "name": "Retiree",
+  "day": 4,
+  "health": 650,
+  "skills": [
+    {
+      "name": "Extreme Comfort",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Piggy Bank",
+      "tier": 1
+    },
+    {
+      "name": "Succulents",
+      "tier": 1
+    },
+    {
+      "name": "Golf Clubs",
+      "tier": 1
+    },
+    {
+      "name": "Bushel",
+      "tier": 0
+    },
+    {
+      "name": "Dragon Statue",
+      "tier": 1
+    },
+    {
+      "name": "Bandages",
+      "tier": 1
+    }
+  ]
+}

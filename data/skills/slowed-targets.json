@@ -1,0 +1,69 @@
+{
+  "name": "Slowed Targets",
+  "cardId": "1448f669-4c0f-4f86-a23c-00fb647b1153",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Karnok",
+    "Pygmalien",
+    "TheDragons",
+    "Skill",
+    "SlowReference",
+    "Crit"
+  ],
+  "text": [
+    "When you Slow, your items gain (2 » 4)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

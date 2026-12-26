@@ -1,0 +1,609 @@
+{
+  "name": "Abducted Cow",
+  "cardId": "03f90f0b-088f-453d-bbf7-ebb5e777afe2",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Medium",
+    "Friend",
+    "Flying",
+    "FlyingReference",
+    "Charge"
+  ],
+  "cooldown": 3,
+  "ammo": null,
+  "text": [
+    "This starts Flying",
+    "If this is Flying, another item starts Flying",
+    "When this is Destroyed, Charge your items (3 » 4 » 5) seconds and transform this into 2 Jerky"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When this is destroyed, Slow all items 2 second(s)",
+    "Icy": "When this is destroyed, Freeze all items 1 second(s)",
+    "Turbo": "When this is destroyed, Haste all items 2 second(s)",
+    "Shielded": "When this is destroyed, Shield 200",
+    "Restorative": "When this is destroyed, Heal 200",
+    "Toxic": "When this is destroyed, Poison 20",
+    "Fiery": "When this is destroyed, Burn 20",
+    "Shiny": "This has double Charge",
+    "Deadly": "When this is Destroyed, your items gain 50% Crit Chance",
+    "Radiant": "This is immune to Freeze and Slow",
+    "Obsidian": "Deal 200 Damage",
+    "Mossy": "When this is destroyed, Regen 20"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 3000,
+          "Multicast": 1,
+          "ChargeAmount": 3000,
+          "ChargeTargets": 10,
+          "FlyingTargets": 1,
+          "TransformTargets": 1,
+          "Custom_0": 2,
+          "Custom_1": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "8"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "ChargeAmount": 4000
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "8"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 5000
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "8"
+        ]
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Self",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Flying",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "2": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low"
+      },
+      "3": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "TransformDestroyed",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterIdList",
+                    "Ids": [
+                      "bf480fe7-530e-4a33-b494-1cb9a841f996"
+                    ]
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "RandomWeight": 0
+              }
+            ],
+            "SelectionMethod": "Sequential",
+            "Limit": {
+              "type": "CardAttribute",
+              "AttributeType": "Custom_0",
+              "Target": {
+                "type": "Self"
+              }
+            },
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorInheritEnchantment",
+                "Inherits": false
+              },
+              {
+                "type": "SpawnBehaviorInheritTier",
+                "Inherits": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Highest"
+      }
+    },
+    "auras": {
+      "8": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_0",
+          "Operation": "Subtract",
+          "Value": 1,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Tiny",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 1
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "AllHands",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "SlowTargets": 20,
+          "SlowAmount": 2000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "AllHands"
+              }
+            },
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 20,
+          "FreezeAmount": 1000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Section",
+                "TargetSection": "AllHands",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "HasteTargets": 20,
+          "HasteAmount": 2000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 200
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "HealAmount": 200
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 20
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 20
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ChargeAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 50,
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "Low",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 200
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 20
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

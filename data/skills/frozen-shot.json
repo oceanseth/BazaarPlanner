@@ -1,0 +1,98 @@
+{
+  "name": "Frozen Shot",
+  "cardId": "6914df97-567f-4d9a-9473-d3de39a09e86",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Dooley",
+    "Jules",
+    "Mak",
+    "Skill",
+    "Weapon",
+    "FreezeReference",
+    "Cooldown",
+    "DamageReference"
+  ],
+  "text": [
+    "Your Weapons' Cooldowns are reduced by (5 » 10 » 15)% while an enemy has a Frozen item"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Section",
+              "TargetSection": "OpponentHand",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Freeze",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

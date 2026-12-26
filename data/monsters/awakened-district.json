@@ -1,0 +1,38 @@
+{
+  "id": "fb2e242e-daf3-4771-bede-21b3adf03739",
+  "name": "Awakened District",
+  "day": 10,
+  "health": 4700,
+  "skills": [
+    {
+      "name": "Prosperity",
+      "tier": 3
+    },
+    {
+      "name": "Trickle Down Economics",
+      "tier": 3
+    },
+    {
+      "name": "Toughness",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Landscraper",
+      "tier": 2
+    },
+    {
+      "name": "Soul of the District",
+      "tier": 4
+    },
+    {
+      "name": "Spacescraper",
+      "tier": 2
+    },
+    {
+      "name": "Balcony",
+      "tier": 2
+    }
+  ]
+}

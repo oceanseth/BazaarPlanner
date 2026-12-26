@@ -1,0 +1,21 @@
+{
+  "name": "A Major",
+  "cardId": "7252924d-84d5-4744-bb88-296b1c853e2f",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Weapons on A Notes have +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "Table Setting",
+  "cardId": "5e4892b5-2be7-4552-9a72-5770785a733d",
+  "tier": 2,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "Cooldown"
+  ],
+  "text": [
+    "Your leftmost Weapon has +(25 » 50) Damage",
+    "The Cooldown of your rightmost Weapon is reduced by (5 » 10)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 25,
+          "Custom_1": 5
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 50,
+          "Custom_1": 10
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

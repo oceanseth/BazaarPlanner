@@ -1,0 +1,57 @@
+{
+  "name": "Feral Alliance",
+  "cardId": "feac268f-c3aa-442b-8b14-ba9026156133",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Friend",
+    "RageReference",
+    "Charge"
+  ],
+  "text": [
+    "When you Enrage, Charge your Friends (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Friend"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Highest"
+      }
+    }
+  }
+}

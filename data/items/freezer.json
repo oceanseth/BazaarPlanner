@@ -1,0 +1,598 @@
+{
+  "name": "Freezer",
+  "cardId": "6254a491-e424-4573-bb8d-a7d51a26144d",
+  "tier": 2,
+  "tags": [
+    "Jules",
+    "Large",
+    "Tool",
+    "Weapon",
+    "Damage",
+    "Freeze",
+    "ChilledReference",
+    "FreezeReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you use an adjacent Food, Freeze an item 0.5 second(s)",
+    "When you Freeze, deal (50 » 100) Damage",
+    "Chilled: This has +100 Damage"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you Freeze, Slow 1 items 1 second(s)",
+    "Icy": "This Freezes for twice as long",
+    "Turbo": "When you Freeze, Haste an item 1 second(s)",
+    "Shielded": "When you Freeze, Shield equal to this item's Damage",
+    "Restorative": "When you Freeze, Heal equal to this item's Damage",
+    "Toxic": "When you Freeze, Poison equal to 10% of this item's Damage",
+    "Fiery": "When you Freeze, Burn equal to 10% of this item's Damage",
+    "Shiny": "This has double Damage",
+    "Deadly": "Your Food have +50% Crit Chance",
+    "Radiant": "Your Food are affected by Freeze and Slow for half as long",
+    "Obsidian": "This has double Damage",
+    "Mossy": "When you Freeze, Regen equal to 10% of this item's Damage"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "FreezeAmount": 500,
+          "FreezeTargets": 1,
+          "DamageAmount": 50
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "DamageAmount": 100
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "auras": {
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": 100,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Chilled",
+                "ComparisonOperator": "NotEqual",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "FreezeAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Food"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Food"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Food"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardPerformedFreeze",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfBoard"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "DamageAmount",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.1,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

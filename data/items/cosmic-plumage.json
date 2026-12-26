@@ -1,0 +1,647 @@
+{
+  "name": "Cosmic Plumage",
+  "cardId": "c45a7c22-ae24-4246-bb6c-a83324a8546c",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Medium",
+    "Relic",
+    "Crit",
+    "Flying",
+    "FlyingReference",
+    "CritReference"
+  ],
+  "cooldown": 4,
+  "ammo": null,
+  "text": [
+    "An item starts Flying and your Flying items gain (5 » 10 » 15)% Crit Chance",
+    "When you Crit or use a Flying item, Charge this 1 second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Slow an item 1 second(s)",
+    "Icy": "Freeze an item 0.5 second(s)",
+    "Turbo": "Haste an item 1 second(s)",
+    "Shielded": "When you Crit or use a Flying item, Shield 20",
+    "Restorative": "When you Crit or use a Flying item, Heal 20",
+    "Toxic": "When you Crit or use a Flying item, Poison 2",
+    "Fiery": "When you Crit or use a Flying item, Burn 2",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "When you Crit or use a Flying item, your items gain 20% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "When you Crit or use a Flying item, deal 20 Damage",
+    "Mossy": "When you Crit or use a Flying item, Regen 2"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 4000,
+          "Multicast": 1,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1,
+          "Custom_0": 5,
+          "FlyingTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 1
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "2": {
+        "Trigger": {
+          "type": "Or",
+          "Triggers": [
+            {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            {
+              "type": "BeforeItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "Flying",
+                  "ComparisonOperator": "Equal",
+                  "ComparisonValue": 1
+                }
+              }
+            }
+          ]
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "CardCritted",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 20
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "CardCritted",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 20
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "CardCritted",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 2
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "CardCritted",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 2
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "CardCritted",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 20,
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "CanCrit"
+                }
+              }
+            },
+            "Priority": "Low"
+          }
+        },
+        "attributes": {
+          "CritChance": 20
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "CardCritted",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 20
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "Or",
+              "Triggers": [
+                {
+                  "type": "CardCritted",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 0
+                    }
+                  }
+                },
+                {
+                  "type": "BeforeItemUsed",
+                  "Subject": {
+                    "type": "Section",
+                    "TargetSection": "SelfHand",
+                    "Conditions": {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 2
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

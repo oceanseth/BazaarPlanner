@@ -1,0 +1,119 @@
+{
+  "name": "Toxic Fuel",
+  "cardId": "560a2f2a-6b8c-41ee-8e20-7f7721e8c214",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "PoisonReference",
+    "Cooldown"
+  ],
+  "text": [
+    "While you are Poisoned, your items' Cooldowns are reduced by (3 » 6)%",
+    "While an enemy is Poisoned, their items' Cooldowns are increased by (3 » 6)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Poison",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Subtract",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Opponent",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Poison",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

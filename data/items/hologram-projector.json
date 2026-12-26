@@ -1,0 +1,141 @@
+{
+  "name": "Hologram Projector",
+  "cardId": "1d354dcf-8736-4bab-9dc1-7d9054d6c4d4",
+  "tier": 2,
+  "tags": [
+    "Dooley",
+    "Small",
+    "Tech"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each fight, transform into a base version of another Small item you have"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant it with Golden if able",
+    "Heavy": "...and Enchant it with Heavy if able",
+    "Icy": "...and Enchant it with Icy if able",
+    "Turbo": "...and Enchant it with Turbo if able",
+    "Shielded": "...and Enchant it with Shielded if able",
+    "Restorative": "...and Enchant it with Restorative if able",
+    "Toxic": "...and Enchant it with Toxic if able",
+    "Fiery": "...and Enchant it with Fiery if able",
+    "Shiny": "...and Enchant it with Shiny if able",
+    "Deadly": "...and Enchant it with Deadly if able",
+    "Radiant": "...and Enchant it with Radiant if able",
+    "Obsidian": "...and Enchant it with Obsidian if able",
+    "Mossy": "...and Enchant it with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "Transform",
+          "SpawnContext": {
+            "type": "SpawnContextQuery",
+            "Groups": [
+              {
+                "type": "SpawnGroup",
+                "Filters": [
+                  {
+                    "type": "SpawnFilterTarget",
+                    "Target": {
+                      "type": "Random",
+                      "TargetSection": "SelfHand",
+                      "Conditions": {
+                        "type": "And",
+                        "Conditions": [
+                          {
+                            "type": "Id",
+                            "Id": "1d354dcf-8736-4bab-9dc1-7d9054d6c4d4",
+                            "IsNot": true
+                          },
+                          {
+                            "type": "Size",
+                            "Sizes": [
+                              "Small"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "SelectionMethod": "Random",
+                "Limit": 1,
+                "RandomWeight": 95
+              }
+            ],
+            "SelectionMethod": "Random",
+            "Limit": 1,
+            "Behaviors": [
+              {
+                "type": "SpawnBehaviorIgnoreTierTable",
+                "IgnoreTierTable": true
+              },
+              {
+                "type": "SpawnBehaviorIgnoreHero",
+                "IgnoreHero": true
+              },
+              {
+                "type": "SpawnBehaviorAllowDuplicates",
+                "AllowDuplicates": true
+              }
+            ]
+          },
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Random",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Small"
+                ]
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Laurel's Package",
+  "cardId": "34e8e6c4-3e5e-4b40-9756-51751a30e2f3",
+  "tier": 0,
+  "tags": [
+    "Jules",
+    "Medium",
+    "Package"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this to Laurel, get an Enchanted medium Heated or Chilled item and 1 XP"
+  ],
+  "enchants": {
+    "Deadly": "... and the item is guaranteed to be Deadly",
+    "Fiery": "... and the item is guaranteed to be Fiery",
+    "Heavy": "... and the item is guaranteed to be Heavy",
+    "Restorative": "... and the item is guaranteed to be Restorative",
+    "Shielded": "... and the item is guaranteed to be Shielded",
+    "Toxic": "... and the item is guaranteed to be Toxic",
+    "Mossy": "... and the item is guaranteed to be Mossy",
+    "Turbo": "... and the item is guaranteed to be Turbo",
+    "Obsidian": "... and the item is guaranteed to be Obsidian",
+    "Shiny": "... and the item is guaranteed to be Shiny",
+    "Icy": "... and the item is guaranteed to be Icy",
+    "Radiant": "... and the item is guaranteed to be Radiant"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Deadly": {},
+      "Fiery": {},
+      "Heavy": {},
+      "Restorative": {},
+      "Shielded": {},
+      "Toxic": {},
+      "Mossy": {},
+      "Turbo": {},
+      "Obsidian": {},
+      "Shiny": {},
+      "Icy": {},
+      "Radiant": {}
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "Endurance",
+  "cardId": "c7261fd4-ef40-4091-abb2-dcf5694ae2ac",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "HealReference",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Weapon, your items gain (3 » 6 » 9) Heal"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Heal"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

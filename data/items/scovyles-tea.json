@@ -1,0 +1,111 @@
+{
+  "name": "Scovyle's Tea",
+  "cardId": "44ffc3d6-b696-4753-936b-6d590821de93",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Food",
+    "BurnReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, your items gain +(1 » 2 » 4 » 8) Burn for the rest of the day"
+  ],
+  "enchants": {
+    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 5 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 5 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
+    "Fiery": "This has double Burn bonus",
+    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 5 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "SellPrice": 0,
+          "Custom_0": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 8
+        }
+      }
+    },
+    "enchants": {
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Deadly": {},
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {}
+    }
+  }
+}

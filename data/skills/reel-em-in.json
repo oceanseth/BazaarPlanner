@@ -1,0 +1,160 @@
+{
+  "name": "Reel 'Em In",
+  "cardId": "8e4fed70-3ad9-488d-8c77-f926c1621544",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "The first time an enemy falls below half Health, your items' Cooldowns are halved"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0,
+          "Custom_1": 50
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          },
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Opponent",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Opponent"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerAttributeChanged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          },
+          "AttributeType": "Health",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Opponent",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Opponent"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

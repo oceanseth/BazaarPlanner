@@ -1,0 +1,544 @@
+{
+  "name": "Satchel",
+  "cardId": "3ce7312c-aa95-4711-9a2b-827609a380b4",
+  "tier": 1,
+  "tags": [
+    "Mak",
+    "Medium",
+    "Tool",
+    "AmmoReference",
+    "PotionReference",
+    "Regen",
+    "RegenReference"
+  ],
+  "cooldown": 7,
+  "ammo": null,
+  "text": [
+    "Reload (2 » 3 » 4) item(s)",
+    "When you reload, Regen 2",
+    "When you buy or upgrade a Potion, this permanently gains (2 » 4 » 6) Regen"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you use a Potion, Slow an item 1 second(s)",
+    "Icy": "When you use a Potion, Freeze an item 0.5 second(s)",
+    "Turbo": "When you use a Potion, Haste an item 1 second(s)",
+    "Shielded": "When you use a Potion, Shield 20",
+    "Restorative": "When you use a Potion, Heal 20",
+    "Toxic": "When you use a Potion, Poison 2",
+    "Fiery": "When you use a Potion, Burn 2",
+    "Shiny": "Adjacent Potions have +1 Multicast",
+    "Deadly": "Your Potions have +40% Crit Chance",
+    "Radiant": "Adjacent Potions are affected by Freeze and Slow for half as long",
+    "Obsidian": "When you use a Potion, deal 20 Damage",
+    "Mossy": "This has double Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 7000,
+          "Multicast": 1,
+          "ReloadAmount": 99,
+          "ReloadTargets": 2,
+          "RegenApplyAmount": 2,
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "ReloadTargets": 3,
+          "Custom_0": 4
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ReloadTargets": 4,
+          "Custom_0": 6
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Reload",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "AmmoMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "Id",
+                  "Id": "d18ea11d-941d-446e-806f-523384eda6f2",
+                  "IsNot": true
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "Lowest"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedReload",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 20
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 20
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 2
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 2
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "CooldownMax",
+                      "ComparisonOperator": "GreaterThan",
+                      "ComparisonValue": 0
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Potion"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 40,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Potion"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Tag",
+                  "Tags": [
+                    "Potion"
+                  ],
+                  "Operator": "Any"
+                }
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 20
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

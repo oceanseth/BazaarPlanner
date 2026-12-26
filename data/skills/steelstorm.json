@@ -1,0 +1,78 @@
+{
+  "name": "Steelstorm",
+  "cardId": "e43da7b1-1190-469a-b6c6-43d8e3ca0ad6",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Your items have +(4 » 6 » 8) Damage for each Weapon you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 8
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Blight Temper",
+  "cardId": "94ea5d25-10a1-4383-81b7-285cb7f26314",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "RageReference",
+    "PoisonReference"
+  ],
+  "text": [
+    "While you are Enraged, your items have +(5 » 10 » 15 » 20) Poison"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PoisonApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Poison"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Enraged",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

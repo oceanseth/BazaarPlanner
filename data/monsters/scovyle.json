@@ -1,0 +1,38 @@
+{
+  "id": "91c233ed-b88c-4ec9-b3ee-cec880a14213",
+  "name": "Scovyle",
+  "day": 5,
+  "health": 1550,
+  "skills": [
+    {
+      "name": "Fiery",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 1
+    },
+    {
+      "name": "Curry",
+      "tier": 1
+    },
+    {
+      "name": "Skillet",
+      "tier": 1
+    },
+    {
+      "name": "Black Pepper",
+      "tier": 1
+    },
+    {
+      "name": "Hot Sauce",
+      "tier": 2
+    },
+    {
+      "name": "Pickled Peppers",
+      "tier": 1
+    }
+  ]
+}

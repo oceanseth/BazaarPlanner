@@ -1,0 +1,51 @@
+{
+  "name": "Heat Lover",
+  "cardId": "80b1dcad-fc56-43a2-8bcc-cc41e62a7616",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "BurnReference",
+    "Regen"
+  ],
+  "text": [
+    "When you Burn, Regen (2 » 4)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RegenApplyAmount": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

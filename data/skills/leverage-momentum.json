@@ -1,0 +1,58 @@
+{
+  "name": "Leverage Momentum",
+  "cardId": "8f33e0aa-7912-4c77-9a10-609e5ce0f4e7",
+  "tier": 1,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Flying"
+  ],
+  "text": [
+    "When an item is destroyed, (1 » 2 » 3) of your item(s) start Flying"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "FlyingTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "FlyingTargets": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FlyingTargets": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "AllHands"
+          }
+        },
+        "Action": {
+          "type": "FlyingStart",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "Flying",
+              "ComparisonOperator": "Equal",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low",
+        "WorksIn": "CombatOnly"
+      }
+    }
+  }
+}

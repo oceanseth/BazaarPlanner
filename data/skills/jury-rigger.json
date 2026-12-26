@@ -1,0 +1,66 @@
+{
+  "name": "Jury Rigger",
+  "cardId": "03968f2d-5f40-464a-bf1f-9475836157cd",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Ammo"
+  ],
+  "text": [
+    "When you use an Ammo item, Reload the item to the left of it (1 » 2 » 3) Ammo"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "ReloadAmount": 1,
+          "ReloadTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "ReloadAmount": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ReloadAmount": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "AmmoMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Action": {
+          "type": "Reload",
+          "Target": {
+            "type": "Positional",
+            "Origin": "TriggerSource",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "AmmoMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Lowest"
+      }
+    }
+  }
+}

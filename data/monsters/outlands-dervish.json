@@ -1,0 +1,40 @@
+{
+  "id": "91e59b0c-968c-4c45-9391-5104571fee28",
+  "name": "Outlands Dervish",
+  "day": 4,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Keen Eye",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Bar of Gold",
+      "tier": 0
+    },
+    {
+      "name": "Shoe Blade",
+      "tier": 1
+    },
+    {
+      "name": "Cutlass",
+      "tier": 1,
+      "enchant": "Turbo"
+    },
+    {
+      "name": "Cutlass",
+      "tier": 1,
+      "enchant": "Heavy"
+    },
+    {
+      "name": "Shoe Blade",
+      "tier": 1
+    },
+    {
+      "name": "Bar of Gold",
+      "tier": 0
+    }
+  ]
+}

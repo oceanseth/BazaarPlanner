@@ -1,0 +1,35 @@
+{
+  "id": "9f8fa7f6-c322-4ff6-b81f-c379305b97f4",
+  "name": "Barnacle Bigwig",
+  "day": 10,
+  "health": 5000,
+  "skills": [
+    {
+      "name": "Claw and Order",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Colossal Claw",
+      "tier": 3
+    },
+    {
+      "name": "Barnacle",
+      "tier": 3
+    },
+    {
+      "name": "Coconut Bolas",
+      "tier": 3
+    },
+    {
+      "name": "Suncrest of the Deep",
+      "tier": 3
+    },
+    {
+      "name": "Clam Shell Bracer",
+      "tier": 3
+    }
+  ],
+  "dayEstimated": true
+}

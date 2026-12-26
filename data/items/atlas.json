@@ -1,0 +1,247 @@
+{
+  "name": "Atlas",
+  "cardId": "03842226-6605-466f-9ea3-a8a2dbea67e1",
+  "tier": 1,
+  "tags": [
+    "Stelle",
+    "Medium",
+    "Tool",
+    "EconomyReference",
+    "Value",
+    "Quest"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you fight a Monster, this permanently gains +(1 » 2 » 3) value"
+  ],
+  "enchants": {
+    "Golden": "At the start of each day, an item permanently gains 3 value",
+    "Heavy": "At the start of each day, an item permanently gains 0.2 Slow duration",
+    "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
+    "Turbo": "At the start of each day, an item permanently gains 0.2 Haste duration",
+    "Shielded": "At the start of each day, an item permanently gains 20 Shield",
+    "Restorative": "At the start of each day, an item permanently gains 20 Heal",
+    "Toxic": "At the start of each day, an item permanently gains 2 Poison",
+    "Fiery": "At the start of each day, an item permanently gains 2 Burn",
+    "Shiny": "This has double value gain",
+    "Deadly": "Your items have +25% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "At the start of each day, an item permanently gains 20 Damage",
+    "Mossy": "At the start of each day, an item permanently gains 2 Regen"
+  },
+  "quests": {
+    "Visit a Gold-tier Encounter (1)": "When you sell this, get 2 Loot items",
+    "Visit a Diamond-tier Encounter (1)": "When you sell this, gain 2 XP",
+    "Visit a Legendary-tier Encounter (1)": "When you sell this, get a Legendary item"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted",
+          "CombatType": "PVE"
+        },
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "SellPrice",
+          "Operation": "Add",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Low"
+      }
+    },
+    "quests": [
+      {},
+      {},
+      {}
+    ],
+    "enchants": {
+      "Golden": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      },
+      "Heavy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 25,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "e890b42d-43d7-4c4f-a03b-bef8f9d2e23d",
+  "name": "Castaway Corsair",
+  "day": 3,
+  "health": 700,
+  "skills": [
+    {
+      "name": "Island Living",
+      "tier": 3
+    },
+    {
+      "name": "Hardly Workin'",
+      "tier": 2
+    },
+    {
+      "name": "Herbal Supplements",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Compass",
+      "tier": 1
+    },
+    {
+      "name": "Shell Necklace",
+      "tier": 1
+    },
+    {
+      "name": "Pet Rock",
+      "tier": 1,
+      "enchant": "Mossy"
+    },
+    {
+      "name": "Bonfire",
+      "tier": 1,
+      "enchant": "Heavy"
+    },
+    {
+      "name": "Flint Stones",
+      "tier": 1
+    },
+    {
+      "name": "Tropical Island",
+      "tier": 1
+    },
+    {
+      "name": "Coconut",
+      "tier": 2
+    }
+  ]
+}

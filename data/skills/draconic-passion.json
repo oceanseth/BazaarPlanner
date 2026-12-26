@@ -1,0 +1,131 @@
+{
+  "name": "Draconic Passion",
+  "cardId": "e129dcf4-e53a-418d-8268-b20c0dac26ca",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Dragon",
+    "BurnReference",
+    "FlyingReference"
+  ],
+  "text": [
+    "When you use a Flying or Dragon item, your items gain (1 » 2 » 3) burn"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Dragon"
+                      ],
+                      "Operator": "None"
+                    }
+                  ]
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Dragon"
+                      ],
+                      "Operator": "Any"
+                    },
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "NotEqual",
+                      "ComparisonValue": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Attribute",
+                      "Attribute": "Flying",
+                      "ComparisonOperator": "Equal",
+                      "ComparisonValue": 1
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Dragon"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

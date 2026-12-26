@@ -1,0 +1,95 @@
+{
+  "name": "Paralytic Poison",
+  "cardId": "f08ab88b-c40e-4f4e-9419-e7501f9224ec",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Vanessa",
+    "Mak",
+    "Karnok",
+    "Skill",
+    "PoisonReference",
+    "Freeze"
+  ],
+  "text": [
+    "The first time you Poison each fight, Freeze an item (2 » 3 » 4) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "FreezeAmount": 2000,
+          "FreezeTargets": 1,
+          "Custom_0": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "FreezeAmount": 3000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FreezeAmount": 4000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedPoison",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

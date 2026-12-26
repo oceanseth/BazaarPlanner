@@ -1,0 +1,82 @@
+{
+  "name": "Beautiful Friendship",
+  "cardId": "0eb35f18-3c03-4ea6-9af4-b7345bce1e3c",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Vanessa",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Friend",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Your items have +(5 » 10 » 15) Damage for each Friend item you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Friend"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

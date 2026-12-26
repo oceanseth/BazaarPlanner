@@ -1,0 +1,62 @@
+{
+  "name": "Void Energy",
+  "cardId": "f74f460e-6b49-43a9-9b9f-9b6fe36d28e9",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Charge",
+    "BurnReference",
+    "ShieldReference"
+  ],
+  "text": [
+    "When you Burn, Charge a Shield item 1 second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HiddenTag",
+                  "Tags": [
+                    "Shield"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

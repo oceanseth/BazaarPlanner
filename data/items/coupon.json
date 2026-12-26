@@ -1,0 +1,154 @@
+{
+  "name": "Coupon",
+  "cardId": "23552158-d90a-4a33-afdf-6b27152d6614",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Small",
+    "Loot"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, discount items by (50 » 100)%"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you sell this, your leftmost Slow item gains 0.2 Slow duration",
+    "Icy": "When you sell this, your leftmost Freeze item gains 0.1 Freeze duration",
+    "Turbo": "When you sell this, your leftmost Haste item gains 0.2 Haste duration",
+    "Shielded": "When you sell this, your leftmost Shield item gains 5 Shield",
+    "Restorative": "When you sell this, your leftmost Heal item gains 5 Heal",
+    "Toxic": "When you sell this, your leftmost Poison item gains 1 Poison",
+    "Fiery": "When you sell this, your leftmost Burn item gains 1 Burn",
+    "Deadly": "When you sell this, your leftmost item gains 2% Crit Chance",
+    "Shiny": "This has double value",
+    "Obsidian": "When you sell this, your leftmost Weapon gains 5 Damage",
+    "Mossy": "When you sell this, your leftmost Regen item gains 1 Regen"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 0,
+          "Custom_1": 50,
+          "Custom_2": 50
+        },
+        "abilities": [
+          "2"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_1": 100,
+          "Custom_2": 0
+        },
+        "abilities": [
+          "2"
+        ],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_3",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Deadly": {},
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {}
+    }
+  }
+}

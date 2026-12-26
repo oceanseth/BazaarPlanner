@@ -1,0 +1,190 @@
+{
+  "name": "Hammer",
+  "cardId": "f8dd1239-f4a3-4bca-b975-2125906e7fcb",
+  "tier": 2,
+  "tags": [
+    "Stelle",
+    "Small",
+    "Weapon",
+    "Tool",
+    "Damage",
+    "Quest"
+  ],
+  "cooldown": 6,
+  "ammo": null,
+  "text": [
+    "Deal (80 » 160) Damage"
+  ],
+  "enchants": {
+    "Golden": "At the start of each day, an item permanently gains 3 value",
+    "Heavy": "At the start of each day, an item permanently gains 0.1 Slow duration",
+    "Icy": "At the start of each day, an item permanently gains 0.1 Freeze duration",
+    "Turbo": "At the start of each day, an item permanently gains 0.1 Haste duration",
+    "Shielded": "At the start of each day, an item permanently gains 10 Shield",
+    "Restorative": "At the start of each day, an item permanently gains 10 Heal",
+    "Toxic": "At the start of each day, an item permanently gains 1 Poison",
+    "Fiery": "At the start of each day, an item permanently gains 1 Burn",
+    "Shiny": "This has +1 Multicast",
+    "Deadly": "This has +50% Crit Chance",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "At the start of each day, an item permanently gains 10 Damage",
+    "Mossy": "At the start of each day, an item permanently gains 1 Regen"
+  },
+  "quests": {
+    "Buy 10 Tools": "When you sell this, upgrade your leftmost item"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 6000,
+          "Multicast": 1,
+          "DamageAmount": 80
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "DamageAmount": 160
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "PlayerDamage",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Opponent"
+          }
+        }
+      }
+    },
+    "quests": [
+      {}
+    ],
+    "enchants": {
+      "Golden": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "EconomyReference"
+        ]
+      },
+      "Heavy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

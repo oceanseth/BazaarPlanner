@@ -1,0 +1,79 @@
+{
+  "name": "Inexorable",
+  "cardId": "d53d5ba0-b087-42a2-9523-2a44d9001e07",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "Your items have +2% Crit Chance. When you start a fight, this gains +(2 » 3 » 4)% Crit Chance bonus"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "High"
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

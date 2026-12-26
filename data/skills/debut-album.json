@@ -1,0 +1,51 @@
+{
+  "name": "Debut Album",
+  "cardId": "034032d0-41db-46d2-b7d2-41e633194b12",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Tempo"
+  ],
+  "text": [
+    "At the start of each fight, gain (2 » 4 » 6 » 8) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "TempoApplyAmount": 2
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "TempoApplyAmount": 4
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "TempoApplyAmount": 6
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "TempoApplyAmount": 8
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

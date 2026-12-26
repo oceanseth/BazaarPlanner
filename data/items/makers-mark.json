@@ -1,0 +1,836 @@
+{
+  "name": "Maker's Mark",
+  "cardId": "3a939e5a-4601-40ba-9814-5e2645a4a74a",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Small",
+    "Apparel",
+    "Heal",
+    "Rage"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "The first time you would be defeated, Heal to (5 » 10 » 15 » 20)% of your Max Health and destroy this",
+    "When this is destroyed, gain (20 » 40 » 60 » 80) Rage"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When this is destroyed, Slow an item 4 second(s)",
+    "Icy": "When this is destroyed, Freeze an item 2 second(s)",
+    "Turbo": "When this is destroyed, Haste an item 4 second(s)",
+    "Shielded": "When this is destroyed, Shield equal to 5% of your Max Health",
+    "Restorative": "This has double Heal",
+    "Toxic": "When this is destroyed, Poison equal to 1% of your Max Health",
+    "Fiery": "When this is destroyed, Burn equal to 1% of your Max Health",
+    "Shiny": "This has double Heal and double Rage gain",
+    "Deadly": "When this is Destroyed, your items gain 25% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "When this is destroyed, deal Damage equal to 5% of your Max Health",
+    "Mossy": "When this is destroyed, Regen equal to 1% of your Max Health"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 0,
+          "HealAmount": 0,
+          "DestroyTargets": 1,
+          "DisableTargets": 1,
+          "RageApplyAmount": 20,
+          "Custom_1": 5,
+          "Custom_2": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4"
+        ]
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_1": 10,
+          "RageApplyAmount": 40
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4",
+          "6",
+          "7"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_1": 15,
+          "RageApplyAmount": 60
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4",
+          "6",
+          "7"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_1": 20,
+          "RageApplyAmount": 80
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4",
+          "6",
+          "7"
+        ]
+      },
+      "Legendary": {
+        "attributes": {},
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "auras": [
+          "4",
+          "6",
+          "7"
+        ]
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedHeal",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "Disable",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Low"
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerDied",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerReviveHeal",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "2": {
+        "Trigger": {
+          "type": "PlayerDied",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      },
+      "3": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    },
+    "auras": {
+      "4": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "HealthMax",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_1",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "5": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "6": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": 5,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Tier",
+                "Tiers": [
+                  "Legendary"
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "7": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RageApplyAmount",
+          "Operation": "Add",
+          "Value": 20,
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Tier",
+                "Tiers": [
+                  "Legendary"
+                ]
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 4000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 2000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 4000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.05,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PoisonApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 0
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "BurnApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 0
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          },
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RageApplyAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "HealReference",
+          "RageReference"
+        ]
+      },
+      "Deadly": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 25,
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "Low",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.05,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 0
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Priority": "Immediate",
+            "WorksIn": "CombatOnly"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "RegenApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.01,
+                  "ShouldRound": false
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 0
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

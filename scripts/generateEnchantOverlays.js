@@ -8,7 +8,7 @@ import { items } from '../items.js';
 //BazaarPatcher.apply();
 const execAsync = promisify(exec);
 function cleanName(name) {
-    return name.replace(/[ '"()\-_\.&]/g, '');
+    return name.replace(/[ '"()\-_\.&:]/g, '');
 }
 async function generateEnchantOverlays() {
     const tempDir = path.join(process.cwd(), 'temp');

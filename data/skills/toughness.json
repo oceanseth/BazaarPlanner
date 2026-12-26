@@ -1,0 +1,70 @@
+{
+  "name": "Toughness",
+  "cardId": "292f58c0-409b-4de7-a8d2-099a8629aa5e",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Dooley",
+    "Stelle",
+    "Jules",
+    "Vanessa",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "ShieldReference"
+  ],
+  "text": [
+    "Your items have +(5 » 10 » 20 » 40) Shield"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

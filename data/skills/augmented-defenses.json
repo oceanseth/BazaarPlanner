@@ -1,0 +1,55 @@
+{
+  "name": "Augmented Defenses",
+  "cardId": "c318939d-3ba2-41d8-ad5d-1b8267c0cf22",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "ShieldReference"
+  ],
+  "text": [
+    "Your items have +1 Shield. When you sell a Small item, this gains (1 » 2) bonus"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 1
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

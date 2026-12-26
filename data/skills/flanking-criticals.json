@@ -1,0 +1,126 @@
+{
+  "name": "Flanking Criticals",
+  "cardId": "7a301c09-3e32-473a-ba6c-89097657a400",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "The first time you use a large item, adjacent items gain (20 » 40 » 60)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 0,
+          "Custom_1": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_1": 40
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_1": 60
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "TriggerSource",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

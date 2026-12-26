@@ -1,0 +1,60 @@
+{
+  "name": "Overclocked",
+  "cardId": "fb89bd6d-2677-435a-a73a-e0350cdab29e",
+  "tier": 2,
+  "tags": [
+    "Dooley",
+    "Skill",
+    "Core",
+    "Cooldown"
+  ],
+  "text": [
+    "Your Cores' Cooldown is reduced by (10 » 15)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Core"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

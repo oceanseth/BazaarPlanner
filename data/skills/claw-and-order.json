@@ -1,0 +1,64 @@
+{
+  "name": "Claw and Order",
+  "cardId": "8a2d3f3c-09fb-4aa7-86a2-84fcccebe741",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "ShieldReference",
+    "HealthReference"
+  ],
+  "text": [
+    "If you have more Max Health than Shield, your Shield items have +50% Shield"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Multiply",
+          "Value": 1.5,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "HealthMax",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "Shield",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Self"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

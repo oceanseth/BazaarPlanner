@@ -1,0 +1,84 @@
+{
+  "name": "Trained",
+  "cardId": "0526054f-98da-4e95-be68-d25b26bb0fe3",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "SlowReference"
+  ],
+  "text": [
+    "When you Slow, a Weapon gains (5 » 10 » 15 » 20) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedSlow",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "TargetCount": 1,
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

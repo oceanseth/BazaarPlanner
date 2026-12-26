@@ -1,0 +1,51 @@
+{
+  "id": "4cebbbdc-db0c-4159-b651-1bb79c264bc9",
+  "name": "Lost Hero",
+  "day": 9,
+  "health": 3200,
+  "skills": [
+    {
+      "name": "Wanderlust",
+      "tier": 2
+    },
+    {
+      "name": "Insect Bite",
+      "tier": 3
+    },
+    {
+      "name": "Lethargy",
+      "tier": 2
+    },
+    {
+      "name": "Secrets of Life",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Fort",
+      "tier": 3
+    },
+    {
+      "name": "Flamberge",
+      "tier": 4
+    },
+    {
+      "name": "Hunter's Journal",
+      "tier": 2,
+      "enchant": "Golden"
+    },
+    {
+      "name": "Abacus",
+      "tier": 2
+    },
+    {
+      "name": "Heirlooms",
+      "tier": 2
+    },
+    {
+      "name": "Quill and Ink",
+      "tier": 2
+    }
+  ]
+}

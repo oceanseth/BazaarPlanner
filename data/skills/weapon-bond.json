@@ -1,0 +1,77 @@
+{
+  "name": "Weapon Bond",
+  "cardId": "5fcb9905-f244-44e0-8107-8c93bc96b326",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Weapon",
+    "Friend",
+    "Cooldown"
+  ],
+  "text": [
+    "Your leftmost Weapon is a Friend and has its cooldown reduced by (3 » 6)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Friend"
+          ],
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

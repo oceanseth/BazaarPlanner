@@ -1,0 +1,111 @@
+{
+  "name": "Farm to Table",
+  "cardId": "ed63ead8-5ba3-4972-b547-b1791484fccf",
+  "tier": 1,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Tool",
+    "Health"
+  ],
+  "text": [
+    "You have +(50 » 100 » 150) Max Health for each Tool you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 50
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 100
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 150
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Tool"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 1,
+                  "ShouldRound": true
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthMax",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthMax",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

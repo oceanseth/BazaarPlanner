@@ -1,0 +1,41 @@
+{
+  "name": "Epicurean Chocolate",
+  "cardId": "ca45968e-c996-412b-b359-7bfc3e70e893",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Medium",
+    "Food",
+    "DamageReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the end of a fight with this, adjacent items permanently gain (20 » 40 » 60 » 80) Damage and permanently Destroy this"
+  ],
+  "enchants": {},
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 60
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 80
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "b3c0c6f2-4f33-48cd-933f-53a54751d92b",
+  "name": "Byg",
+  "day": 7,
+  "health": 4000,
+  "skills": [
+    {
+      "name": "Workout Routine",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Pyg's Gym",
+      "tier": 2
+    },
+    {
+      "name": "Weights",
+      "tier": 2,
+      "enchant": "Shiny"
+    },
+    {
+      "name": "Oinkment",
+      "tier": 2,
+      "enchant": "Obsidian"
+    },
+    {
+      "name": "Championship Belt",
+      "tier": 4
+    },
+    {
+      "name": "Atlas Stone",
+      "tier": 2
+    }
+  ]
+}

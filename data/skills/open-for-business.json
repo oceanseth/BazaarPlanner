@@ -1,0 +1,199 @@
+{
+  "name": "Open for Business",
+  "cardId": "bead31da-27fe-4056-ab77-1adbb37bb973",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Property",
+    "Income"
+  ],
+  "text": [
+    "You have +(1 » 2 » 3 » 4) income for each Property you have (including Stash)"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 0
+        },
+        "abilities": [],
+        "auras": [
+          "3"
+        ]
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [],
+        "auras": [
+          "1"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        },
+        "abilities": [],
+        "auras": [
+          "2"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHandAndStash",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Property"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 2,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Income",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHandAndStash",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Property"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 3,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Income",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "2": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHandAndStash",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Property"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 4,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Income",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_1",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "3": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHandAndStash",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Property"
+                ],
+                "Operator": "Any"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Income",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

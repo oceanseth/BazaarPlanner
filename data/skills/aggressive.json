@@ -1,0 +1,79 @@
+{
+  "name": "Aggressive",
+  "cardId": "756024f8-ad19-4f9b-a3c1-3a93c285b5d1",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "Crit",
+    "DamageReference"
+  ],
+  "text": [
+    "When you use a Weapon, it gains (3 » 6 » 9 » 12)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 12
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "TriggerSource",
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

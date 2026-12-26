@@ -1,5 +1,6 @@
 import { Board } from './Board.js';
 import { updateUrlState, setupChangeListeners } from './utils.js';
+import { RuleEngine } from './rules/RuleEngine.js';
 
 export class Player {
     hostileTarget = null;
@@ -44,6 +45,7 @@ export class Player {
             amount -= overheal;
             this.log((source?source.name+" ":"")+"overhealed for "+overheal);
             this.overhealTriggers.forEach(func => func(overheal));
+            if(source) RuleEngine.performed(source,'OverHeal',this,overheal);
         }
         this.health += amount;
         if(!isLifesteal) {        
@@ -127,6 +129,7 @@ export class Player {
             if(damageMultiplier>1) damageMultiplier = 1;
         }
         damage = damage*damageMultiplier;
+        if(damage>0) RuleEngine.emit(this.board,{type:'PlayerDamaged',subject:this,amount:damage});
         if(ignoreShield || this.shield <= 0) {
             this.health -= damage;
             return damage;
@@ -224,6 +227,7 @@ export class Player {
         this.damageReduction = 0;
         this.burnDamageReceived = 0;
         this.poisonDamageReceived = 0;
+        RuleEngine.resetPlayer(this);
 
         this.fellBelowHalfHealth = false;
         this.diedOnce = false;

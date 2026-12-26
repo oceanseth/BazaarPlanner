@@ -1,0 +1,41 @@
+{
+  "name": "Pianissimo",
+  "cardId": "fcfba2b2-e418-4065-9b31-fdee2607983d",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "Tempo",
+    "TempoReference"
+  ],
+  "text": [
+    "When an enemy uses an item, gain 1 Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "TempoApplyAmount": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Action": {
+          "type": "PlayerTempoApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

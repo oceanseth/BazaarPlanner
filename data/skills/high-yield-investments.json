@@ -1,0 +1,72 @@
+{
+  "name": "High-Yield Investments",
+  "cardId": "a14d3877-304f-415f-9bc6-520d4fe142c5",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Crit",
+    "EconomyReference"
+  ],
+  "text": [
+    "Your items with value over 10 have +(10 » 15 » 20)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "SellPrice",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 10
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

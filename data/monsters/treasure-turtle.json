@@ -1,0 +1,54 @@
+{
+  "id": "7b768d49-b2cc-40f8-ab0f-2d0ed36a0c56",
+  "name": "Treasure Turtle",
+  "day": 7,
+  "health": 1700,
+  "skills": [
+    {
+      "name": "Hunker Down",
+      "tier": 1
+    },
+    {
+      "name": "Toughness",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Dreampearl",
+      "tier": 3
+    },
+    {
+      "name": "Seaweed",
+      "tier": 1
+    },
+    {
+      "name": "Sea Shell",
+      "tier": 1
+    },
+    {
+      "name": "Turtle Shell",
+      "tier": 2
+    },
+    {
+      "name": "Catfish",
+      "tier": 2
+    },
+    {
+      "name": "Pearl",
+      "tier": 2
+    },
+    {
+      "name": "Clamera",
+      "tier": 1
+    },
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Lucky Clover",
+      "tier": 2
+    }
+  ]
+}

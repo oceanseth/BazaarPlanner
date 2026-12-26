@@ -1,0 +1,107 @@
+{
+  "name": "Void Render",
+  "cardId": "73722d74-be04-4c9a-a925-6f235feeb11f",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "BurnReference"
+  ],
+  "text": [
+    "When you destroy an item, your items gain (100 » 200) Damage and (10 » 20) Burn"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 100,
+          "Custom_1": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 200,
+          "Custom_1": 20
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedDestruction",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "WorksIn": "CombatOnly"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedDestruction",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "WorksIn": "CombatOnly"
+      }
+    }
+  }
+}

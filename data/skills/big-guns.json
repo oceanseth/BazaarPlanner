@@ -1,0 +1,60 @@
+{
+  "name": "Big Guns",
+  "cardId": "f380f03c-3c71-4cae-b423-43fa31a5c3a3",
+  "tier": 3,
+  "tags": [
+    "Dooley",
+    "Jules",
+    "Vanessa",
+    "Mak",
+    "Pygmalien",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Your Large items have double damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Multiply",
+          "Value": 2,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

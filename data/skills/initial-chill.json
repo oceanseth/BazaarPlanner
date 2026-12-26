@@ -1,0 +1,112 @@
+{
+  "name": "Initial Chill",
+  "cardId": "05ea3ce6-0626-45c5-af36-a7711200d431",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Jules",
+    "Vanessa",
+    "Mak",
+    "Pygmalien",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Freeze"
+  ],
+  "text": [
+    "The first time you use a large item, Freeze an item (2 » 3 » 4) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "FreezeAmount": 2000,
+          "FreezeTargets": 1,
+          "Custom_0": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "FreezeAmount": 3000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FreezeAmount": 4000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

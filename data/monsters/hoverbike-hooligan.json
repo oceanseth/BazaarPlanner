@@ -1,0 +1,42 @@
+{
+  "id": "38936647-a688-49d1-8e5c-9c2c79f18a18",
+  "name": "Hoverbike Hooligan",
+  "day": 3,
+  "health": 650,
+  "skills": [
+    {
+      "name": "Gunner",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Gunpowder",
+      "tier": 1
+    },
+    {
+      "name": "Laser Pistol",
+      "tier": 1
+    },
+    {
+      "name": "SMG",
+      "tier": 1
+    },
+    {
+      "name": "Bolas",
+      "tier": 0
+    },
+    {
+      "name": "Weakpoint Detector",
+      "tier": 0
+    },
+    {
+      "name": "Grappling Hook",
+      "tier": 1
+    },
+    {
+      "name": "Eagle Talisman",
+      "tier": 1
+    }
+  ]
+}

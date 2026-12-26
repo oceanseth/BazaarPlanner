@@ -1,0 +1,80 @@
+{
+  "name": "Snowstorm",
+  "cardId": "e7cc942b-96c5-4b90-a916-b3db0ee4bfe7",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "FreezeReference",
+    "DamageReference"
+  ],
+  "text": [
+    "When you Freeze, a Weapon gains (10 » 20 » 30 » 40) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedFreeze",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "TargetCount": 1,
+          "Target": {
+            "type": "Random",
+            "ExcludeSelf": true,
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

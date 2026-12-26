@@ -1,0 +1,757 @@
+{
+  "name": "Ancient Locket",
+  "cardId": "d641c57b-ab42-4b2f-b4f4-addd18eb7100",
+  "tier": 1,
+  "tags": [
+    "Karnok",
+    "Small",
+    "Apparel",
+    "Relic",
+    "RageReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you become Enraged, destroy this and you take no damage for (2 » 3 » 4) seconds"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When this is destroyed, Slow an item 4 second(s)",
+    "Icy": "When this is destroyed, Freeze an item 2 second(s)",
+    "Turbo": "When this is destroyed, Haste an item 4 second(s)",
+    "Shielded": "When this is destroyed, Shield 200",
+    "Restorative": "When this is destroyed, Heal 200",
+    "Toxic": "When this is destroyed, Poison 20",
+    "Fiery": "When this is destroyed, Burn 20",
+    "Deadly": "When this is Destroyed, your items gain 25% Crit Chance",
+    "Shiny": "You take no damage for an additional second",
+    "Radiant": "When this is destroyed, your items become immune to Freeze, Slow and Destroy 6 seconds",
+    "Obsidian": "When this is destroyed, deal 200 Damage",
+    "Mossy": "When this is destroyed, Regen 20"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_7": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "7"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [
+          "0",
+          "3",
+          "4",
+          "7"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        },
+        "abilities": [
+          "0",
+          "5",
+          "6",
+          "7"
+        ],
+        "auras": []
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Disable",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Prerequisites": [],
+        "Priority": "Low",
+        "WorksIn": "CombatOnly"
+      },
+      "1": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "PercentDamageReduction",
+          "Value": 100,
+          "Operation": "Add",
+          "Duration": {
+            "type": "CombatDuration",
+            "DurationInMs": 2000
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "Enchantment": "Shiny"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 0
+          }
+        ],
+        "WorksIn": "CombatOnly"
+      },
+      "2": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "PercentDamageReduction",
+          "Value": 100,
+          "Operation": "Add",
+          "Duration": {
+            "type": "CombatDuration",
+            "DurationInMs": 3000
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "Enchantment": "Shiny"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "WorksIn": "CombatOnly"
+      },
+      "3": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "PercentDamageReduction",
+          "Value": 100,
+          "Operation": "Add",
+          "Duration": {
+            "type": "CombatDuration",
+            "DurationInMs": 3000
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "Enchantment": "Shiny"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 0
+          }
+        ],
+        "WorksIn": "CombatOnly"
+      },
+      "4": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "PercentDamageReduction",
+          "Value": 100,
+          "Operation": "Add",
+          "Duration": {
+            "type": "CombatDuration",
+            "DurationInMs": 4000
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "Enchantment": "Shiny"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "WorksIn": "CombatOnly"
+      },
+      "5": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "PercentDamageReduction",
+          "Value": 100,
+          "Operation": "Add",
+          "Duration": {
+            "type": "CombatDuration",
+            "DurationInMs": 4000
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "Enchantment": "Shiny"
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 0
+          }
+        ],
+        "WorksIn": "CombatOnly"
+      },
+      "6": {
+        "Trigger": {
+          "type": "BeforeCardDestroyed",
+          "Subject": {
+            "type": "Self"
+          },
+          "Source": {
+            "type": "Self"
+          }
+        },
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "AttributeType": "PercentDamageReduction",
+          "Value": 100,
+          "Operation": "Add",
+          "Duration": {
+            "type": "CombatDuration",
+            "DurationInMs": 5000
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "HasEnchantment",
+                "Enchantment": "Shiny"
+              }
+            },
+            "Comparison": "GreaterThanOrEqual",
+            "Amount": 1
+          }
+        ],
+        "WorksIn": "CombatOnly"
+      },
+      "7": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_7",
+          "Operation": "Add",
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "High"
+      }
+    },
+    "auras": {
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_3",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 4000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 2000
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 4000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 200
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 200
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 20
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 20
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Deadly": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 25,
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "Low"
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 100,
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Duration": {
+                "type": "CombatDuration",
+                "DurationInMs": 6000
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            }
+          },
+          "e2": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 100,
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Duration": {
+                "type": "CombatDuration",
+                "DurationInMs": 6000
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand"
+              }
+            }
+          },
+          "e3": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "ModifyAttribute",
+              "Value": 1,
+              "AttributeType": "DestroyImmunity",
+              "Operation": "Add",
+              "Duration": {
+                "type": "CombatDuration",
+                "DurationInMs": 6000
+              },
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "ExcludeSelf": true
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 200
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "BeforeCardDestroyed",
+              "Subject": {
+                "type": "Self"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 20
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "60be5dca-6908-439c-843a-92dcb5b5dc4e",
+  "name": "Sparring Partner",
+  "day": 10,
+  "health": 25,
+  "skills": [
+    {
+      "name": "Sparring Partner",
+      "tier": 4
+    }
+  ],
+  "items": [],
+  "dayEstimated": true
+}

@@ -1,0 +1,47 @@
+{
+  "id": "dbc00a8b-7fae-4792-a9da-698d3cd4f578",
+  "name": "Gorgon Noble",
+  "day": 5,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Petrifying Gaze",
+      "tier": 1
+    },
+    {
+      "name": "Paralytic Poison",
+      "tier": 1
+    },
+    {
+      "name": "Initial Dose",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Black Rose",
+      "tier": 2
+    },
+    {
+      "name": "Clockwork Blades",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Nightshade",
+      "tier": 2
+    },
+    {
+      "name": "Gorgon Spore",
+      "tier": 2
+    },
+    {
+      "name": "Basilisk Fang",
+      "tier": 2
+    }
+  ]
+}

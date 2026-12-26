@@ -1,0 +1,65 @@
+{
+  "name": "Lunch Box",
+  "cardId": "a01cd513-8d2b-45c7-b5ba-6d4dcdd23065",
+  "tier": 1,
+  "tags": [
+    "Stelle",
+    "Medium",
+    "Regen"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each day, get a Small Food from any Hero",
+    "When you sell a Food, Regen (1 » 2 » 3) Regen"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Shiny": "...and Enchant the item with Shiny if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Radiant": "...and Enchant the item with Radiant if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

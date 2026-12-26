@@ -40,3 +40,7 @@ lerna-debug.log*
 # Test results
 test-results.txt
 test-failures-only.txt
+
+# Downloaded game data and the browser profile that fetches it
+.cache/
+__pycache__/

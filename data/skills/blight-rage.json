@@ -1,0 +1,77 @@
+{
+  "name": "Blight Rage",
+  "cardId": "0012231c-bc8a-4367-a652-378440652e11",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "PoisonReference",
+    "RageReference"
+  ],
+  "text": [
+    "When you become Enraged, your items gain (3 » 6 » 9 » 12) Poison"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 9
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 12
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "AttributeType": "PoisonApplyAmount",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Poison"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Low"
+      }
+    }
+  }
+}

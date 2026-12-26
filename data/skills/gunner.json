@@ -1,0 +1,60 @@
+{
+  "name": "Gunner",
+  "cardId": "315dc6e8-bc86-4ea5-9c6a-23848028456a",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Karnok",
+    "Skill",
+    "Ammo"
+  ],
+  "text": [
+    "Your items have +(1 » 2 » 3) Max Ammo"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "AmmoMax",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "AmmoMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

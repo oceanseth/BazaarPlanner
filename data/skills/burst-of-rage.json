@@ -1,0 +1,51 @@
+{
+  "name": "Burst of Rage",
+  "cardId": "56cf21ff-db2c-4f49-af5f-cf9a01508e6f",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Rage"
+  ],
+  "text": [
+    "At the start of each fight, gain (5 » 10 » 15 » 20) Rage"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "RageApplyAmount": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "RageApplyAmount": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "RageApplyAmount": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RageApplyAmount": 20
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

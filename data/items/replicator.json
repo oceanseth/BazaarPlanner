@@ -1,0 +1,91 @@
+{
+  "name": "Replicator",
+  "cardId": "23b02114-7d1b-4481-89d4-b68691dd2464",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Medium",
+    "Tech",
+    "Charge"
+  ],
+  "cooldown": 5,
+  "ammo": null,
+  "text": [
+    "Charge adjacent items from another Hero 2 second(s)",
+    "At the start of each day, get an item from another Hero"
+  ],
+  "enchants": {
+    "Golden": "...and Enchant the item with Golden if able",
+    "Heavy": "...and Enchant the item with Heavy if able",
+    "Icy": "...and Enchant the item with Icy if able",
+    "Turbo": "...and Enchant the item with Turbo if able",
+    "Shielded": "...and Enchant the item with Shielded if able",
+    "Restorative": "...and Enchant the item with Restorative if able",
+    "Toxic": "...and Enchant the item with Toxic if able",
+    "Fiery": "...and Enchant the item with Fiery if able",
+    "Shiny": "...and Enchant the item with Shiny if able",
+    "Deadly": "...and Enchant the item with Deadly if able",
+    "Radiant": "...and Enchant the item with Radiant if able",
+    "Obsidian": "...and Enchant the item with Obsidian if able",
+    "Mossy": "...and Enchant the item with Mossy if able"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 5000,
+          "ChargeTargets": 2,
+          "ChargeAmount": 2000
+        }
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "PlayerHero",
+                  "IsSameAsPlayerHero": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {},
+      "Heavy": {},
+      "Icy": {},
+      "Turbo": {},
+      "Shielded": {},
+      "Restorative": {},
+      "Toxic": {},
+      "Fiery": {},
+      "Shiny": {},
+      "Deadly": {},
+      "Radiant": {},
+      "Obsidian": {},
+      "Mossy": {}
+    }
+  }
+}

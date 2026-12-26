@@ -1,0 +1,42 @@
+{
+  "id": "d9e56b4c-8ad2-465d-b44c-45a7f2562bde",
+  "name": "Annex Trooper",
+  "day": 7,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Tracer Fire",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Welding Helmet",
+      "tier": 1
+    },
+    {
+      "name": "Plasma Grenade",
+      "tier": 1
+    },
+    {
+      "name": "Nitro",
+      "tier": 2
+    },
+    {
+      "name": "Welding Torch",
+      "tier": 1
+    },
+    {
+      "name": "Plasma Rifle",
+      "tier": 2
+    },
+    {
+      "name": "Incendiary Rounds",
+      "tier": 1
+    },
+    {
+      "name": "Induction Aegis",
+      "tier": 2
+    }
+  ]
+}

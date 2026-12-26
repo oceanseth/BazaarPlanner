@@ -1,0 +1,64 @@
+{
+  "name": "D Minor",
+  "cardId": "ce747c02-88f1-4ca1-bd9f-48ae2cdb4186",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "ShieldReference",
+    "Tempo"
+  ],
+  "text": [
+    "When you use a Shield item on a D Note, gain (1 » 2 » 3) Tempo"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 1
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Tempo",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

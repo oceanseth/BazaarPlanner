@@ -1,0 +1,809 @@
+{
+  "name": "Booby Trap",
+  "cardId": "fe1a40e3-cedc-4a7f-83f0-998286f71725",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "Toy",
+    "Trap",
+    "Freeze"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "The first time an enemy uses an item, Freeze it and (1 » 2 » 3) item(s) 2 second(s)"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "The first time an enemy uses an item, Slow 2 items 3 seconds",
+    "Icy": "This Freezes for twice as long",
+    "Turbo": "The first time an enemy uses an item, Haste 2 items 3 seconds",
+    "Shielded": "The first time an enemy uses an item, Shield equal to 20% of your Max Health",
+    "Restorative": "The first time an enemy uses an item, Heal equal to 20% of your Max Health",
+    "Toxic": "The first time an enemy uses an item, Poison 40",
+    "Fiery": "The first time an enemy uses an item, Burn 40",
+    "Shiny": "This triggers the first two times an enemy uses an item",
+    "Deadly": "Your items have +25% Crit Chance",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "The first time an enemy uses an item, deal Damage equal to 20% of your Max Health",
+    "Mossy": "The first time an enemy uses an item, Regen 40"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "FreezeAmount": 2000,
+          "FreezeTargets": 1,
+          "Custom_0": 0,
+          "Custom_1": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "FreezeTargets": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FreezeTargets": 3
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "TriggerSource",
+              "IsNot": true
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Low"
+      },
+      "1": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "TriggerSource"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "LessThan",
+                "ComparisonValue": {
+                  "type": "CardAttribute",
+                  "AttributeType": "Custom_1",
+                  "Target": {
+                    "type": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 1,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Low"
+      },
+      "2": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "attributes": {
+          "SlowTargets": 2,
+          "SlowAmount": 3000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "FreezeAmount",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "attributes": {
+          "HasteTargets": 2,
+          "HasteAmount": 3000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 0
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 0
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 40
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 40
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_1",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 25,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "auras": {
+          "e2": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "PlayerAttribute",
+                "AttributeType": "HealthMax",
+                "Target": {
+                  "type": "PlayerRelative",
+                  "TargetMode": "Self"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.2,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 0
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "ItemUsed",
+              "Subject": {
+                "type": "Section",
+                "TargetSection": "OpponentHand"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            },
+            "Prerequisites": [
+              {
+                "type": "CardCount",
+                "Subject": {
+                  "type": "Self",
+                  "Conditions": {
+                    "type": "Attribute",
+                    "Attribute": "Custom_0",
+                    "ComparisonOperator": "LessThanOrEqual",
+                    "ComparisonValue": {
+                      "type": "CardAttribute",
+                      "AttributeType": "Custom_1",
+                      "Target": {
+                        "type": "Self"
+                      },
+                      "Modifier": {
+                        "ModifyMode": "Multiply",
+                        "Value": 1,
+                        "ShouldRound": true
+                      }
+                    }
+                  }
+                },
+                "Comparison": "Equal",
+                "Amount": 1
+              }
+            ],
+            "Priority": "Highest"
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 40
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

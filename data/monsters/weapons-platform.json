@@ -1,0 +1,50 @@
+{
+  "id": "d63f985a-2960-408e-97ea-f023d4afd440",
+  "name": "Weapons Platform",
+  "day": 9,
+  "health": 2750,
+  "skills": [
+    {
+      "name": "Distributed Systems",
+      "tier": 3
+    },
+    {
+      "name": "Keen Eye",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Cog",
+      "tier": 2
+    },
+    {
+      "name": "Kinetic Cannon",
+      "tier": 2
+    },
+    {
+      "name": "Power Bank",
+      "tier": 2
+    },
+    {
+      "name": "Coolant",
+      "tier": 2
+    },
+    {
+      "name": "First Aiden",
+      "tier": 2
+    },
+    {
+      "name": "Laser Pistol",
+      "tier": 2
+    },
+    {
+      "name": "Power Sander",
+      "tier": 2
+    },
+    {
+      "name": "SMG",
+      "tier": 2
+    }
+  ]
+}

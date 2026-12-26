@@ -1,0 +1,21 @@
+{
+  "name": "E Major",
+  "cardId": "1214268a-88fa-49f0-80d2-2be346318d4a",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "HealReference",
+    "RegenReference"
+  ],
+  "text": [
+    "Heal or Regen items on E Notes have +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

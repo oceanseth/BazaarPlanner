@@ -1,0 +1,47 @@
+{
+  "id": "d3439b21-bde3-47cc-9f4e-d92987b942aa",
+  "name": "Mad Diver",
+  "day": 10,
+  "health": 4000,
+  "skills": [
+    {
+      "name": "Underwater Wonder",
+      "tier": 2
+    },
+    {
+      "name": "Submerged",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Shipwreck",
+      "tier": 3
+    },
+    {
+      "name": "Bilge Worm",
+      "tier": 2
+    },
+    {
+      "name": "Starfish",
+      "tier": 2,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Diving Helmet",
+      "tier": 3
+    },
+    {
+      "name": "Honing Steel",
+      "tier": 2
+    },
+    {
+      "name": "Dive Weights",
+      "tier": 2
+    },
+    {
+      "name": "Pearl",
+      "tier": 2
+    }
+  ]
+}

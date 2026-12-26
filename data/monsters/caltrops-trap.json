@@ -1,0 +1,38 @@
+{
+  "id": "16a97acb-0b8c-4d04-b30a-c861a52a82e2",
+  "name": "Caltrops Trap",
+  "day": 9,
+  "health": 2325,
+  "skills": [],
+  "items": [
+    {
+      "name": "Caltrops",
+      "tier": 3,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Caltrops",
+      "tier": 3,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Lockbox",
+      "tier": 2,
+      "enchant": "Fiery",
+      "attributes": {
+        "SellPrice": 24
+      }
+    },
+    {
+      "name": "Caltrops",
+      "tier": 3,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Caltrops",
+      "tier": 3,
+      "enchant": "Fiery"
+    }
+  ],
+  "dayEstimated": true
+}

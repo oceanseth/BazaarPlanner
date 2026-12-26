@@ -1,0 +1,38 @@
+{
+  "id": "a2baf3bc-6164-4a16-ab41-48b450f694d1",
+  "name": "Foreman",
+  "day": 6,
+  "health": 1200,
+  "skills": [
+    {
+      "name": "Sabotage",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Skill Voucher",
+      "tier": 2
+    },
+    {
+      "name": "Chris Army Knife",
+      "tier": 1
+    },
+    {
+      "name": "Power Sander",
+      "tier": 1
+    },
+    {
+      "name": "Crane",
+      "tier": 2
+    },
+    {
+      "name": "Forklift",
+      "tier": 2
+    },
+    {
+      "name": "Cog",
+      "tier": 2
+    }
+  ]
+}

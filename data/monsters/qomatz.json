@@ -1,0 +1,46 @@
+{
+  "id": "a5103989-fb08-4ac6-a5e8-6a610e0b1d46",
+  "name": "Qomatz",
+  "day": 10,
+  "health": 2750,
+  "skills": [
+    {
+      "name": "Ancient Vengeance",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Cosmic Plumage",
+      "tier": 3
+    },
+    {
+      "name": "Claws",
+      "tier": 3,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Viper Cane",
+      "tier": 3,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Basilisk Fang",
+      "tier": 2,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Philosopher's Stone",
+      "tier": 2,
+      "enchant": "Toxic",
+      "attributes": {
+        "RegenApplyAmount": 50
+      }
+    },
+    {
+      "name": "Ethergy Conduit",
+      "tier": 3
+    }
+  ],
+  "dayEstimated": true
+}

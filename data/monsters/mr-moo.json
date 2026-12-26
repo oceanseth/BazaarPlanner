@@ -1,0 +1,47 @@
+{
+  "id": "72411b58-e99a-44a9-a43f-9767896c7508",
+  "name": "Mr. Moo",
+  "day": 9,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Dual Wield",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Disguise",
+      "tier": 3
+    },
+    {
+      "name": "Incendiary Rounds",
+      "tier": 3
+    },
+    {
+      "name": "Tommoo Gun",
+      "tier": 3
+    },
+    {
+      "name": "Incendiary Rounds",
+      "tier": 3
+    },
+    {
+      "name": "Incendiary Rounds",
+      "tier": 3
+    },
+    {
+      "name": "Tommoo Gun",
+      "tier": 3
+    },
+    {
+      "name": "Incendiary Rounds",
+      "tier": 3
+    },
+    {
+      "name": "Cellar",
+      "tier": 3
+    }
+  ],
+  "dayEstimated": true
+}

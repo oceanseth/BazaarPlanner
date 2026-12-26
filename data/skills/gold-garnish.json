@@ -1,0 +1,63 @@
+{
+  "name": "Gold Garnish",
+  "cardId": "a557b352-cc6d-45f8-aa3c-d070997cd8cc",
+  "tier": 3,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Food",
+    "Crit",
+    "EconomyReference"
+  ],
+  "text": [
+    "You Food have +Crit Chance equal to half your Gold"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "Gold",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": false
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Food"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

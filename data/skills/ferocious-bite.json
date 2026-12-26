@@ -1,0 +1,83 @@
+{
+  "name": "Ferocious Bite",
+  "cardId": "4e5bc2ed-7d12-444a-9547-5b92db6c7618",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "CritReference"
+  ],
+  "text": [
+    "Your slowest Weapon has +Damage equal to its Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "Random",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "And",
+                "Conditions": [
+                  {
+                    "type": "AttributeHighest",
+                    "AttributeType": "CooldownMax"
+                  },
+                  {
+                    "type": "Tag",
+                    "Tags": [
+                      "Weapon"
+                    ],
+                    "Operator": "Any"
+                  }
+                ]
+              }
+            }
+          },
+          "Target": {
+            "type": "Random",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "AttributeHighest",
+                      "AttributeType": "CooldownMax"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Weapon"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

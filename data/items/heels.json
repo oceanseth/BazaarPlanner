@@ -1,0 +1,1029 @@
+{
+  "name": "Heels",
+  "cardId": "6d77bee5-7e9c-46f4-974f-38c26e4615be",
+  "tier": 2,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "Apparel",
+    "Crit",
+    "CritReference",
+    "DamageReference",
+    "HealReference",
+    "ShieldReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "Adjacent items have +(20 » 40)% Crit Chance",
+    "Adjacent items have +Damage, Heal, and Shield equal to half their Crit Chance"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "When you Crit with an adjacent item, Slow an item 1 second(s)",
+    "Icy": "When you Crit with an adjacent item, Freeze an item 0.5 second(s)",
+    "Turbo": "When you Crit with an adjacent item, Haste an item 1 second(s)",
+    "Shielded": "When you Crit with an adjacent item, Shield 40",
+    "Restorative": "When you Crit with an adjacent item, Heal 40",
+    "Toxic": "When you Crit with an adjacent item, Poison 4",
+    "Fiery": "When you Crit with an adjacent item, Burn 4",
+    "Shiny": "This has double Damage, Heal and Shield bonus",
+    "Deadly": "This has double Crit bonus",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "When you Crit with an adjacent item, deal 40 Damage",
+    "Mossy": "When you Crit with an adjacent item, Regen 4"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "Tag",
+                          "Tags": [
+                            "Weapon"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "2": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "RightCard"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HiddenTag",
+                          "Tags": [
+                            "Shield"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "3": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HiddenTag",
+                          "Tags": [
+                            "Shield"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "4": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "RightCard"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HiddenTag",
+                          "Tags": [
+                            "Heal"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "5": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "LeftCard"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "LeftCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "HiddenTag",
+                          "Tags": [
+                            "Heal"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "6": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "Positional",
+              "Origin": "Self",
+              "TargetMode": "RightCard"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "RightCard",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "CanCrit"
+                },
+                {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "Or",
+                      "Conditions": [
+                        {
+                          "type": "Tag",
+                          "Tags": [
+                            "Weapon"
+                          ],
+                          "Operator": "Any"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 1000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 1000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 40
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 40
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 4
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 4
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "RightCard"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "And",
+                      "Conditions": [
+                        {
+                          "type": "Or",
+                          "Conditions": [
+                            {
+                              "type": "Tag",
+                              "Tags": [
+                                "Weapon"
+                              ],
+                              "Operator": "Any"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "DamageAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "And",
+                      "Conditions": [
+                        {
+                          "type": "Or",
+                          "Conditions": [
+                            {
+                              "type": "Tag",
+                              "Tags": [
+                                "Weapon"
+                              ],
+                              "Operator": "Any"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e3": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "RightCard"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "And",
+                      "Conditions": [
+                        {
+                          "type": "Or",
+                          "Conditions": [
+                            {
+                              "type": "HiddenTag",
+                              "Tags": [
+                                "Shield"
+                              ],
+                              "Operator": "Any"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e4": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "ShieldApplyAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "And",
+                      "Conditions": [
+                        {
+                          "type": "Or",
+                          "Conditions": [
+                            {
+                              "type": "HiddenTag",
+                              "Tags": [
+                                "Shield"
+                              ],
+                              "Operator": "Any"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e5": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "RightCard"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "RightCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "And",
+                      "Conditions": [
+                        {
+                          "type": "Or",
+                          "Conditions": [
+                            {
+                              "type": "HiddenTag",
+                              "Tags": [
+                                "Heal"
+                              ],
+                              "Operator": "Any"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "e6": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "HealAmount",
+              "Operation": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "CritChance",
+                "Target": {
+                  "type": "Positional",
+                  "Origin": "Self",
+                  "TargetMode": "LeftCard"
+                },
+                "Modifier": {
+                  "ModifyMode": "Multiply",
+                  "Value": 0.5,
+                  "ShouldRound": true
+                }
+              },
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "LeftCard",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "And",
+                      "Conditions": [
+                        {
+                          "type": "Or",
+                          "Conditions": [
+                            {
+                              "type": "HiddenTag",
+                              "Tags": [
+                                "Heal"
+                              ],
+                              "Operator": "Any"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "DamageReference",
+          "HealReference",
+          "ShieldReference"
+        ]
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 40
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardCritted",
+              "Subject": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 4
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

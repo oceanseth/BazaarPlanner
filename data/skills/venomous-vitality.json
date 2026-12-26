@@ -1,0 +1,73 @@
+{
+  "name": "Venomous Vitality",
+  "cardId": "6f593cc1-b44a-43d6-a83b-a68fb477aef2",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Mak",
+    "Karnok",
+    "Skill",
+    "Regen",
+    "PoisonReference"
+  ],
+  "text": [
+    "You have +Regen equal to half the Poison on an enemy"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 0
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "RegenApplyAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthRegen",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RegenApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "Poison",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Opponent"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 0.5,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

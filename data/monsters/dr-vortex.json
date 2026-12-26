@@ -1,0 +1,35 @@
+{
+  "id": "93d7bb74-2d23-4ccc-a99f-9380afaf738a",
+  "name": "Dr. Vortex",
+  "day": 8,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Neophiliac",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Lightning Rod",
+      "tier": 2
+    },
+    {
+      "name": "Lightbulb",
+      "tier": 2
+    },
+    {
+      "name": "Tesla Coil",
+      "tier": 2,
+      "enchant": "Turbo"
+    },
+    {
+      "name": "Weather Machine",
+      "tier": 2
+    },
+    {
+      "name": "Tiny World Ticket",
+      "tier": 4
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Prosperity",
+  "cardId": "3c42764f-2a89-4fa2-b901-ca2ec127c411",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "ShieldReference",
+    "EconomyReference"
+  ],
+  "text": [
+    "Your items have +Shield equal to the value of your items"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ShieldApplyAmount": 0
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "ShieldApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttributeAggregate",
+            "AttributeType": "SellPrice",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Shield"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

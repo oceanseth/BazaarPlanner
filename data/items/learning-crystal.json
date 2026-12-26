@@ -1,0 +1,133 @@
+{
+  "name": "Learning Crystal",
+  "cardId": "55a20bf3-e81a-4f76-ade4-75d56b41f29c",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Small",
+    "Loot"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, learn a Skill from another Hero"
+  ],
+  "enchants": {
+    "Golden": "This will only give Gold or Income skills",
+    "Heavy": "This will only give Slow skills",
+    "Icy": "This will only give Freeze skills",
+    "Turbo": "This will only give Haste skills",
+    "Shielded": "This will only give Shield skills",
+    "Restorative": "This will only give Heal skills",
+    "Toxic": "This will only give Poison skills",
+    "Fiery": "This will only give Burn skills",
+    "Shiny": "At the start of each day, get an additional Skill",
+    "Deadly": "This will only give Crit skills",
+    "Radiant": "Adjacent items are affected by Freeze and Slow for half as long",
+    "Obsidian": "This will only give Damage or Weapon skills",
+    "Mossy": "This will only give Regen skills"
+  },
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "SellPrice": 0
+        }
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "tags": [
+          "EconomyReference"
+        ]
+      },
+      "Heavy": {
+        "tags": [
+          "SlowReference"
+        ]
+      },
+      "Icy": {
+        "tags": [
+          "FreezeReference"
+        ]
+      },
+      "Turbo": {
+        "attributes": {
+          "Custom_1": 1
+        },
+        "tags": [
+          "HasteReference"
+        ]
+      },
+      "Shielded": {
+        "tags": [
+          "ShieldReference"
+        ]
+      },
+      "Restorative": {
+        "tags": [
+          "HealReference"
+        ]
+      },
+      "Toxic": {
+        "tags": [
+          "PoisonReference"
+        ]
+      },
+      "Fiery": {
+        "tags": [
+          "BurnReference"
+        ]
+      },
+      "Shiny": {},
+      "Deadly": {
+        "tags": [
+          "CritReference"
+        ]
+      },
+      "Radiant": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentFreezeReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          },
+          "e2": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "PercentSlowReduction",
+              "Operation": "Add",
+              "Value": 50,
+              "Target": {
+                "type": "Positional",
+                "Origin": "Self",
+                "TargetMode": "Neighbor"
+              }
+            }
+          }
+        }
+      },
+      "Obsidian": {
+        "tags": [
+          "DamageReference"
+        ]
+      },
+      "Mossy": {
+        "tags": [
+          "RegenReference"
+        ]
+      }
+    }
+  }
+}

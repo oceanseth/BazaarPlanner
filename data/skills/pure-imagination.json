@@ -1,0 +1,61 @@
+{
+  "name": "Pure Imagination",
+  "cardId": "d2a0ff45-b7bc-4a3a-9deb-8a7f9ef802f9",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Toy"
+  ],
+  "text": [
+    "Your leftmost item is a Toy and has its cooldown reduced by (3 » 6)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 6
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "AddTagsList",
+          "Tags": [
+            "Toy"
+          ],
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard"
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "LeftMostCard"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "name": "Healthy Lifestyle",
+  "cardId": "76ac0aa6-ef43-4a5b-9a30-f0ab4186dc83",
+  "tier": 1,
+  "tags": [
+    "Pygmalien",
+    "Mak",
+    "Jules",
+    "Skill",
+    "Regen"
+  ],
+  "text": [
+    "You have +(3 » 6 » 9) Regen for each non-Weapon item you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "RegenApplyAmount": 0,
+          "Custom_0": 3,
+          "Custom_1": 3,
+          "Custom_2": 0
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 6,
+          "Custom_1": 6
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 9,
+          "Custom_1": 9
+        },
+        "abilities": [],
+        "auras": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "RegenApplyAmount",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "HealthRegen",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "RegenApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Tag",
+                "Tags": [
+                  "Weapon"
+                ],
+                "Operator": "None"
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

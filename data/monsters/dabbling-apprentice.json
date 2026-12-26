@@ -1,0 +1,34 @@
+{
+  "id": "8e389a21-9e14-49c4-bdf3-24183f9f9295",
+  "name": "Dabbling Apprentice",
+  "day": 3,
+  "health": 300,
+  "skills": [
+    {
+      "name": "Panic",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Crash Site Ticket",
+      "tier": 4
+    },
+    {
+      "name": "Bottled Lightning",
+      "tier": 1
+    },
+    {
+      "name": "Tazidian Dagger",
+      "tier": 0
+    },
+    {
+      "name": "Fire Potion",
+      "tier": 1
+    },
+    {
+      "name": "Catalyst",
+      "tier": 1
+    }
+  ]
+}

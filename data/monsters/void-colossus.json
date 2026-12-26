@@ -1,0 +1,38 @@
+{
+  "id": "776c224d-1e4e-4a20-8516-550b94c05ff1",
+  "name": "Void Colossus",
+  "day": 10,
+  "health": 4000,
+  "skills": [
+    {
+      "name": "Void Energy",
+      "tier": 3
+    },
+    {
+      "name": "Void Rage",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Ruby",
+      "tier": 2
+    },
+    {
+      "name": "Void Ray",
+      "tier": 2
+    },
+    {
+      "name": "Eye of the Colossus",
+      "tier": 4
+    },
+    {
+      "name": "Void Ray",
+      "tier": 2
+    },
+    {
+      "name": "Void Shield",
+      "tier": 3
+    }
+  ]
+}

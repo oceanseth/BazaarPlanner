@@ -1,0 +1,114 @@
+{
+  "name": "Nanobot Construction",
+  "cardId": "13d8c01f-b2a7-4a21-9892-de5b645556bc",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Cooldown"
+  ],
+  "text": [
+    "Your Large items' Cooldowns are reduced by (2 » 3)% for each Small item you have"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 2,
+          "Custom_1": 2,
+          "Custom_2": 0
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 3,
+          "Custom_1": 3
+        },
+        "abilities": [],
+        "auras": [
+          "0"
+        ]
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardCount",
+            "Target": {
+              "type": "Section",
+              "TargetSection": "SelfHand",
+              "Conditions": {
+                "type": "Size",
+                "Sizes": [
+                  "Small"
+                ]
+              }
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "Custom_0",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      "9": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "Custom_2",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_1",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Self"
+          }
+        }
+      }
+    }
+  }
+}

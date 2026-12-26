@@ -1,0 +1,49 @@
+{
+  "id": "8f73d2d6-6071-4464-bb19-8e0783de4df0",
+  "name": "Lord Arken",
+  "day": 10,
+  "health": 4700,
+  "skills": [
+    {
+      "name": "Unwavering",
+      "tier": 3
+    },
+    {
+      "name": "Strength",
+      "tier": 3
+    },
+    {
+      "name": "Flurry of Blows",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Vitality Potion",
+      "tier": 3,
+      "attributes": {
+        "AmmoMax": 2
+      }
+    },
+    {
+      "name": "Gatling Gun",
+      "tier": 3
+    },
+    {
+      "name": "The Eclipse",
+      "tier": 4
+    },
+    {
+      "name": "Thrusters",
+      "tier": 3
+    },
+    {
+      "name": "Gatling Gun",
+      "tier": 3
+    },
+    {
+      "name": "Arken's Ring",
+      "tier": 3
+    }
+  ]
+}

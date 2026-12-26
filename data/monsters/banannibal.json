@@ -1,0 +1,30 @@
+{
+  "id": "1d24717f-7bfb-48e9-9320-6a69d72e233e",
+  "name": "Banannibal",
+  "day": 1,
+  "health": 100,
+  "skills": [
+    {
+      "name": "Healthy Jolt",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Bluenanas",
+      "tier": 0
+    },
+    {
+      "name": "Maker's Mark",
+      "tier": 0
+    },
+    {
+      "name": "Duct Tape",
+      "tier": 1
+    },
+    {
+      "name": "Skill Voucher",
+      "tier": 0
+    }
+  ]
+}

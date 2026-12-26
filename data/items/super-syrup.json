@@ -1,0 +1,42 @@
+{
+  "name": "Super Syrup",
+  "cardId": "8863af7b-4b2d-4456-81d8-e1d9f0dce4a9",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Medium",
+    "Food",
+    "Crit",
+    "CritReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the end of a fight with this, adjacent items permanently gain (10 » 20 » 30 » 40)% Crit Chance and permanently Destroy this"
+  ],
+  "enchants": {},
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      }
+    }
+  }
+}

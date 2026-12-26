@@ -13,6 +13,12 @@ export class Puzzle {
     static puzzleData=null;
     static battle=null;
     static initialContent = "";
+    /** Puzzles whose recorded answer no longer matches the game, or that use cards it no longer has. */
+    static retired = new Set([1, 2, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 20]);
+    /** Puzzles to offer, newest first. */
+    static available(upTo = Puzzle.currentPuzzleId) {
+        return Array.from({length: Math.max(0, upTo)}, (_, i) => upTo - i).filter(id => !Puzzle.retired.has(id));
+    }
     constructor() {
     }
     static loadPuzzle() {
@@ -21,7 +27,8 @@ export class Puzzle {
         }
         firebase.database().ref(`puzzles/current`).once('value').then(snapshot => {
             Puzzle.currentPuzzleId = snapshot.val();
-            Puzzle.puzzleId = Puzzle.currentPuzzleId;
+            Puzzle.puzzleId = Puzzle.available()[0];
+            if(!Puzzle.puzzleId) return;
             Puzzle.loadPuzzleById(Puzzle.puzzleId);
             Puzzle.updateSelect();
         });        
@@ -65,7 +72,7 @@ export class Puzzle {
         if(!Puzzle.selectElement) {
             Puzzle.selectElement = document.createElement("select");
             Puzzle.selectElement.id = "puzzle-select";
-            for(let i = Puzzle.currentPuzzleId; i > 0; i--) {
+            for(const i of Puzzle.available()) {
                 const option = document.createElement("option");
                 option.value = i;
                 option.innerHTML = `Puzzle ${i}`;
@@ -93,11 +100,12 @@ export class Puzzle {
         firebase.database().ref(`puzzles/${Puzzle.puzzleId}/data`).once('value').then(snapshot => {
             const data = snapshot.val();
             if(data==null) {
-                Puzzle.currentPuzzleId = Puzzle.puzzleId-1;
-                Puzzle.puzzleId = Puzzle.currentPuzzleId;
                 console.log("No puzzle data found for puzzle "+Puzzle.puzzleId);
+                Puzzle.currentPuzzleId = Puzzle.puzzleId-1;
+                Puzzle.puzzleId = Puzzle.available()[0];
+                if(!Puzzle.puzzleId) return;
                 Puzzle.updateSelect();
-                Puzzle.loadPuzzleById(Puzzle.currentPuzzleId);                
+                Puzzle.loadPuzzleById(Puzzle.puzzleId);
                 return;
             }
             Puzzle.puzzleData = data;

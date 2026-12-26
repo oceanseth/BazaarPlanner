@@ -1,0 +1,60 @@
+{
+  "name": "Covering Fire",
+  "cardId": "d3a045b3-e858-427a-b83b-32e20937b085",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Shield",
+    "CritReference"
+  ],
+  "text": [
+    "When you Crit, Shield equal to that item's Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ShieldApplyAmount": 0
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardCritted",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "PlayerShieldApply",
+          "ReferenceValue": {
+            "type": "CardAttribute",
+            "AttributeType": "CritChance",
+            "Target": {
+              "type": "TriggerSource"
+            },
+            "Modifier": {
+              "ModifyMode": "Add",
+              "Value": {
+                "type": "CardAttribute",
+                "AttributeType": "ShieldApplyAmount",
+                "Target": {
+                  "type": "Self"
+                }
+              },
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

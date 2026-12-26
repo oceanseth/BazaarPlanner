@@ -1,0 +1,57 @@
+{
+  "name": "Adrenaline Rush",
+  "cardId": "c7fa34d4-3e26-4471-a7a4-7919fdc86aab",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Weapon",
+    "RageReference",
+    "Charge"
+  ],
+  "text": [
+    "When you Enrage, Charge your Weapons (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 10
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Priority": "Highest"
+      }
+    }
+  }
+}

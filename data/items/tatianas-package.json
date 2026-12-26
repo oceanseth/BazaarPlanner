@@ -1,0 +1,63 @@
+{
+  "name": "Tatiana's Package",
+  "cardId": "5049bcca-cf8f-4cc5-9e0d-faea06d6fcc6",
+  "tier": 1,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Mak",
+    "Karnok",
+    "Stelle",
+    "Jules",
+    "TheDragons",
+    "Medium",
+    "Package"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this to Tatiana, get an Enchanted medium Toy from any Hero item and 2 XP"
+  ],
+  "enchants": {
+    "Deadly": "... and the item is guaranteed to be Deadly",
+    "Fiery": "... and the item is guaranteed to be Fiery",
+    "Heavy": "... and the item is guaranteed to be Heavy",
+    "Restorative": "... and the item is guaranteed to be Restorative",
+    "Shielded": "... and the item is guaranteed to be Shielded",
+    "Toxic": "... and the item is guaranteed to be Toxic",
+    "Mossy": "... and the item is guaranteed to be Mossy",
+    "Turbo": "... and the item is guaranteed to be Turbo",
+    "Obsidian": "... and the item is guaranteed to be Obsidian",
+    "Shiny": "... and the item is guaranteed to be Shiny",
+    "Icy": "... and the item is guaranteed to be Icy",
+    "Radiant": "... and the item is guaranteed to be Radiant"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Deadly": {},
+      "Fiery": {},
+      "Heavy": {},
+      "Restorative": {},
+      "Shielded": {},
+      "Toxic": {},
+      "Mossy": {},
+      "Turbo": {},
+      "Obsidian": {},
+      "Shiny": {},
+      "Icy": {},
+      "Radiant": {}
+    }
+  }
+}

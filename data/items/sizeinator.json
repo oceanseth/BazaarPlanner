@@ -1,0 +1,28 @@
+{
+  "name": "Sizeinator",
+  "cardId": "7b30db1a-80c8-4889-ae2f-12b0ad047796",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Medium",
+    "Tech"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you sell this, make your leftmost item Tiny"
+  ],
+  "enchants": {},
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "SellPrice": 0
+        }
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

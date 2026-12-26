@@ -1,0 +1,50 @@
+{
+  "id": "f79e72dc-7f9b-4e7e-b14e-d4896fcf004f",
+  "name": "Ghost Pepper",
+  "day": 7,
+  "health": 1700,
+  "skills": [
+    {
+      "name": "Heat Lover",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 2
+    },
+    {
+      "name": "Nitro",
+      "tier": 2
+    },
+    {
+      "name": "Micro Dave",
+      "tier": 0
+    },
+    {
+      "name": "Bomb Squad",
+      "tier": 1
+    },
+    {
+      "name": "Char Cole",
+      "tier": 1
+    },
+    {
+      "name": "Curry",
+      "tier": 1
+    },
+    {
+      "name": "Hot Sauce",
+      "tier": 2
+    },
+    {
+      "name": "Black Pepper",
+      "tier": 1
+    },
+    {
+      "name": "Dragon Lighter",
+      "tier": 1
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Trickle Down Economics",
+  "cardId": "639fdb70-8dde-4301-ab75-426556a65eb6",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Haste"
+  ],
+  "text": [
+    "When you use a Large item, Haste your other items (1 » 2) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "HasteAmount": 1000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 2000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Size",
+              "Sizes": [
+                "Large"
+              ]
+            }
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "TriggerSource",
+                  "IsNot": true
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "0f0b2074-06d7-4aea-a5aa-9e603602215a",
+  "name": "Bounty Hunter",
+  "day": 8,
+  "health": 1550,
+  "skills": [
+    {
+      "name": "Ambush",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Spark Plug",
+      "tier": 2
+    },
+    {
+      "name": "Thrown Net",
+      "tier": 2
+    },
+    {
+      "name": "Tracer Pistol",
+      "tier": 4
+    },
+    {
+      "name": "Cutlass",
+      "tier": 1
+    },
+    {
+      "name": "Wanted Poster",
+      "tier": 1
+    },
+    {
+      "name": "Flashbang",
+      "tier": 1
+    },
+    {
+      "name": "Broken Shackles",
+      "tier": 2
+    }
+  ],
+  "dayEstimated": true
+}

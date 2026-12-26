@@ -1,0 +1,61 @@
+{
+  "name": "Glass Cannon",
+  "cardId": "66d65bb7-09fa-4262-b0a1-12a29ac9e946",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "All items have double Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Multiply",
+          "Value": 2,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      },
+      "1": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Multiply",
+          "Value": 2,
+          "Target": {
+            "type": "Section",
+            "TargetSection": "OpponentHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

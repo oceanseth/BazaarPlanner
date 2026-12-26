@@ -1,0 +1,80 @@
+{
+  "name": "Blind Fury",
+  "cardId": "0d915f3f-3025-4e7b-abf5-e3f9119c9ecc",
+  "tier": 2,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "RageReference",
+    "Rage"
+  ],
+  "text": [
+    "You need +(25 » 50) Rage to Enrage and gain (25 » 50) Rage at the start of each fight"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RageApplyAmount": 25
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "1"
+        ]
+      },
+      "Diamond": {
+        "attributes": {
+          "RageApplyAmount": 50
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": [
+          "2"
+        ]
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    },
+    "auras": {
+      "1": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": 25,
+          "AttributeType": "RageMax",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "2": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": 50,
+          "AttributeType": "RageMax",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

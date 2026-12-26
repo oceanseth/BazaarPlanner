@@ -1,0 +1,115 @@
+{
+  "name": "Business Card",
+  "cardId": "b553bdf2-bde8-408b-9e78-336eab394546",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Small",
+    "Value"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "When you visit a Merchant, this permanently gains (1 » 2 » 3 » 4) value",
+    "For every 5 Merchants you visit, upgrade this"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Shiny": "This has +2 value gain"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 0,
+          "Custom_2": 0
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "auras": []
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        },
+        "abilities": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "auras": []
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Custom_0",
+              "Operation": "Add",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

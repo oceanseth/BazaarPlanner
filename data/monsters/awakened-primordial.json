@@ -1,0 +1,47 @@
+{
+  "id": "e51634b6-ce99-4038-97e4-b9d86bdddae0",
+  "name": "Awakened Primordial",
+  "day": 10,
+  "health": 3600,
+  "skills": [
+    {
+      "name": "Wake-Up Call",
+      "tier": 3
+    },
+    {
+      "name": "Heated Shells",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Elemental Depth Charge",
+      "tier": 2
+    },
+    {
+      "name": "Catfish",
+      "tier": 2
+    },
+    {
+      "name": "Sitting Duck",
+      "tier": 4
+    },
+    {
+      "name": "Dive Weights",
+      "tier": 2
+    },
+    {
+      "name": "Incendiary Rounds",
+      "tier": 2
+    },
+    {
+      "name": "Pearl",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Slumbering Primordial",
+      "tier": 2
+    }
+  ]
+}

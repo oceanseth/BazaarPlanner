@@ -1,0 +1,86 @@
+{
+  "name": "Piercing Temper",
+  "cardId": "ae3221fe-ea77-44c8-9a32-e20d456bcc28",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "RageReference"
+  ],
+  "text": [
+    "While you are Enraged, your items have +(20 » 40 » 80 » 160) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 80
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 160
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Enraged",
+                "ComparisonOperator": "GreaterThan",
+                "ComparisonValue": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

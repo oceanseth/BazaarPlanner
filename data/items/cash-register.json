@@ -1,0 +1,63 @@
+{
+  "name": "Cash Register",
+  "cardId": "4c8c35c4-ab16-465c-92be-0113dd99d3df",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Medium",
+    "Tool",
+    "EconomyReference"
+  ],
+  "cooldown": null,
+  "ammo": null,
+  "text": [
+    "At the start of each day, get 3 Spare Change"
+  ],
+  "enchants": {
+    "Golden": "You have +3 Income",
+    "Shiny": "At the start of each day, get an additional 3 Spare Change"
+  },
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "PlayerModifyAttribute",
+              "Value": 3,
+              "AttributeType": "Income",
+              "Operation": "Add",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Income"
+        ]
+      },
+      "Shiny": {
+        "tags": [
+          "EconomyReference"
+        ]
+      }
+    }
+  }
+}

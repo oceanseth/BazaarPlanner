@@ -1,0 +1,59 @@
+{
+  "name": "Flash Freeze",
+  "cardId": "2df5681c-8c5c-400a-baa0-ad73391cc085",
+  "tier": 3,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Cooldown",
+    "ChilledReference"
+  ],
+  "text": [
+    "Your Chilled items' Cooldowns are reduced by 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 1000
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "FlatCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Or",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "Chilled",
+                  "ComparisonOperator": "NotEqual",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

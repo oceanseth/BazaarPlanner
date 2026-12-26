@@ -1,0 +1,38 @@
+{
+  "id": "21a485af-8811-4d38-bccb-be03a2dcca7f",
+  "name": "Ferros Khan",
+  "day": 9,
+  "health": 2750,
+  "skills": [
+    {
+      "name": "One Shot, One Kill",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Shadowed Cloak",
+      "tier": 2
+    },
+    {
+      "name": "Sniper Rifle",
+      "tier": 2
+    },
+    {
+      "name": "Suppressor",
+      "tier": 2
+    },
+    {
+      "name": "Barrel",
+      "tier": 1
+    },
+    {
+      "name": "Dock Lines",
+      "tier": 2
+    },
+    {
+      "name": "Energy Potion",
+      "tier": 1
+    }
+  ]
+}

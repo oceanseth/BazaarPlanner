@@ -1,0 +1,144 @@
+{
+  "name": "Core Surge",
+  "cardId": "14b569b9-4781-44ef-b186-76d219746ecf",
+  "tier": 3,
+  "tags": [
+    "Dooley",
+    "Skill",
+    "Core",
+    "Charge"
+  ],
+  "text": [
+    "At the start of each fight, enchant your non-Enchanted Cores, If they are already Enchanted, Charge them 1 second"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 0,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 1
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "EnchantRandom",
+          "Enchantments": [
+            {
+              "Enchantment": "Heavy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Icy",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Turbo",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shielded",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Restorative",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Toxic",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Mossy",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Fiery",
+              "Weight": 50
+            },
+            {
+              "Enchantment": "Shiny",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Deadly",
+              "Weight": 20
+            },
+            {
+              "Enchantment": "Radiant",
+              "Weight": 10
+            },
+            {
+              "Enchantment": "Obsidian",
+              "Weight": 10
+            }
+          ],
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Core"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "HasEnchantment"
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      },
+      "1": {
+        "Trigger": {
+          "type": "FightStarted"
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Core"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                }
+              ]
+            }
+          }
+        },
+        "Priority": "High"
+      }
+    }
+  }
+}

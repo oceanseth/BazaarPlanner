@@ -1,0 +1,73 @@
+{
+  "name": "Inspirational Cooking",
+  "cardId": "f75b8938-1dbb-45c4-8bca-f3f06e7568cc",
+  "tier": 0,
+  "tags": [
+    "Jules",
+    "Skill",
+    "Food",
+    "Crit"
+  ],
+  "text": [
+    "Your Food have +(5 » 10 » 15 » 20)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Food"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

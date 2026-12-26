@@ -1,0 +1,97 @@
+{
+  "name": "Feeding Frenzy",
+  "cardId": "bf0d7a30-b5e0-4d55-841d-76c113eae2b2",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Food",
+    "Haste",
+    "Rage"
+  ],
+  "text": [
+    "When you use a Food, gain 15 Rage",
+    "When you Enrage, Haste your Food (1 » 2 » 3) seconds"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "RageApplyAmount": 15,
+          "HasteTargets": 10,
+          "HasteAmount": 1000
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "HasteAmount": 2000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 3000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Food"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRageApply",
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      },
+      "1": {
+        "Trigger": {
+          "type": "PlayerEnraged",
+          "Subject": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Food"
+                  ],
+                  "Operator": "Any"
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

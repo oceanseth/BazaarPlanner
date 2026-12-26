@@ -1,0 +1,45 @@
+{
+  "id": "d1dc075f-f5d4-4bb7-9655-55591e123941",
+  "name": "Greenheart Guardian",
+  "day": 9,
+  "health": 2325,
+  "skills": [
+    {
+      "name": "Guardian's Fury",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Fang",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Venom",
+      "tier": 2
+    },
+    {
+      "name": "Fang",
+      "tier": 2,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Venom",
+      "tier": 2
+    },
+    {
+      "name": "Poppy Field",
+      "tier": 2
+    },
+    {
+      "name": "Emerald",
+      "tier": 2
+    },
+    {
+      "name": "Guardian Shell",
+      "tier": 2
+    }
+  ],
+  "dayEstimated": true
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Karnok's Crush",
+  "cardId": "84092bda-9617-431a-a12c-6f93edd024a9",
+  "tier": 3,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "TheDragons",
+    "Skill"
+  ],
+  "text": [
+    "Merchants now have a chance to offer items from Karnok",
+    "Items from Karnok cost 25% less"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      },
+      "Legendary": {
+        "attributes": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "45c473f5-25bd-4c1c-8357-cfe460c58f69",
+  "name": "Pyro",
+  "day": 1,
+  "health": 100,
+  "skills": [
+    {
+      "name": "Fiery",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Cinders",
+      "tier": 0
+    },
+    {
+      "name": "Lighter",
+      "tier": 0
+    },
+    {
+      "name": "Fire Bomb",
+      "tier": 0
+    },
+    {
+      "name": "Cinders",
+      "tier": 0
+    }
+  ]
+}

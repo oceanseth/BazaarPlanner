@@ -1,0 +1,89 @@
+{
+  "name": "Get Back In There!",
+  "cardId": "a56ea57d-2c0f-4795-9f9e-1df073a91126",
+  "tier": 1,
+  "tags": [
+    "Stelle",
+    "Skill",
+    "Haste"
+  ],
+  "text": [
+    "When one of your items is repaired or transformed, Haste it for (1 » 2 » 3) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "HasteAmount": 1000,
+          "Custom_0": 1000
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "HasteAmount": 2000,
+          "Custom_0": 2000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "HasteAmount": 3000,
+          "Custom_0": 3000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardRepaired",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          },
+          "Source": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "TriggerTarget",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low"
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardAfterTransform",
+          "Subject": {
+            "type": "Self"
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Action": {
+          "type": "Haste",
+          "Target": {
+            "type": "TriggerTarget",
+            "Conditions": {
+              "type": "Attribute",
+              "Attribute": "CooldownMax",
+              "ComparisonOperator": "GreaterThan",
+              "ComparisonValue": 0
+            }
+          }
+        },
+        "Priority": "Low",
+        "WorksIn": "CombatOnly"
+      }
+    }
+  }
+}

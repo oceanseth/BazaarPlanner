@@ -1,0 +1,35 @@
+{
+  "id": "23a21c0f-e163-4817-ba15-0e899d19d387",
+  "name": "Chilly Charles",
+  "day": 7,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Reaching the Summit",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Slushee",
+      "tier": 2
+    },
+    {
+      "name": "Ice Cubes",
+      "tier": 2
+    },
+    {
+      "name": "Ice Cream Truck",
+      "tier": 2
+    },
+    {
+      "name": "Hammock",
+      "tier": 2,
+      "enchant": "Icy"
+    },
+    {
+      "name": "Igloo",
+      "tier": 2
+    }
+  ]
+}

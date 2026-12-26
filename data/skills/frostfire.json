@@ -1,0 +1,99 @@
+{
+  "name": "Frostfire",
+  "cardId": "e9218caf-28ed-4e9a-a24b-358d4852d88b",
+  "tier": 1,
+  "tags": [
+    "Dooley",
+    "Vanessa",
+    "Mak",
+    "Jules",
+    "Stelle",
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "BurnReference",
+    "Freeze"
+  ],
+  "text": [
+    "The first time you Burn each fight, Freeze an item (2 » 3 » 4) second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "FreezeAmount": 2000,
+          "FreezeTargets": 1,
+          "Custom_0": 0
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "FreezeAmount": 3000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "FreezeAmount": 4000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "Freeze",
+          "Target": {
+            "type": "Random",
+            "TargetSection": "OpponentHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "Self",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Custom_0",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      },
+      "1": {
+        "Trigger": {
+          "type": "CardPerformedBurn",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfBoard"
+          }
+        },
+        "Action": {
+          "type": "ModifyAttribute",
+          "Value": 1,
+          "AttributeType": "Custom_0",
+          "Operation": "Add",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "Self"
+          }
+        },
+        "Priority": "Immediate"
+      }
+    }
+  }
+}

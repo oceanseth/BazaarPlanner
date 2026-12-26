@@ -1,0 +1,42 @@
+{
+  "id": "568d3090-6703-4c42-bd65-ba50f883e869",
+  "name": "Void Golem",
+  "day": 10,
+  "health": 4700,
+  "skills": [
+    {
+      "name": "Into the Void",
+      "tier": 3
+    },
+    {
+      "name": "Void Render",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Singularity",
+      "tier": 4
+    },
+    {
+      "name": "Void Ray",
+      "tier": 2
+    },
+    {
+      "name": "Void Ray",
+      "tier": 2
+    },
+    {
+      "name": "Caltrops",
+      "tier": 3
+    },
+    {
+      "name": "Caltrops",
+      "tier": 3
+    },
+    {
+      "name": "Spices",
+      "tier": 3
+    }
+  ]
+}

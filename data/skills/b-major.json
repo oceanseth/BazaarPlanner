@@ -1,0 +1,20 @@
+{
+  "name": "B Major",
+  "cardId": "537bff12-2c68-499c-bbed-9655df7a7575",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "BurnReference"
+  ],
+  "text": [
+    "Burn items on B Notes have +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

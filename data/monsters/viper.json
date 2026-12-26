@@ -1,0 +1,31 @@
+{
+  "id": "b79845a7-f806-4e7a-9011-d98ebd22a323",
+  "name": "Viper",
+  "day": 1,
+  "health": 75,
+  "skills": [
+    {
+      "name": "Lash Out",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Gland",
+      "tier": 0
+    },
+    {
+      "name": "Fang",
+      "tier": 0,
+      "enchant": "Toxic"
+    },
+    {
+      "name": "Fang",
+      "tier": 0
+    },
+    {
+      "name": "Extract",
+      "tier": 0
+    }
+  ]
+}

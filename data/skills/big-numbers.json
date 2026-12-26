@@ -1,0 +1,68 @@
+{
+  "name": "Big Numbers",
+  "cardId": "62154f7f-ea50-4703-aa2e-d2d4ae55e9b0",
+  "tier": 2,
+  "tags": [
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "Your Large items have +(25 » 50)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 25
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 50
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Size",
+                  "Sizes": [
+                    "Large"
+                  ]
+                },
+                {
+                  "type": "CanCrit"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

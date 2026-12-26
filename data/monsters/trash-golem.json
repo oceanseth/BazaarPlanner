@@ -1,0 +1,43 @@
+{
+  "id": "a9b27854-6f5c-4414-b458-90c54c444171",
+  "name": "Trash Golem",
+  "day": 6,
+  "health": 900,
+  "skills": [
+    {
+      "name": "Jury Rigger",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Junkyard Catapult",
+      "tier": 2
+    },
+    {
+      "name": "Plasma Grenade",
+      "tier": 1
+    },
+    {
+      "name": "Grenade",
+      "tier": 0,
+      "enchant": "Mossy"
+    },
+    {
+      "name": "Noxious Potion",
+      "tier": 0
+    },
+    {
+      "name": "Rainbow Potion",
+      "tier": 2
+    },
+    {
+      "name": "Grapeshot",
+      "tier": 1
+    },
+    {
+      "name": "Powder Keg",
+      "tier": 2
+    }
+  ]
+}

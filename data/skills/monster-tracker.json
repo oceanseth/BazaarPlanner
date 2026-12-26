@@ -1,0 +1,66 @@
+{
+  "name": "Monster Tracker",
+  "cardId": "38b71a62-71d4-40df-83b8-f4a1f92df539",
+  "tier": 0,
+  "tags": [
+    "Karnok",
+    "Skill",
+    "EconomyReference"
+  ],
+  "text": [
+    "When you defeat a Gold-tier or higher Monster, get a Loot item",
+    "Your Loot items have +1 value"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1,
+          "Custom_1": 1
+        }
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "1": {
+        "ActiveIn": "HandAndStash",
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "SellPrice",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHandAndStash",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Loot"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Right Eye",
+  "cardId": "f38a0fb0-b94a-4701-9330-d14a943ac5c4",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Vanessa",
+    "Dooley",
+    "Jules",
+    "Stelle",
+    "Mak",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "Crit"
+  ],
+  "text": [
+    "Your rightmost item has +(8 » 16 » 24 » 32)% Crit Chance"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 8
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 16
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 24
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 32
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "CritChance",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "CanCrit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

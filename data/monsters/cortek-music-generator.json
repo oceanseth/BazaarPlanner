@@ -1,0 +1,38 @@
+{
+  "id": "0ad744f1-6b36-4f7b-a5b7-a5f5e6b855a0",
+  "name": "Cortek Music Generator",
+  "day": 7,
+  "health": 1925,
+  "skills": [
+    {
+      "name": "Resonant Frequency",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Ticket Terra",
+      "tier": 2
+    },
+    {
+      "name": "Synth",
+      "tier": 2
+    },
+    {
+      "name": "Light Drone",
+      "tier": 2
+    },
+    {
+      "name": "Jin Chibi",
+      "tier": 2
+    },
+    {
+      "name": "Rin Chibi",
+      "tier": 2
+    },
+    {
+      "name": "Guzheng",
+      "tier": 2
+    }
+  ]
+}

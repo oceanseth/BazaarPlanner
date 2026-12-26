@@ -1,0 +1,73 @@
+{
+  "name": "Adaptive Ordinance",
+  "cardId": "53aa52ea-b2b7-4b8a-8109-4f67fb4a3e29",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Regen",
+    "AmmoReference"
+  ],
+  "text": [
+    "When your items run out of ammo, Regen (10 » 20 » 30)"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "RegenApplyAmount": 10
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "RegenApplyAmount": 20
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 30
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardAttributeChanged",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          },
+          "AttributeChanged": "Ammo",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "TriggerSource",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Ammo",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ]
+      }
+    }
+  }
+}

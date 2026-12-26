@@ -1,0 +1,68 @@
+{
+  "name": "Follow-Up Care",
+  "cardId": "c5ce101a-3af2-49ce-bcc9-42481355c58e",
+  "tier": 0,
+  "tags": [
+    "Pygmalien",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "HealReference"
+  ],
+  "text": [
+    "Your rightmost Heal item has +(20 » 40 » 80 » 160) Heal"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 20
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 40
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 80
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 160
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "HealAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "XMost",
+            "TargetSection": "SelfHand",
+            "TargetMode": "RightMostCard",
+            "ExcludeSelf": true,
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Heal"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

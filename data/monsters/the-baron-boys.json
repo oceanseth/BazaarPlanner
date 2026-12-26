@@ -1,0 +1,34 @@
+{
+  "id": "82a64f45-ca55-4a24-b1ef-18d41cc77fa5",
+  "name": "The Baron Boys",
+  "day": 2,
+  "health": 200,
+  "skills": [
+    {
+      "name": "Debut Album",
+      "tier": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Scrap",
+      "tier": 1
+    },
+    {
+      "name": "Hot Pants",
+      "tier": 1
+    },
+    {
+      "name": "Microphone",
+      "tier": 0
+    },
+    {
+      "name": "Disco Drone",
+      "tier": 0
+    },
+    {
+      "name": "Skill Voucher",
+      "tier": 0
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "bc5fa0a4-8ca9-4384-a283-9c7c84b27169",
+  "name": "Dire Mosquito",
+  "day": 6,
+  "health": 1500,
+  "skills": [
+    {
+      "name": "Paralyzing Rush",
+      "tier": 2
+    },
+    {
+      "name": "Trained",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Insect Wing",
+      "tier": 1
+    },
+    {
+      "name": "Ectoplasm",
+      "tier": 1
+    },
+    {
+      "name": "Proboscis",
+      "tier": 1
+    },
+    {
+      "name": "Amber",
+      "tier": 1
+    },
+    {
+      "name": "Stinger",
+      "tier": 1
+    },
+    {
+      "name": "Neural Toxin",
+      "tier": 1
+    },
+    {
+      "name": "Stinger",
+      "tier": 1
+    },
+    {
+      "name": "Venom",
+      "tier": 1
+    },
+    {
+      "name": "Incense",
+      "tier": 1
+    },
+    {
+      "name": "Insect Wing",
+      "tier": 1
+    }
+  ]
+}

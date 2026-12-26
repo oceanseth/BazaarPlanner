@@ -1,0 +1,64 @@
+{
+  "name": "Long-term Investments",
+  "cardId": "8aa651d1-635f-4053-97cd-5ab0136156f6",
+  "tier": 2,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Cooldown",
+    "EconomyReference"
+  ],
+  "text": [
+    "Your items with value over 10 have their cooldowns reduced by (5 » 10)%"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "Custom_0": 5
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 10
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "PercentCooldownReduction",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "SellPrice",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 10
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

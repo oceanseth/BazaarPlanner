@@ -1,0 +1,71 @@
+{
+  "name": "Fiery",
+  "cardId": "b6c90dc6-f497-4fe4-90a1-759947180884",
+  "tier": 0,
+  "tags": [
+    "Vanessa",
+    "Pygmalien",
+    "Dooley",
+    "Jules",
+    "Mak",
+    "Stelle",
+    "Karnok",
+    "TheDragons",
+    "Skill",
+    "BurnReference"
+  ],
+  "text": [
+    "Your items have +(1 » 2 » 3 » 4) Burn"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 3
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 4
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "BurnApplyAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "HiddenTag",
+              "Tags": [
+                "Burn"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

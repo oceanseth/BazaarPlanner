@@ -1,0 +1,44 @@
+{
+  "id": "5fa789a5-211c-46ba-891f-7467f387e37c",
+  "name": "Infernal Frigate",
+  "day": 8,
+  "health": 1800,
+  "skills": [
+    {
+      "name": "Firestarter",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Infernal Catapult",
+      "tier": 2
+    },
+    {
+      "name": "Rocket Launcher",
+      "tier": 1
+    },
+    {
+      "name": "Inertial Dampener",
+      "tier": 2
+    },
+    {
+      "name": "Pop Snappers",
+      "tier": 1,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Incendiary Rounds",
+      "tier": 2
+    },
+    {
+      "name": "Pop Snappers",
+      "tier": 1,
+      "enchant": "Heavy"
+    },
+    {
+      "name": "Temple Expedition Ticket",
+      "tier": 4
+    }
+  ]
+}

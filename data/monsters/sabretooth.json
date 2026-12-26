@@ -1,0 +1,56 @@
+{
+  "id": "47c042ba-707a-4e00-aea2-c1ed2ed880e5",
+  "name": "Sabretooth",
+  "day": 5,
+  "health": 650,
+  "skills": [
+    {
+      "name": "Diamond Fangs",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Pelt",
+      "tier": 0
+    },
+    {
+      "name": "Pelt",
+      "tier": 1
+    },
+    {
+      "name": "Pelt",
+      "tier": 2
+    },
+    {
+      "name": "Pelt",
+      "tier": 3
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Shiny"
+    },
+    {
+      "name": "Fang",
+      "tier": 3,
+      "enchant": "Shiny"
+    },
+    {
+      "name": "Pelt",
+      "tier": 3
+    },
+    {
+      "name": "Pelt",
+      "tier": 2
+    },
+    {
+      "name": "Pelt",
+      "tier": 1
+    },
+    {
+      "name": "Pelt",
+      "tier": 0
+    }
+  ]
+}

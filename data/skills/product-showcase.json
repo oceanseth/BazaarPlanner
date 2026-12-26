@@ -1,0 +1,62 @@
+{
+  "name": "Product Showcase",
+  "cardId": "43b5e350-ec7f-4236-aaa4-fbcd0c7721de",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill",
+    "Ammo",
+    "Charge"
+  ],
+  "text": [
+    "When one of your items runs out of ammo, Charge items adjacent to it 1 second(s)"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {
+          "ChargeAmount": 1000,
+          "ChargeTargets": 2
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardAttributeChanged",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          },
+          "AttributeChanged": "Ammo",
+          "ChangeType": "Loss"
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Positional",
+            "Origin": "TriggerSource",
+            "TargetMode": "Neighbor"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "CardCount",
+            "Subject": {
+              "type": "TriggerSource",
+              "Conditions": {
+                "type": "Attribute",
+                "Attribute": "Ammo",
+                "ComparisonOperator": "Equal",
+                "ComparisonValue": 0
+              }
+            },
+            "Comparison": "Equal",
+            "Amount": 1
+          }
+        ],
+        "Priority": "Lowest"
+      }
+    }
+  }
+}

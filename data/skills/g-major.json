@@ -1,0 +1,20 @@
+{
+  "name": "G Major",
+  "cardId": "f54816af-566f-43f3-8153-4b1d82a22d38",
+  "tier": 3,
+  "tags": [
+    "TheDragons",
+    "Skill",
+    "TempoReference"
+  ],
+  "text": [
+    "Tempo items on G Notes have +1 Multicast"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

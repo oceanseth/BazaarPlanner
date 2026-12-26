@@ -1,0 +1,42 @@
+{
+  "id": "f4bc9c3d-ce22-4fd8-9b7f-27214fed9f1d",
+  "name": "Cloudtop Admiral",
+  "day": 9,
+  "health": 2100,
+  "skills": [
+    {
+      "name": "Aerial Assault",
+      "tier": 3
+    },
+    {
+      "name": "Strength",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Daggerwing",
+      "tier": 2
+    },
+    {
+      "name": "Captain's Wheel",
+      "tier": 2
+    },
+    {
+      "name": "Battle Balloon",
+      "tier": 2
+    },
+    {
+      "name": "Marshalling Lights",
+      "tier": 2
+    },
+    {
+      "name": "Admiral's Badge",
+      "tier": 4
+    },
+    {
+      "name": "Tiny World Ticket",
+      "tier": 4
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "3c433f32-5070-4f57-82d3-9b4347da7aa3",
+  "name": "Infernal Dreadnought",
+  "day": 10,
+  "health": 3050,
+  "skills": [
+    {
+      "name": "Pyromania",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Skyliner",
+      "tier": 2
+    },
+    {
+      "name": "Chaff",
+      "tier": 2
+    },
+    {
+      "name": "Solar Drone",
+      "tier": 2
+    },
+    {
+      "name": "Balloon Engine",
+      "tier": 2
+    },
+    {
+      "name": "Launch Tower",
+      "tier": 2
+    }
+  ]
+}

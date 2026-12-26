@@ -1,0 +1,30 @@
+{
+  "name": "Dumpster Diving",
+  "cardId": "8a9a98fe-b1bd-4da7-8233-dffd3845aa45",
+  "tier": 0,
+  "tags": [
+    "Mak",
+    "Skill",
+    "Potion",
+    "PotionReference"
+  ],
+  "text": [
+    "At the start of each day, get a Potion from any Hero"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {}
+      },
+      "Silver": {
+        "attributes": {}
+      },
+      "Gold": {
+        "attributes": {}
+      },
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

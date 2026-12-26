@@ -1,0 +1,55 @@
+{
+  "name": "Cash Deposits",
+  "cardId": "dff033fb-0fd4-4ae9-a9c2-ed8a81657d08",
+  "tier": 3,
+  "tags": [
+    "Pygmalien",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "Gold"
+  ],
+  "text": [
+    "Your items have +Damage equal to your Gold"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "PlayerAttribute",
+            "AttributeType": "Gold",
+            "Target": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Weapon"
+              ],
+              "Operator": "Any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

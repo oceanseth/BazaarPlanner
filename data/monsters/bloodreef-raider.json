@@ -1,0 +1,38 @@
+{
+  "id": "85902df4-6926-40a3-affc-537c55e89b86",
+  "name": "Bloodreef Raider",
+  "day": 4,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Ammo Stash",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Bar of Gold",
+      "tier": 0
+    },
+    {
+      "name": "Crow's Nest",
+      "tier": 1
+    },
+    {
+      "name": "Powder Horn",
+      "tier": 1
+    },
+    {
+      "name": "Revolver",
+      "tier": 1
+    },
+    {
+      "name": "Cannonball",
+      "tier": 1
+    },
+    {
+      "name": "Invulnerability Potion",
+      "tier": 2
+    }
+  ]
+}

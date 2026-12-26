@@ -1,0 +1,38 @@
+{
+  "id": "be75b034-f986-4cdd-b871-5e8258865c29",
+  "name": "Void Knight",
+  "day": 9,
+  "health": 3675,
+  "skills": [
+    {
+      "name": "Hypnotic Drain",
+      "tier": 3
+    },
+    {
+      "name": "Rate Limiter",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Crimson Orchid",
+      "tier": 3
+    },
+    {
+      "name": "Shadowed Cloak",
+      "tier": 2
+    },
+    {
+      "name": "Scythe",
+      "tier": 4
+    },
+    {
+      "name": "Mortal Coil",
+      "tier": 2
+    },
+    {
+      "name": "Runic Great Axe",
+      "tier": 3
+    }
+  ]
+}

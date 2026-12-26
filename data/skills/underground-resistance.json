@@ -1,0 +1,19 @@
+{
+  "name": "Underground Resistance",
+  "cardId": "254017cc-e3b9-486e-9276-850867ceba6b",
+  "tier": 3,
+  "tags": [
+    "Common",
+    "Skill"
+  ],
+  "text": [
+    "At the start of the run, get a random Package to deliver"
+  ],
+  "rules": {
+    "tiers": {
+      "Diamond": {
+        "attributes": {}
+      }
+    }
+  }
+}

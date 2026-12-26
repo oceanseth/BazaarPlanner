@@ -1,0 +1,43 @@
+{
+  "id": "64d6f9df-9003-44f8-bad6-ae9f81f1f7bf",
+  "name": "Industry Plant",
+  "day": 10,
+  "health": 2750,
+  "skills": [
+    {
+      "name": "Power Chord",
+      "tier": 3
+    }
+  ],
+  "items": [
+    {
+      "name": "Drag Racer",
+      "tier": 2
+    },
+    {
+      "name": "Wings",
+      "tier": 2
+    },
+    {
+      "name": "Trumpet",
+      "tier": 2,
+      "enchant": "Shielded"
+    },
+    {
+      "name": "Bongos",
+      "tier": 2
+    },
+    {
+      "name": "Strobe Grenade",
+      "tier": 3
+    },
+    {
+      "name": "Star Projector",
+      "tier": 2
+    },
+    {
+      "name": "ISO-Belle",
+      "tier": 2
+    }
+  ]
+}

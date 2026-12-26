@@ -1,0 +1,57 @@
+{
+  "name": "Healthy Friendship",
+  "cardId": "cb4e5a04-ef5f-40e7-bc1c-bd90baf2f5d0",
+  "tier": 2,
+  "tags": [
+    "Common",
+    "Skill",
+    "Friend",
+    "Regen"
+  ],
+  "text": [
+    "When you use a Friend, Regen (2 » 4)"
+  ],
+  "rules": {
+    "tiers": {
+      "Gold": {
+        "attributes": {
+          "RegenApplyAmount": 2
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "RegenApplyAmount": 4
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "ItemUsed",
+          "Subject": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "Tag",
+              "Tags": [
+                "Friend"
+              ],
+              "Operator": "Any"
+            }
+          }
+        },
+        "Action": {
+          "type": "PlayerRegenApply",
+          "Duration": {
+            "type": "DeterminantDuration",
+            "DurationType": "UntilEndOfCombat"
+          },
+          "Target": {
+            "type": "PlayerRelative",
+            "TargetMode": "Self"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "name": "Bloodthirst",
+  "cardId": "f219c4c6-bb56-499a-894d-5dc689e22cb4",
+  "tier": 0,
+  "tags": [
+    "Mak",
+    "Skill",
+    "Weapon",
+    "DamageReference"
+  ],
+  "text": [
+    "Your Lifesteal items have +(15 » 30 » 60 » 120) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 15
+        }
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 60
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 120
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "Attribute",
+                  "Attribute": "Lifesteal",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                },
+                {
+                  "type": "Tag",
+                  "Tags": [
+                    "Weapon"
+                  ],
+                  "Operator": "Any"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

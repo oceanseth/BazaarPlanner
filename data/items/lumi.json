@@ -1,0 +1,557 @@
+{
+  "name": "Lumi",
+  "cardId": "bd5f3c8e-7703-4db7-a505-aee2ce043798",
+  "tier": 1,
+  "tags": [
+    "TheDragons",
+    "Small",
+    "Friend",
+    "Charge",
+    "SpawnMusicNote",
+    "Quest"
+  ],
+  "cooldown": "(5/4/3)",
+  "ammo": null,
+  "text": [
+    "Charge adjacent Enchanted items 1 second",
+    "When you buy or upgrade this, get a random Note"
+  ],
+  "enchants": {
+    "Golden": "This has double value",
+    "Heavy": "Slow an item 2 second(s)",
+    "Icy": "Freeze an item 0.5 second(s)",
+    "Turbo": "Haste an item 2 second(s)",
+    "Shielded": "Shield 30",
+    "Restorative": "Heal 30",
+    "Toxic": "Poison 3",
+    "Fiery": "Burn 3",
+    "Deadly": "Your Enchanted items have +30% Crit Chance",
+    "Shiny": "This has +1 Multicast",
+    "Radiant": "This is immune to Freeze, Slow and Destroy",
+    "Obsidian": "Deal 30 Damage",
+    "Mossy": "Regen 3"
+  },
+  "quests": {
+    "Buy 5 Tools": "Enchant a non-Enchanted Tool item",
+    "Buy 5 Tech Items": "Enchant a non-Enchanted Tech item"
+  },
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "CooldownMax": 5000,
+          "Multicast": 1,
+          "ChargeAmount": 1000,
+          "ChargeTargets": 2,
+          "EnchantTargets": 1
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "CooldownMax": 4000
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "CooldownMax": 3000
+        }
+      }
+    },
+    "abilities": {
+      "0": {
+        "Trigger": {
+          "type": "CardFired"
+        },
+        "Action": {
+          "type": "Charge",
+          "Target": {
+            "type": "Positional",
+            "Origin": "Self",
+            "TargetMode": "Neighbor",
+            "Conditions": {
+              "type": "And",
+              "Conditions": [
+                {
+                  "type": "HasEnchantment",
+                  "IsNot": true
+                },
+                {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "quests": [
+      {
+        "abilities": {
+          "q1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Heavy",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Icy",
+                  "Weight": 10
+                },
+                {
+                  "Enchantment": "Turbo",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Shielded",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Restorative",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Toxic",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Mossy",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Fiery",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Shiny",
+                  "Weight": 10
+                },
+                {
+                  "Enchantment": "Deadly",
+                  "Weight": 20
+                },
+                {
+                  "Enchantment": "Radiant",
+                  "Weight": 10
+                },
+                {
+                  "Enchantment": "Obsidian",
+                  "Weight": 10
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Tool"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "Low"
+          }
+        }
+      },
+      {
+        "abilities": {
+          "q2": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "EnchantRandom",
+              "Enchantments": [
+                {
+                  "Enchantment": "Heavy",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Icy",
+                  "Weight": 10
+                },
+                {
+                  "Enchantment": "Turbo",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Shielded",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Restorative",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Toxic",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Mossy",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Fiery",
+                  "Weight": 50
+                },
+                {
+                  "Enchantment": "Shiny",
+                  "Weight": 10
+                },
+                {
+                  "Enchantment": "Deadly",
+                  "Weight": 20
+                },
+                {
+                  "Enchantment": "Radiant",
+                  "Weight": 10
+                },
+                {
+                  "Enchantment": "Obsidian",
+                  "Weight": 10
+                }
+              ],
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "Random",
+                "ExcludeSelf": true,
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "HasEnchantment"
+                    },
+                    {
+                      "type": "Tag",
+                      "Tags": [
+                        "Tech"
+                      ],
+                      "Operator": "Any"
+                    }
+                  ]
+                }
+              }
+            },
+            "Priority": "Low"
+          }
+        }
+      }
+    ],
+    "enchants": {
+      "Golden": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "SellPrice",
+              "Operation": "Multiply",
+              "Value": 2,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Heavy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Slow",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "SlowTargets": 1,
+          "SlowAmount": 2000
+        },
+        "tags": [
+          "Slow"
+        ]
+      },
+      "Icy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Freeze",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "OpponentHand"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "FreezeTargets": 1,
+          "FreezeAmount": 500
+        },
+        "tags": [
+          "Freeze"
+        ]
+      },
+      "Turbo": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "Haste",
+              "Target": {
+                "type": "Random",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "Attribute",
+                  "Attribute": "CooldownMax",
+                  "ComparisonOperator": "GreaterThan",
+                  "ComparisonValue": 0
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HasteTargets": 1,
+          "HasteAmount": 2000
+        },
+        "tags": [
+          "Haste"
+        ]
+      },
+      "Shielded": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerShieldApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ShieldApplyAmount": 30
+        },
+        "tags": [
+          "Shield"
+        ]
+      },
+      "Restorative": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerHeal",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "HealAmount": 30
+        },
+        "tags": [
+          "Heal"
+        ]
+      },
+      "Toxic": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerPoisonApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "PoisonApplyAmount": 3
+        },
+        "tags": [
+          "Poison"
+        ]
+      },
+      "Fiery": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerBurnApply",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "BurnApplyAmount": 3
+        },
+        "tags": [
+          "Burn"
+        ]
+      },
+      "Deadly": {
+        "auras": {
+          "e1": {
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "CritChance",
+              "Operation": "Add",
+              "Value": 30,
+              "Target": {
+                "type": "Section",
+                "TargetSection": "SelfHand",
+                "Conditions": {
+                  "type": "And",
+                  "Conditions": [
+                    {
+                      "type": "CanCrit"
+                    },
+                    {
+                      "type": "HasEnchantment",
+                      "IsNot": true
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Crit"
+        ]
+      },
+      "Shiny": {
+        "auras": {
+          "e1": {
+            "ActiveIn": "HandAndStash",
+            "Action": {
+              "type": "ModifyAttribute",
+              "AttributeType": "Multicast",
+              "Operation": "Add",
+              "Value": 1,
+              "Target": {
+                "type": "Self"
+              }
+            }
+          }
+        }
+      },
+      "Radiant": {
+        "attributes": {
+          "PercentSlowReduction": 100,
+          "PercentFreezeReduction": 100,
+          "DestroyImmunity": 1
+        }
+      },
+      "Obsidian": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerDamage",
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Opponent"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "DamageAmount": 30
+        },
+        "tags": [
+          "Weapon",
+          "Damage"
+        ]
+      },
+      "Mossy": {
+        "abilities": {
+          "e1": {
+            "Trigger": {
+              "type": "CardFired"
+            },
+            "Action": {
+              "type": "PlayerRegenApply",
+              "Duration": {
+                "type": "DeterminantDuration",
+                "DurationType": "UntilEndOfCombat"
+              },
+              "Target": {
+                "type": "PlayerRelative",
+                "TargetMode": "Self"
+              }
+            }
+          }
+        },
+        "attributes": {
+          "RegenApplyAmount": 3
+        },
+        "tags": [
+          "Regen"
+        ]
+      }
+    }
+  }
+}

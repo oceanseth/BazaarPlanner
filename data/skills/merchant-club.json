@@ -1,0 +1,79 @@
+{
+  "name": "Merchant Club",
+  "cardId": "359f5a82-92cb-49ae-9dcd-94df99646f34",
+  "tier": 0,
+  "tags": [
+    "Common",
+    "Skill",
+    "Merchant",
+    "EconomyReference"
+  ],
+  "text": [
+    "Merchants offer you one item at (1 » 2 » 4 » 8) less Gold"
+  ],
+  "rules": {
+    "tiers": {
+      "Bronze": {
+        "attributes": {
+          "Custom_0": 1
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Silver": {
+        "attributes": {
+          "Custom_0": 2
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 4
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 8
+        },
+        "abilities": [
+          "0"
+        ],
+        "auras": []
+      }
+    },
+    "auras": {
+      "9": {
+        "Action": {
+          "type": "PlayerModifyAttribute",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            },
+            "Modifier": {
+              "ModifyMode": "Multiply",
+              "Value": 1,
+              "ShouldRound": true
+            }
+          },
+          "AttributeType": "Gold",
+          "Operation": "Add",
+          "Target": {
+            "type": "PlayerAbsolute",
+            "TargetMode": "Player"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "All Talk",
+  "cardId": "64727f7e-adfd-4f25-aa4e-1f127b9d5b70",
+  "tier": 1,
+  "tags": [
+    "Common",
+    "Skill",
+    "Weapon",
+    "DamageReference",
+    "HealthReference"
+  ],
+  "text": [
+    "While you have more than half Health, your items have +(30 » 60 » 90) Damage"
+  ],
+  "rules": {
+    "tiers": {
+      "Silver": {
+        "attributes": {
+          "Custom_0": 30
+        }
+      },
+      "Gold": {
+        "attributes": {
+          "Custom_0": 60
+        }
+      },
+      "Diamond": {
+        "attributes": {
+          "Custom_0": 90
+        }
+      }
+    },
+    "auras": {
+      "0": {
+        "Action": {
+          "type": "ModifyAttribute",
+          "AttributeType": "DamageAmount",
+          "Operation": "Add",
+          "Value": {
+            "type": "CardAttribute",
+            "AttributeType": "Custom_0",
+            "Target": {
+              "type": "Self"
+            }
+          },
+          "Target": {
+            "type": "Section",
+            "TargetSection": "SelfHand"
+          }
+        },
+        "Prerequisites": [
+          {
+            "type": "Player",
+            "Subject": {
+              "type": "PlayerRelative",
+              "TargetMode": "Self",
+              "Conditions": {
+                "type": "PlayerConditionalAttribute",
+                "Attribute": "Health",
+                "ComparisonOperator": "GreaterThanOrEqual",
+                "ComparisonValue": {
+                  "type": "PlayerAttribute",
+                  "AttributeType": "HealthMax",
+                  "Target": {
+                    "type": "PlayerRelative",
+                    "TargetMode": "Self"
+                  },
+                  "Modifier": {
+                    "ModifyMode": "Multiply",
+                    "Value": 0.5,
+                    "ShouldRound": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

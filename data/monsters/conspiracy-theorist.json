@@ -1,0 +1,39 @@
+{
+  "id": "7718437a-cc2e-44d0-b3f1-4a370ea84fdc",
+  "name": "Conspiracy Theorist",
+  "day": 5,
+  "health": 1050,
+  "skills": [
+    {
+      "name": "Frontal Shielding",
+      "tier": 1
+    },
+    {
+      "name": "It's All Connected",
+      "tier": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Tinfoil Hat",
+      "tier": 3
+    },
+    {
+      "name": "Globe",
+      "tier": 1
+    },
+    {
+      "name": "Sat-Comm",
+      "tier": 1
+    },
+    {
+      "name": "Wallace",
+      "tier": 1
+    },
+    {
+      "name": "Force Field",
+      "tier": 1
+    }
+  ],
+  "dayEstimated": true
+}

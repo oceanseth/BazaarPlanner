@@ -1,0 +1,30 @@
+{
+  "id": "753ccc3c-726a-4b18-8726-621aedce54b6",
+  "name": "Sommelier",
+  "day": 3,
+  "health": 450,
+  "skills": [
+    {
+      "name": "Decadence",
+      "tier": 1
+    }
+  ],
+  "items": [
+    {
+      "name": "Vineyard",
+      "tier": 1
+    },
+    {
+      "name": "Aged Cask",
+      "tier": 1
+    },
+    {
+      "name": "Excellent Vintage",
+      "tier": 0
+    },
+    {
+      "name": "Signet Ring",
+      "tier": 1
+    }
+  ]
+}

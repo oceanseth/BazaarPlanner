@@ -1,0 +1,58 @@
+{
+  "id": "14854ca0-bd1f-4f63-951b-97c1afb3af3b",
+  "name": "Blowguns Trap",
+  "day": 8,
+  "health": 1925,
+  "skills": [],
+  "items": [
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Lockbox",
+      "tier": 2,
+      "enchant": "Fiery",
+      "attributes": {
+        "SellPrice": 14
+      }
+    },
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    },
+    {
+      "name": "Blowgun",
+      "tier": 2,
+      "enchant": "Fiery"
+    }
+  ],
+  "dayEstimated": true
+}
